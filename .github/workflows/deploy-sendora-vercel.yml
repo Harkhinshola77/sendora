@@ -1,5 +1,6 @@
 name: Deploy Sendora to Vercel
 
+# Deploy the unchanged original site from sendora_work.
 on:
   workflow_dispatch:
   push:
