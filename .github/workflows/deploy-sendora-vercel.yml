@@ -1,6 +1,6 @@
 name: Deploy Sendora to Vercel
 
-# Deploy the static website from the directory containing index.html and all assets.
+# Deploy static website with explicit root output directory.
 on:
   workflow_dispatch:
   push:
