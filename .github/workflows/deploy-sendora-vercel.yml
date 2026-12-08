@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "sendora_work/**"
+      - "sendora_work/src/**"
       - ".github/workflows/deploy-sendora-vercel.yml"
 
 permissions:
@@ -22,13 +22,13 @@ jobs:
           persist-credentials: false
 
       - name: Configure Vercel project
-        working-directory: sendora_work
+        working-directory: sendora_work/src
         run: |
           mkdir -p .vercel
           printf '{"projectId":"prj_8brC7KfUXpFh5mVO2FhPo5vZ6mns","orgId":"team_YwFvHDULiAnpoL0QGE1A4eOr"}' > .vercel/project.json
 
       - name: Deploy preview for verification
-        working-directory: sendora_work
+        working-directory: sendora_work/src
         run: npx --yes vercel@latest deploy --yes --token "$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
