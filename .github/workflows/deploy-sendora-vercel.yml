@@ -1,7 +1,7 @@
 name: Deploy Sendora to Vercel
 
 # Deploy the unchanged original site from sendora_work.
-# Vercel build/install/output commands are intentionally unset for this static HTML site.
+# Serve the original static HTML from the src directory; no build step is needed.
 # Use the project orgId in .vercel/project.json; do not pass a personal-account --scope.
 on:
   workflow_dispatch:
