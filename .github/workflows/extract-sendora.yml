@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - sendora-paxplug-layout-reviewed.zip
+      - sendora-paxplug-layout-draft.zip
 
 permissions:
   contents: write
@@ -18,11 +18,11 @@ jobs:
 
       - name: Extract original website files
         run: |
-          test -f sendora-paxplug-layout-reviewed.zip
+          test -f sendora-paxplug-layout-draft.zip
           mkdir -p /tmp/sendora-source
-          unzip -q sendora-paxplug-layout-reviewed.zip -d /tmp/sendora-source
+          unzip -q sendora-paxplug-layout-draft.zip -d /tmp/sendora-source
           cp -a /tmp/sendora-source/. .
-          rm -f sendora-paxplug-layout-reviewed.zip
+          rm -f sendora-paxplug-layout-draft.zip
 
       - name: Commit extracted website
         run: |
