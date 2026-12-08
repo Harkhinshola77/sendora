@@ -27,6 +27,10 @@ jobs:
           mkdir -p .vercel
           printf '{"projectId":"prj_8brC7KfUXpFh5mVO2FhPo5vZ6mns","orgId":"team_YwFvHDULiAnpoL0QGE1A4eOr"}' > .vercel/project.json
 
+      - name: Verify website root files
+        working-directory: sendora_work
+        run: test -f index.html && test -f styles.css
+
       - name: Deploy preview for verification
         working-directory: sendora_work
         run: npx --yes vercel@latest deploy --yes --token "$VERCEL_TOKEN"
