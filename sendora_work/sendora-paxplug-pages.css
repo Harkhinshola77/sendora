@@ -1,0 +1,33 @@
+/* SENDORA PAXPLUG CUSTOMER PAGES — visual-only overrides */
+:root{--spx-blue:#1769d2;--spx-blue-dark:#0c55b5;--spx-ink:#142238;--spx-muted:#718096;--spx-bg:#f3f6fb;--spx-line:#e7edf5}
+html,body{background:var(--spx-bg)!important;color:var(--spx-ink)!important;font-family:Inter,"DM Sans",Arial,sans-serif!important}
+header.commerce-header{background:#fff!important;color:var(--spx-ink)!important;border:0!important;border-bottom:1px solid var(--spx-line)!important;box-shadow:0 4px 18px rgba(20,34,56,.045)!important;padding:12px clamp(16px,4vw,52px)!important}
+header.commerce-header a{color:var(--spx-ink)!important}
+header.commerce-header nav a{color:#53647b!important;border-radius:9px!important;padding:9px 11px!important;font-size:13px!important;font-weight:650!important}
+header.commerce-header nav a:hover,header.commerce-header nav a[aria-current=page]{background:#edf4ff!important;color:var(--spx-blue)!important}
+.commerce-brand{font-weight:800!important;letter-spacing:.4px}
+.commerce-brand:first-letter{color:var(--spx-blue)}
+.orders-main,.notifications-main{width:min(1080px,calc(100% - 40px))!important;max-width:1080px!important;margin:0 auto!important;padding:38px 0 68px!important}
+.orders-hero,.notifications-hero{max-width:none!important;text-align:left!important;margin:0 0 20px!important;padding:0!important;border:0!important;background:transparent!important}
+.orders-eyebrow,.notifications-eyebrow{color:var(--spx-blue)!important;font-size:10px!important;letter-spacing:1.4px!important;font-weight:800!important}
+.orders-hero h1,.notifications-hero h1{font:750 clamp(28px,4vw,36px)/1.15 Inter,Arial,sans-serif!important;letter-spacing:-.8px!important;color:var(--spx-ink)!important;margin:8px 0!important}
+.orders-hero h1 em,.notifications-hero h1 em{color:var(--spx-blue)!important;font-style:normal!important}
+.orders-hero p,.notifications-hero p{color:var(--spx-muted)!important;font-size:13px!important;line-height:1.65!important;margin:0!important}
+.orders-panel,.notifications-panel{padding:24px!important;border:1px solid var(--spx-line)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 7px 24px rgba(24,55,95,.045)!important}
+.orders-panel-head,.notifications-head{padding-bottom:16px!important;border-bottom:1px solid var(--spx-line)!important}
+.orders-panel-head h2,.notifications-head h2{font:700 19px Inter,Arial,sans-serif!important;color:var(--spx-ink)!important}
+.orders-panel-head p,.notifications-head p{color:var(--spx-muted)!important}
+.orders-shop-link,.notification-actions button,.orders-card-bottom a,.orders-empty a,.notifications-empty a,.orders-message a,.notifications-message a{color:var(--spx-blue)!important}
+.orders-shop-link{display:inline-flex!important;padding:10px 14px!important;background:#edf4ff!important;border-radius:9px!important;text-decoration:none!important}
+.orders-card,.notification-card{border:1px solid var(--spx-line)!important;border-radius:13px!important;background:#fff!important}
+.orders-ref,.orders-card-bottom a,.notification-type,.notification-actions button{color:var(--spx-blue)!important}
+.orders-items,.orders-item,.orders-shipping{border-color:#edf1f6!important}
+.orders-card-bottom strong,.notification-content h3{color:var(--spx-ink)!important}
+.orders-empty,.notifications-empty{border:1px dashed #dce5f0!important;border-radius:13px!important;background:#f9fbfe!important}
+.orders-empty h3,.notifications-empty h3{font:700 19px Inter,Arial,sans-serif!important;color:var(--spx-ink)!important}
+.orders-message,.notifications-message{background:#edf4ff!important;color:#40536c!important}
+.mark-all{background:#edf4ff!important;color:var(--spx-blue)!important;border-radius:9px!important}
+.is-unread .notification-dot{background:var(--spx-blue)!important;box-shadow:0 0 0 4px #e4efff!important}
+.notification-card.is-unread{background:#f8fbff!important;border-color:#cfe0f8!important}
+.commerce-footer{background:#fff!important;border-top:1px solid var(--spx-line)!important;color:var(--spx-muted)!important}
+@media(max-width:760px){.orders-main,.notifications-main{width:calc(100% - 28px)!important;padding:28px 0 48px!important}.orders-panel,.notifications-panel{padding:16px!important}.orders-panel-head,.notifications-head{align-items:flex-start!important;flex-direction:column!important}.orders-card{padding:14px!important}}
