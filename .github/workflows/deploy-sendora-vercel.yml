@@ -1,12 +1,12 @@
 name: Deploy Sendora to Vercel
 
-# Deploy the static site with src/ as the deployment root so CSS and assets resolve from /.
+# Deploy the static website from the directory containing index.html and all assets.
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "sendora_work/src/**"
+      - "sendora_work/**"
       - ".github/workflows/deploy-sendora-vercel.yml"
 
 permissions:
@@ -22,13 +22,13 @@ jobs:
           persist-credentials: false
 
       - name: Configure Vercel project
-        working-directory: sendora_work/src
+        working-directory: sendora_work
         run: |
           mkdir -p .vercel
           printf '{"projectId":"prj_8brC7KfUXpFh5mVO2FhPo5vZ6mns","orgId":"team_YwFvHDULiAnpoL0QGE1A4eOr"}' > .vercel/project.json
 
       - name: Deploy preview for verification
-        working-directory: sendora_work/src
+        working-directory: sendora_work
         run: npx --yes vercel@latest deploy --yes --token "$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
