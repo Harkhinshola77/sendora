@@ -1,0 +1,75 @@
+/* SENDORA / PAXPLUG-INSPIRED CUSTOMER PROFILE
+   Visual layer only. Existing auth, wallet, order, payment and support scripts remain untouched. */
+:root{--sn-blue:#1769d2;--sn-blue2:#0c55b5;--sn-ink:#142238;--sn-muted:#718096;--sn-bg:#f3f6fb;--sn-card:#fff;--sn-line:#e7edf5;--sn-dark:#101d33}
+html,body{background:var(--sn-bg)!important;color:var(--sn-ink)!important;font-family:Inter,"DM Sans",Arial,sans-serif!important}
+body{min-height:100vh}
+header.topbar,header.commerce-header{position:sticky!important;inset:auto!important;width:100%!important;height:auto!important;min-height:72px!important;padding:12px clamp(16px,4vw,52px)!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;background:#fff!important;color:var(--sn-ink)!important;border:0!important;border-bottom:1px solid var(--sn-line)!important;box-shadow:0 4px 18px rgba(20,34,56,.045)!important}
+header.topbar .brand,header.commerce-header .commerce-brand{color:var(--sn-ink)!important}
+header.topbar .brand-mark{background:var(--sn-blue)!important;color:#fff!important;border-radius:12px!important;transform:none!important}
+header.topbar .brand b{color:var(--sn-ink)!important;font:800 19px Inter,Arial,sans-serif!important;letter-spacing:1px}
+header.topbar .brand small,header.commerce-header .commerce-brand small{color:var(--sn-muted)!important}
+header.topbar nav,header.commerce-header nav{display:flex!important;flex-direction:row!important;align-items:center!important;gap:clamp(10px,2vw,26px)!important;width:auto!important;margin:0!important}
+header.topbar nav a,header.commerce-header nav a{color:#53647b!important;font-size:13px!important;font-weight:650!important;padding:9px 11px!important;border-radius:9px!important}
+header.topbar nav a:hover,header.topbar nav a[aria-current=page],header.commerce-header nav a:hover{background:#edf4ff!important;color:var(--sn-blue)!important}
+header .member-link{margin:0!important;padding:10px 17px!important;background:#edf4ff!important;border:1px solid #d9e8ff!important;border-radius:10px!important;color:var(--sn-blue)!important}
+.sendora-header-tools{display:flex!important;gap:8px!important;align-items:center!important}
+.sendora-wallet-nav,.sendora-cart-nav,.sendora-notification-nav{border:1px solid var(--sn-line)!important;background:#f7f9fc!important;color:var(--sn-blue)!important;border-radius:11px!important}
+.menu{display:none!important}
+.sendora-dashboard,.member-page,.orders-main,.notifications-main{width:min(1120px,calc(100% - 40px))!important;max-width:1120px!important;margin:0 auto!important;padding:38px 0 64px!important;background:transparent!important}
+.dashboard-heading{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:20px!important;margin:0 0 24px!important}
+.dashboard-eyebrow,.member-kicker,.orders-eyebrow,.notifications-eyebrow{color:var(--sn-blue)!important;font-size:11px!important;font-weight:800!important;letter-spacing:1.5px!important}
+.dashboard-heading h1,.member-card h1,.orders-hero h1,.notifications-hero h1{font:750 clamp(27px,4vw,36px)/1.15 Inter,Arial,sans-serif!important;letter-spacing:-1px!important;color:var(--sn-ink)!important;margin:9px 0!important}
+.dashboard-heading p,.member-lead,.orders-hero p,.notifications-hero p{color:var(--sn-muted)!important;font-size:14px!important;line-height:1.7!important}
+.dashboard-shop-link,.orders-shop-link{background:var(--sn-blue)!important;color:#fff!important;border-radius:10px!important;padding:12px 17px!important;font-weight:700!important}
+.dashboard-welcome{display:flex!important;align-items:center!important;gap:16px!important;padding:22px 24px!important;background:#fff!important;border:1px solid var(--sn-line)!important;border-radius:17px!important;box-shadow:0 8px 25px rgba(24,55,95,.045)!important;margin-bottom:20px!important}
+.dashboard-avatar{width:58px!important;height:58px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:#e5f0ff!important;color:var(--sn-blue)!important;font-size:21px!important;font-weight:800!important}
+.dashboard-welcome-copy span{color:var(--sn-blue)!important;font-size:10px!important;font-weight:800!important;letter-spacing:1.2px!important}
+.dashboard-welcome-copy h2{font-size:19px!important;color:var(--sn-ink)!important;margin:4px 0!important}
+.dashboard-welcome-copy p{color:var(--sn-muted)!important;font-size:13px!important;margin:0!important}
+.dashboard-status{margin-left:auto!important;padding:7px 11px!important;border-radius:30px!important;background:#eaf8f0!important;color:#16834a!important;font-size:11px!important;font-weight:750!important}
+.dashboard-shortcuts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px!important;margin:0 0 34px!important}
+.dashboard-shortcut{display:flex!important;align-items:center!important;gap:12px!important;padding:17px!important;border:1px solid var(--sn-line)!important;border-radius:15px!important;background:#fff!important;box-shadow:0 5px 18px rgba(24,55,95,.035)!important}
+.shortcut-icon{width:42px!important;height:42px!important;display:grid!important;place-items:center!important;flex:none!important;border-radius:50%!important;background:#eaf2ff!important;color:var(--sn-blue)!important;font-size:19px!important;font-weight:800!important}
+.dashboard-shortcut strong{display:block!important;color:var(--sn-ink)!important;font-size:13px!important}
+.dashboard-shortcut small{display:block!important;color:var(--sn-muted)!important;font-size:10px!important;margin-top:4px!important}
+.dashboard-shortcut>b{margin-left:auto!important;color:var(--sn-blue)!important}
+.dashboard-section-heading{margin:0 0 15px!important}
+.dashboard-section-heading h2{color:var(--sn-ink)!important;font:750 21px Inter,Arial,sans-serif!important;margin:5px 0!important}
+.dashboard-panels{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+.dashboard-panel,.member-card,.orders-panel,.notifications-panel{background:#fff!important;border:1px solid var(--sn-line)!important;border-radius:16px!important;box-shadow:0 7px 24px rgba(24,55,95,.045)!important;padding:22px!important}
+.panel-heading h3{color:var(--sn-ink)!important;font:700 16px Inter,Arial,sans-serif!important}
+.panel-heading p,.dashboard-readonly-details p,.support-email-note{color:var(--sn-muted)!important;font-size:12px!important;line-height:1.65!important}
+.panel-icon{background:#eaf2ff!important;color:var(--sn-blue)!important;border-radius:10px!important}
+.dashboard-readonly-details>div,.security-row,.dashboard-member-since{border-color:var(--sn-line)!important}
+.dashboard-readonly-details span,.dashboard-member-since span,.security-row span{color:var(--sn-muted)!important}
+.dashboard-readonly-details strong,.security-row strong,.dashboard-member-since strong{color:var(--sn-ink)!important}
+.dashboard-primary-button,.dashboard-signout-button,.member-submit,.account-primary{background:var(--sn-blue)!important;border:0!important;color:#fff!important;border-radius:10px!important;box-shadow:none!important}
+.dashboard-primary-button:hover,.dashboard-signout-button:hover,.member-submit:hover{background:var(--sn-blue2)!important}
+.dashboard-signout{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:18px 20px!important;margin-top:18px!important;background:#fff!important;border:1px solid var(--sn-line)!important;border-radius:15px!important}
+.dashboard-signout strong{color:var(--sn-ink)!important}.dashboard-signout p{color:var(--sn-muted)!important}
+.member-page{display:block!important;min-height:0!important}
+.wallet-page-card{width:100%!important;max-width:none!important;padding:26px!important}
+.wallet-page-card h1{margin-bottom:6px!important}
+.sendora-wallet{display:block!important}
+.wallet-heading{display:grid!important;grid-template-columns:1fr minmax(240px,360px)!important;gap:18px!important;align-items:stretch!important;margin:22px 0!important}
+.wallet-heading>div:first-child h2{font:750 22px Inter,Arial,sans-serif!important;color:var(--sn-ink)!important}
+.wallet-heading>div:first-child p{color:var(--sn-muted)!important;font-size:13px!important}
+.wallet-balance{background:linear-gradient(135deg,#1769d2,#0c4da7)!important;color:#fff!important;border-radius:17px!important;padding:23px!important;box-shadow:0 12px 25px rgba(23,105,210,.18)!important}
+.wallet-balance small{color:#d8e8ff!important;font-size:10px!important;letter-spacing:1.2px!important}
+.wallet-balance strong{display:block!important;color:#fff!important;font-size:29px!important;margin-top:10px!important}
+.wallet-deposit,.wallet-history,.wallet-promo,#sendora-loyalty{background:#fff!important;border:1px solid var(--sn-line)!important;border-radius:15px!important;padding:20px!important;margin:15px 0!important;box-shadow:0 5px 18px rgba(24,55,95,.035)!important}
+.wallet-deposit label,.wallet-history h3{color:var(--sn-ink)!important;font-weight:750!important}
+.wallet-deposit-row{display:flex!important;gap:10px!important;margin:10px 0!important}
+.wallet-deposit input,.wallet-promo input,.wallet-deposit-row input{min-height:46px!important;border:1px solid #dce5f0!important;border-radius:10px!important;padding:12px!important}
+.wallet-deposit button,.wallet-promo button,.wallet-history button,.wallet-deposit-row button{background:var(--sn-blue)!important;color:#fff!important;border:0!important;border-radius:10px!important;padding:12px 18px!important;font-weight:700!important}
+.wallet-history h3{font-size:17px!important}
+.wallet-empty,.wallet-deposit small{color:var(--sn-muted)!important;font-size:12px!important}
+.wallet-transaction{border-color:var(--sn-line)!important;padding:14px 0!important}
+.wallet-transaction strong,.wallet-transaction b{color:var(--sn-ink)!important}
+.wallet-transaction small{color:var(--sn-muted)!important}
+footer{margin:0!important;padding:22px clamp(18px,4vw,52px)!important;background:#fff!important;color:var(--sn-muted)!important;border-top:1px solid var(--sn-line)!important}
+footer .brand-mark{background:var(--sn-blue)!important}
+footer .brand b{color:var(--sn-ink)!important}
+footer .brand small,footer p,footer>small{color:var(--sn-muted)!important}
+@media(max-width:850px){header.topbar nav,header.commerce-header nav{display:none!important}.menu{display:inline-flex!important}.dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dashboard-panels{grid-template-columns:1fr!important}}
+@media(max-width:560px){.sendora-dashboard,.member-page,.orders-main,.notifications-main{width:calc(100% - 24px)!important;padding:24px 0 42px!important}.dashboard-heading{align-items:flex-start!important;flex-direction:column!important}.dashboard-welcome{padding:17px!important;flex-wrap:wrap!important}.dashboard-status{margin-left:0!important}.dashboard-shortcuts{gap:9px!important}.dashboard-shortcut{padding:13px!important;gap:9px!important}.shortcut-icon{width:36px!important;height:36px!important}.dashboard-shortcut small{font-size:9px!important}.wallet-heading{grid-template-columns:1fr!important}.wallet-page-card{padding:16px!important}.wallet-deposit-row{flex-direction:column!important}.wallet-deposit-row button{min-height:46px!important}.dashboard-panel{padding:17px!important}}
