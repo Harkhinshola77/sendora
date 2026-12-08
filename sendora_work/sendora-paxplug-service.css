@@ -1,0 +1,20 @@
+/* Shared blue/white treatment for order tracking and support workspace */
+.track-main,.support-wrap{width:min(1080px,calc(100% - 40px))!important;max-width:1080px!important;margin:0 auto!important;padding:38px 0 68px!important}
+.track-hero,.support-intro{max-width:none!important;text-align:left!important;margin:0 0 20px!important;padding:0!important}
+.track-eyebrow,.support-intro>span{color:#1769d2!important;font-size:10px!important;font-weight:800!important;letter-spacing:1.4px!important}
+.track-hero h1,.support-intro h1{font:750 clamp(28px,4vw,36px)/1.15 Inter,Arial,sans-serif!important;color:#142238!important;letter-spacing:-.8px!important}
+.track-hero h1 em,.support-intro h1 em{color:#1769d2!important;font-style:normal!important}
+.track-hero p,.support-intro p{color:#718096!important;font-size:13px!important;line-height:1.7!important}
+.track-card,.support-wrap .panel{background:#fff!important;border:1px solid #e7edf5!important;border-radius:16px!important;box-shadow:0 7px 24px rgba(24,55,95,.045)!important}
+.track-card{padding:24px!important}
+.track-card-heading h2,.support-wrap h2{color:#142238!important;font-family:Inter,Arial,sans-serif!important}
+.track-card-heading p,.track-help p{color:#718096!important}
+.track-icon{background:#edf4ff!important;color:#1769d2!important;border-radius:10px!important}
+.track-input-row button,.support-wrap button.primary,.support-wrap .primary{background:#1769d2!important;color:#fff!important;border:0!important;border-radius:10px!important}
+.track-help{background:#edf4ff!important;border-radius:12px!important;padding:17px!important;margin-top:16px!important}
+.support-top{background:#fff!important;color:#142238!important;border-bottom:1px solid #e7edf5!important;box-shadow:0 4px 18px rgba(20,34,56,.045)!important}
+.support-top a{color:#53647b!important}
+.support-wrap .layout{gap:16px!important}
+.support-wrap .messages{background:#f7f9fc!important}
+.support-wrap textarea,.support-wrap input,.support-wrap select{border:1px solid #dce4ef!important;border-radius:10px!important}
+@media(max-width:760px){.track-main,.support-wrap{width:calc(100% - 26px)!important;padding:25px 0 48px!important}.track-card{padding:17px!important}}
