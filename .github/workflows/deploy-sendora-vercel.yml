@@ -29,6 +29,6 @@ jobs:
 
       - name: Deploy original static site
         working-directory: sendora_work
-        run: npx --yes vercel@41.7.2 deploy --prod --yes --scope akinsolatundewumi-8601
+        run: npx --yes vercel@41.7.2 deploy --prod --yes --scope akinsolatundewumi-8601 --token "$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
