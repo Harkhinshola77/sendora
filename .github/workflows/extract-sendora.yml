@@ -1,10 +1,12 @@
 name: Prepare Sendora source for Vercel
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
       - sendora-paxplug-layout-draft.zip
+      - .github/workflows/extract-sendora.yml
 
 permissions:
   contents: write
