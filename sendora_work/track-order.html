@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track your order | Sendora</title><meta name="description" content="Check your Sendora order details and delivery progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/sendora-signature.css"><link rel="stylesheet" href="/track-order.css">
+<script type="module" src="/track-order.js"></script><script type="module" src="/member-nav.js"></script>
+<link rel="stylesheet" href="/sendora-global-nav.css">
+
+<link rel="stylesheet" href="/sendora-responsive-rebuild.css">
+<script id="wix-site-script" src="https://manage.wix.com/_api/headless-business-setup/v1/headless-business/site-script.js" data-client-id="47b1ee2e-b16e-4296-9306-9c18b7d66248" async></script><link rel="stylesheet" href="/paxplug-customer-theme.css">
+</head><body>
+<header class="commerce-header"><a class="commerce-brand" href="/">🎁 <span>Sendora<small>Everywhere you are. Wherever they are.</small></span></a>
+<nav><a href="/">Home</a><a href="/shop.html">Shop gifts</a><a href="/wallet.html">Wallet</a><a href="/cart.html">Cart</a><a id="member-link" class="member-link" href="/login.html?returnTo=%2Ftrack-order.html">Sign in</a></nav></header>
+<main class="track-main"><section class="track-hero"><span class="track-eyebrow">SENDORA ORDER CARE</span><h1>Your order, <em>one step closer.</em></h1><p>Enter the order reference from your payment confirmation to see your purchase and delivery progress.</p></section>
+<section class="track-card"><div class="track-card-heading"><span class="track-icon">↗</span><div><h2>Track an order</h2><p>Sign in with the same account you used to pay.</p></div></div>
+<form id="track-form"><label for="order-reference">Order reference</label><div class="track-input-row"><input id="order-reference" name="reference" type="text" placeholder="SDR-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" autocomplete="off" required><button type="submit" id="track-submit">Find order</button></div><p class="track-error" id="track-error" role="alert" aria-live="polite"></p></form>
+<div class="track-signin" id="track-signin" hidden><p>Please sign in to the Sendora account used for this purchase.</p><a href="/login.html?returnTo=%2Ftrack-order.html">Sign in to Sendora →</a></div>
+<div id="track-result" class="track-result" aria-live="polite"></div></section>
+<section class="track-help"><strong>Need help?</strong><p>Keep your order reference safe. If you need assistance, contact Sendora and include this reference.</p></section></main>
+<footer class="commerce-footer"><a href="/">Sendora</a> · Gifts chosen with love, delivered with care.</footer>
+<script type="module" src="/sendora-motion.js"></script>
+<script defer src="/sendora-global-nav.js"></script>
+
+</body></html>

@@ -1,0 +1,358 @@
+/* SENDORA RESPONSIVE REBUILD — unified customer experience */
+:root{--sr-ink:#2b1b35;--sr-muted:#756b7b;--sr-coral:#76518f;--sr-coral-dark:#58366f;--sr-cream:#fcf9fd;--sr-paper:#fff;--sr-line:#eae2ef;--sr-soft:#f2eaf6;--sr-sand:#f7f2f8;--sr-green:#28734f;--sr-shadow:0 16px 44px rgba(43,27,53,.08);--sr-radius:20px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--sr-cream);color:var(--sr-ink);font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body img{max-width:100%}
+body a{transition:color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #76518f70!important;outline-offset:3px!important}
+/* One shared desktop header */
+body>header.topbar,body>header.commerce-header,body>header.myus-header,body>header.support-top{position:sticky!important;top:0!important;z-index:1000!important;inset:auto!important;width:100%!important;min-height:76px!important;height:auto!important;margin:0!important;padding:12px clamp(18px,4vw,58px)!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:clamp(12px,2vw,26px)!important;border:0!important;border-bottom:1px solid var(--sr-line)!important;border-radius:0!important;background:rgba(255,255,255,.96)!important;box-shadow:0 5px 24px rgba(43,27,53,.045)!important;backdrop-filter:blur(16px)!important}
+body>header .brand,body>header .commerce-brand,body>header .myus-logo,body>header .support-brand{order:0!important;display:flex!important;align-items:center!important;gap:11px!important;flex:0 0 auto!important;min-width:0!important;margin:0!important;padding:0!important;color:var(--sr-ink)!important;text-decoration:none!important}
+body>header .brand-mark,body>header .myus-logo-mark{width:42px!important;height:42px!important;display:grid!important;place-items:center!important;border-radius:13px!important;background:var(--sr-coral)!important;color:#fff!important;font-size:19px!important;font-weight:800!important;box-shadow:0 7px 18px #76518f26!important}
+body>header .brand b,body>header .myus-logo b,body>header .commerce-brand>span{display:block!important;color:var(--sr-ink)!important;font-size:16px!important;font-weight:850!important;letter-spacing:1.1px!important;text-decoration:none!important}
+body>header .brand small,body>header .commerce-brand small,body>header .myus-logo small{display:block!important;margin-top:3px!important;color:#87909d!important;font-size:9px!important;font-weight:500!important;letter-spacing:.15px!important}
+body>header nav{order:1!important;position:static!important;display:flex!important;flex:1 1 auto!important;align-items:center!important;justify-content:center!important;gap:clamp(4px,.8vw,13px)!important;width:auto!important;max-width:none!important;height:auto!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+body>header nav a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;padding:9px 10px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#566274!important;font-size:11px!important;font-weight:650!important;text-decoration:none!important;white-space:nowrap!important}
+body>header nav a:hover,body>header nav a[aria-current=page]{background:var(--sr-soft)!important;color:var(--sr-coral-dark)!important}
+body>header .sendora-header-tools{order:2!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;flex:0 0 auto!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+.sendora-wallet-nav{display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:42px!important;padding:6px 10px!important;border:1px solid var(--sr-line)!important;border-radius:12px!important;background:#fff!important;color:var(--sr-ink)!important;text-decoration:none!important}
+.sendora-wallet-icon{display:grid!important;place-items:center!important;width:30px!important;height:30px!important;border-radius:9px!important;background:var(--sr-soft)!important;color:var(--sr-coral)!important}
+.sendora-wallet-icon svg{width:18px!important;height:18px!important}
+.sendora-wallet-copy{display:grid!important;gap:2px!important}.sendora-wallet-copy small{color:#8a94a2!important;font-size:8px!important;font-weight:800!important;letter-spacing:.8px!important}.sendora-wallet-copy strong{color:var(--sr-ink)!important;font-size:11px!important;font-weight:800!important}
+.sendora-cart-nav{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:42px!important;height:42px!important;border:1px solid var(--sr-line)!important;border-radius:12px!important;background:#fff!important;color:var(--sr-ink)!important;text-decoration:none!important}
+.sendora-cart-icon{width:20px!important;height:20px!important}.sendora-cart-count{position:absolute!important;top:-5px!important;right:-5px!important;min-width:18px!important;height:18px!important;display:grid!important;place-items:center!important;padding:0 4px!important;border:2px solid #fff!important;border-radius:20px!important;background:var(--sr-coral)!important;color:#fff!important;font-size:9px!important;font-weight:800!important}
+body>header .nav-cta,body>header .myus-header-cta,body>header .member-link{order:3!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;width:auto!important;margin:0!important;padding:11px 16px!important;border:0!important;border-radius:999px!important;background:var(--sr-coral)!important;color:#fff!important;font-size:11px!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:0 7px 18px #76518f24!important}
+body>header .nav-cta:hover,body>header .myus-header-cta:hover,body>header .member-link:hover{background:var(--sr-coral-dark)!important;transform:translateY(-1px)!important}
+body>header .menu,body>header .sendora-global-menu-toggle{display:none!important}
+/* Global content rhythm */
+main{min-width:0}
+main h1,main h2,main h3{color:var(--sr-ink)}
+main p{line-height:1.75}
+.eyebrow,.dashboard-eyebrow,.orders-eyebrow,.notifications-eyebrow,.support-eyebrow,.track-eyebrow,.member-kicker,.myus-eyebrow{color:var(--sr-coral-dark)!important;font-size:10px!important;font-weight:850!important;letter-spacing:1.65px!important}
+.btn,.commerce-button,.member-submit,.account-primary,.dashboard-primary-button,.myus-orange-btn,.nav-cta{min-height:46px!important;border-radius:999px!important;font-weight:800!important}
+.btn.primary,.commerce-button,.member-submit,.account-primary,.dashboard-primary-button,.myus-orange-btn{background:var(--sr-coral)!important;color:#fff!important;border:0!important;box-shadow:0 8px 20px #76518f20!important}
+.btn.primary:hover,.commerce-button:hover,.member-submit:hover,.account-primary:hover,.dashboard-primary-button:hover,.myus-orange-btn:hover{background:var(--sr-coral-dark)!important;transform:translateY(-1px)!important}
+.btn.secondary{border:1px solid var(--sr-line)!important;border-radius:999px!important;background:#fff!important;color:var(--sr-ink)!important}
+/* Homepage */
+.hero{width:min(1320px,calc(100% - 64px))!important;min-height:590px!important;margin:34px auto 0!important;padding:clamp(34px,5vw,72px)!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;gap:clamp(30px,5vw,70px)!important;border:1px solid #f1e5dc!important;border-radius:30px!important;background:linear-gradient(120deg,#fff 0%,#fff9f5 100%)!important;box-shadow:var(--sr-shadow)!important}
+.hero-copy{max-width:570px!important}.hero h1{max-width:650px!important;margin:18px 0!important;font:800 clamp(42px,5.4vw,70px)/1.04 'Playfair Display',Georgia,serif!important;letter-spacing:-1.8px!important}.hero h1 em,.intro h2 em,.how h2 em,.world h2 em{color:var(--sr-coral)!important}.hero-copy>p{max-width:500px!important;color:var(--sr-muted)!important;font-size:clamp(14px,1.3vw,17px)!important;line-height:1.85!important}.hero-actions{display:flex!important;flex-wrap:wrap!important;gap:12px!important;margin:28px 0 20px!important}.hero-image{min-width:0!important;min-height:400px!important;border-radius:24px!important;overflow:hidden!important;background:#f4e9e2!important;box-shadow:0 20px 45px #2b1b3518!important}.hero-image>img{width:100%!important;height:100%!important;min-height:400px!important;object-fit:cover!important}.intro,.categories,.how,.world{width:min(1240px,calc(100% - 64px))!important;margin-left:auto!important;margin-right:auto!important}.intro{padding:82px 0 34px!important;display:grid!important;grid-template-columns:1fr 1fr!important;align-items:end!important;gap:40px!important}.intro h2,.how h2,.world h2{margin:12px 0!important;font:750 clamp(32px,4vw,48px)/1.12 'Playfair Display',Georgia,serif!important;letter-spacing:-.8px!important}.intro>p{max-width:510px!important;margin:0 0 7px!important;color:var(--sr-muted)!important;font-size:14px!important}.categories{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:13px!important;padding:22px 0 75px!important}.category-card{min-width:0!important;min-height:148px!important;padding:19px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;gap:16px!important;border:1px solid var(--sr-line)!important;border-radius:18px!important;background:#fff!important;color:var(--sr-ink)!important;text-decoration:none!important;box-shadow:0 5px 18px #2b1b3508!important}.category-card:hover{transform:translateY(-4px)!important;border-color:#dccbe7!important;box-shadow:var(--sr-shadow)!important}.cat-icon{width:38px!important;height:38px!important;display:grid!important;place-items:center!important;border-radius:12px!important;background:var(--sr-soft)!important;color:var(--sr-coral)!important;font-size:20px!important}.category-card b{display:block!important;font-size:13px!important}.category-card small{display:block!important;margin-top:5px!important;color:var(--sr-muted)!important;font-size:10px!important}.how{padding:70px 0 82px!important;border-top:1px solid var(--sr-line)!important}.how-heading{text-align:center!important}.steps{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;margin:34px 0 0!important}.steps article{min-height:190px!important;padding:24px!important;border:1px solid var(--sr-line)!important;border-radius:18px!important;background:#fff!important}.steps article>span{color:var(--sr-coral)!important;font-weight:850!important}.steps h3{margin:16px 0 8px!important;font:700 18px 'Playfair Display',Georgia,serif!important}.steps p{margin:0!important;color:var(--sr-muted)!important;font-size:12px!important}.world{margin-bottom:76px!important;padding:68px 26px!important;border:0!important;border-radius:26px!important;background:var(--sr-ink)!important;color:#fff!important;text-align:center!important}.world h2{max-width:700px!important;margin:14px auto!important;color:#fff!important}.world>p{max-width:620px!important;margin:0 auto 24px!important;color:#d4d9e1!important}.world-icon{color:#c7a46a!important}
+/* Commerce: shop, product, cart and gift collections */
+.commerce-main,.orders-main,.notifications-main,.track-main,.support-wrap{width:min(1200px,calc(100% - 56px))!important;max-width:1200px!important;margin:0 auto!important;padding:46px 0 78px!important;color:var(--sr-ink)!important}
+.shop-intro{padding:16px 0 25px!important;text-align:left!important}.shop-intro h1,.cart-main h1,.product-info h1,.gift-guide-main h1,.orders-main h1,.notifications-main h1,.track-main h1,.support-wrap h1{margin:10px 0 12px!important;font:800 clamp(34px,4vw,52px)/1.08 'Playfair Display',Georgia,serif!important;letter-spacing:-1px!important}.shop-intro>p:last-child{color:var(--sr-muted)!important;font-size:14px!important}.fx-note,.trust-note,.shop-fulfilment-note,.inline-note,.shop-empty,.loading-state{padding:16px 18px!important;border:1px solid var(--sr-line)!important;border-radius:14px!important;background:#fff!important;color:var(--sr-muted)!important;font-size:12px!important;line-height:1.75!important}.shop-tools{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:12px!important;margin:24px 0 18px!important;padding:17px 0!important;border-top:1px solid var(--sr-line)!important;border-bottom:1px solid var(--sr-line)!important}.shop-tools form{display:flex!important;flex:1 1 420px!important;gap:9px!important;max-width:680px!important}.shop-tools input,.shop-tools select,.commerce-main input,.commerce-main select,.commerce-main textarea,.member-form input,.member-form select,.member-form textarea,.support-wrap input,.support-wrap select,.support-wrap textarea,.track-main input,.track-main select,.track-main textarea{width:100%!important;min-width:0!important;min-height:48px!important;padding:11px 14px!important;border:1px solid #e6e1dc!important;border-radius:12px!important;background:#fff!important;color:var(--sr-ink)!important;outline:none!important}.shop-tools input:focus,.commerce-main input:focus,.commerce-main select:focus,.commerce-main textarea:focus,.member-form input:focus,.support-wrap input:focus,.track-main input:focus{border-color:var(--sr-coral)!important;box-shadow:0 0 0 3px #76518f1c!important}.shop-tools label{display:flex!important;align-items:center!important;gap:8px!important;color:var(--sr-muted)!important;font-size:12px!important}.shop-tools label select{width:auto!important;min-width:150px!important}.shop-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;margin:22px 0 34px!important}.shop-card,.product-card{min-width:0!important;overflow:hidden!important;border:1px solid var(--sr-line)!important;border-radius:18px!important;background:#fff!important;box-shadow:0 7px 24px #2b1b3508!important;transition:transform .2s,box-shadow .2s!important}.shop-card:hover{transform:translateY(-4px)!important;box-shadow:var(--sr-shadow)!important}.shop-card-image{display:block!important;aspect-ratio:1.12/1!important;overflow:hidden!important;background:var(--sr-sand)!important}.shop-card-image img{width:100%!important;height:100%!important;object-fit:cover!important}.shop-card-body{padding:17px!important}.shop-card-body h2,.shop-card h2,.shop-card h2 a{margin:7px 0 10px!important;color:var(--sr-ink)!important;font:700 18px/1.3 'Playfair Display',Georgia,serif!important;text-decoration:none!important}.shop-price,.product-price{color:var(--sr-coral-dark)!important;font-size:20px!important;font-weight:850!important}.ngn-price{color:var(--sr-green)!important;font-size:12px!important}.shop-ribbon{border-radius:999px!important;background:var(--sr-soft)!important;color:var(--sr-coral-dark)!important}.product-layout{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr)!important;align-items:start!important;gap:clamp(26px,5vw,58px)!important}.product-photo{overflow:hidden!important;border-radius:22px!important;background:var(--sr-sand)!important}.product-photo img{width:100%!important;height:auto!important;object-fit:cover!important}.product-description{color:var(--sr-muted)!important;line-height:1.85!important}.commerce-field{margin:17px 0!important}.commerce-field label,.commerce-field>span,.commerce-field legend{color:var(--sr-ink)!important;font-weight:700!important}.choice{border:1px solid var(--sr-line)!important;border-radius:999px!important;background:#fff!important;color:var(--sr-ink)!important}.choice.selected,.choice[aria-pressed=true]{border-color:var(--sr-coral)!important;background:var(--sr-soft)!important;color:var(--sr-coral-dark)!important}.cart-layout{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr)!important;align-items:start!important;gap:24px!important}.cart-summary,.cart-item,.delivery-panel{min-width:0!important;border:1px solid var(--sr-line)!important;border-radius:18px!important;background:#fff!important;box-shadow:0 7px 24px #2b1b3508!important}.cart-summary{padding:24px!important}.cart-summary h2,.cart-line-detail h2,.delivery-panel h2{color:var(--sr-ink)!important;font-family:'Playfair Display',Georgia,serif!important}.cart-line{border-color:var(--sr-line)!important}.cart-line-image{border-radius:14px!important;background:var(--sr-sand)!important}.commerce-error{color:#b42318!important}.commerce-message,.loading-state{padding:42px 22px!important;text-align:center!important;background:#fff!important;border:1px solid var(--sr-line)!important;border-radius:18px!important;color:var(--sr-muted)!important}.crumb{color:var(--sr-muted)!important;font-size:12px!important}.crumb a,.text-link{color:var(--sr-coral-dark)!important}.commerce-footer{padding:28px 20px!important;border:0!important;background:var(--sr-ink)!important;color:#d5d9e0!important;text-align:center!important}.commerce-footer a{color:#fff!important;font-weight:800!important}
+/* Account, wallet, orders and notification surfaces */
+body:has(.sendora-dashboard){background:#f7f8fa!important;color:var(--sr-ink)!important}body:has(.sendora-dashboard)>main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}body:has(.sendora-dashboard) .sendora-dashboard{width:min(1220px,100%)!important;max-width:1220px!important;min-height:calc(100vh - 150px)!important;margin:0 auto!important;padding:42px clamp(18px,3.5vw,44px) 68px!important;background:transparent!important;color:var(--sr-ink)!important}body:has(.sendora-dashboard) .dashboard-heading{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:20px!important;margin:0 0 23px!important}body:has(.sendora-dashboard) .dashboard-heading h1{margin:8px 0!important;color:var(--sr-ink)!important;font:800 clamp(28px,3vw,38px)/1.15 'DM Sans',Arial,sans-serif!important;letter-spacing:-1px!important}body:has(.sendora-dashboard) .dashboard-heading p{max-width:620px!important;color:var(--sr-muted)!important;font-size:13px!important}body:has(.sendora-dashboard) .dashboard-shop-link{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:12px 17px!important;border-radius:999px!important;background:var(--sr-coral)!important;color:#fff!important;font-size:11px!important;font-weight:800!important;text-decoration:none!important}body:has(.sendora-dashboard) .dashboard-welcome{display:flex!important;align-items:center!important;gap:16px!important;min-height:112px!important;margin:0 0 20px!important;padding:22px 25px!important;border:1px solid #f2dcd7!important;border-radius:18px!important;background:linear-gradient(110deg,#f2eaf6,#fff 75%)!important;box-shadow:none!important}body:has(.sendora-dashboard) .dashboard-avatar{width:52px!important;height:52px!important;flex:0 0 auto!important;border:0!important;border-radius:15px!important;background:var(--sr-coral)!important;color:#fff!important}body:has(.sendora-dashboard) .dashboard-welcome-copy h2{color:var(--sr-ink)!important;font:750 20px 'DM Sans',Arial,sans-serif!important}body:has(.sendora-dashboard) .dashboard-welcome-copy p{color:var(--sr-muted)!important;font-size:11px!important}body:has(.sendora-dashboard) .dashboard-status{margin-left:auto!important;padding:7px 11px!important;border:1px solid var(--sr-line)!important;border-radius:999px!important;background:#fff!important;color:var(--sr-muted)!important;font-size:10px!important}body:has(.sendora-dashboard) .dashboard-shortcuts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin:0 0 34px!important}body:has(.sendora-dashboard) .dashboard-shortcut{display:flex!important;align-items:center!important;gap:11px!important;min-width:0!important;min-height:82px!important;padding:14px!important;border:1px solid var(--sr-line)!important;border-radius:15px!important;background:#fff!important;box-shadow:0 4px 16px #2b1b3506!important;text-decoration:none!important}body:has(.sendora-dashboard) .dashboard-shortcut:hover{transform:translateY(-2px)!important;border-color:#f1c8c2!important}body:has(.sendora-dashboard) .shortcut-icon{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 auto!important;border-radius:11px!important;background:var(--sr-soft)!important;color:var(--sr-coral)!important}body:has(.sendora-dashboard) .dashboard-shortcut strong{color:var(--sr-ink)!important;font-size:12px!important}body:has(.sendora-dashboard) .dashboard-shortcut small{color:var(--sr-muted)!important;font-size:10px!important;line-height:1.5!important}body:has(.sendora-dashboard) .dashboard-section-heading h2{color:var(--sr-ink)!important;font:750 22px 'DM Sans',Arial,sans-serif!important}body:has(.sendora-dashboard) .dashboard-panels{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px!important}body:has(.sendora-dashboard) .dashboard-panel{min-width:0!important;padding:22px!important;border:1px solid var(--sr-line)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 4px 16px #2b1b3506!important}body:has(.sendora-dashboard) .panel-heading h3{color:var(--sr-ink)!important}body:has(.sendora-dashboard) .panel-heading p,body:has(.sendora-dashboard) .dashboard-readonly-details span{color:var(--sr-muted)!important}body:has(.sendora-dashboard) .dashboard-readonly-details strong{color:var(--sr-ink)!important;overflow-wrap:anywhere!important}body:has(.sendora-dashboard) .dashboard-primary-button{border-radius:999px!important;background:var(--sr-coral)!important;color:#fff!important}body:has(.sendora-dashboard) .dashboard-signout{margin-top:16px!important;padding:18px!important;border:1px solid var(--sr-line)!important;border-radius:15px!important;background:#fff!important}
+.member-page{width:100%!important;max-width:none!important;min-height:calc(100vh - 150px)!important;margin:0!important;padding:58px 18px 78px!important;display:grid!important;place-items:center!important;background:radial-gradient(ellipse at top left,#fff0e9 0%,transparent 48%),#f8f7f5!important}.member-card,.sendora-member-card,.signup-form-card,.myus-membership-card{width:min(100%,560px)!important;padding:clamp(22px,4vw,36px)!important;border:1px solid var(--sr-line)!important;border-radius:23px!important;background:#fff!important;color:var(--sr-ink)!important;box-shadow:var(--sr-shadow)!important}.member-card h1,.sendora-member-card h2,.signup-form-card h2{color:var(--sr-ink)!important;font-family:'Playfair Display',Georgia,serif!important}.member-lead,.sendora-member-card p,.signup-form-card p{color:var(--sr-muted)!important}.member-tabs{padding:5px!important;border-radius:999px!important;background:#f4f1ed!important}.member-tabs button{border-radius:999px!important;color:var(--sr-muted)!important}.member-tabs button[aria-pressed=true]{background:var(--sr-ink)!important;color:#fff!important}.member-form{display:grid!important;gap:14px!important}.member-form[hidden]{display:none!important}.member-form label{display:grid!important;gap:7px!important;color:var(--sr-ink)!important;font-size:12px!important;font-weight:700!important}.member-form input{width:100%!important}.member-submit{width:100%!important}.member-notice{padding:14px 16px!important;border-radius:12px!important;background:var(--sr-soft)!important;color:var(--sr-muted)!important}
+/* Login / signup landing */
+.myus-hero{width:min(1280px,calc(100% - 56px))!important;margin:30px auto 0!important;padding:clamp(28px,4.5vw,62px)!important;display:grid!important;grid-template-columns:1fr 1fr!important;align-items:center!important;gap:42px!important;border:1px solid var(--sr-line)!important;border-radius:28px!important;background:linear-gradient(120deg,#fff,#fff8f4)!important;box-shadow:var(--sr-shadow)!important}.myus-hero h1{font:800 clamp(40px,5vw,64px)/1.05 'Playfair Display',Georgia,serif!important;letter-spacing:-1.4px!important;color:var(--sr-ink)!important}.myus-hero h1 em{color:var(--sr-coral)!important}.myus-hero-sub{max-width:510px!important;color:var(--sr-muted)!important;font-size:14px!important;line-height:1.8!important}.myus-hero-photo{min-height:360px!important;border-radius:22px!important;overflow:hidden!important;background:var(--sr-sand)!important}.myus-hero-photo img{width:100%!important;height:100%!important;min-height:360px!important;object-fit:cover!important}.myus-category-intro,.myus-stats,.myus-how,.myus-benefits{width:min(1200px,calc(100% - 56px))!important;margin:0 auto!important;padding-top:65px!important;padding-bottom:35px!important}.myus-category-intro h2,.myus-stats h2{font:750 clamp(30px,4vw,46px)/1.12 'Playfair Display',Georgia,serif!important}.myus-category-intro>p:last-of-type,.myus-stats p{color:var(--sr-muted)!important}
+/* Support and tracking pages */
+.support-top{display:flex!important}.support-brand{font-size:20px!important;font-weight:850!important;letter-spacing:-.5px!important}.support-brand small{margin-left:8px!important;padding:5px 8px!important;border-radius:99px!important;background:var(--sr-soft)!important;color:var(--sr-coral-dark)!important;font-size:9px!important;letter-spacing:1px!important}.support-wrap,.track-main,.orders-main,.notifications-main{min-height:60vh!important}.support-wrap>section,.track-main>section,.orders-main>section,.notifications-main>section{min-width:0!important}.support-card,.support-panel,.ticket-card,.order-card,.notification-card,.track-card{border:1px solid var(--sr-line)!important;border-radius:17px!important;background:#fff!important;box-shadow:0 6px 22px #2b1b3508!important}
+/* Footer and small screens */
+body>footer{width:100%!important;box-sizing:border-box!important;padding:26px clamp(18px,4vw,58px)!important;border-top:1px solid var(--sr-line)!important;background:#fff!important;color:var(--sr-muted)!important}
+@media(max-width:1120px){body>header.topbar,body>header.commerce-header,body>header.myus-header,body>header.support-top{gap:10px!important;padding-left:18px!important;padding-right:18px!important}body>header nav{gap:2px!important}body>header nav a{padding:8px 7px!important;font-size:10px!important}body>header .brand small,body>header .commerce-brand small,body>header .myus-logo small{display:none!important}.categories{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){
+ body>header.topbar,body>header.commerce-header,body>header.myus-header,body>header.support-top{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-rows:auto auto!important;align-items:center!important;align-content:start!important;gap:9px!important;min-height:66px!important;padding:10px 14px!important}
+ body>header .brand,body>header .commerce-brand,body>header .myus-logo,body>header .support-brand{grid-column:1!important;grid-row:1!important;min-width:0!important}
+ body>header .brand-mark,body>header .myus-logo-mark{width:38px!important;height:38px!important;border-radius:11px!important}
+ body>header .brand b,body>header .myus-logo b,body>header .commerce-brand>span{font-size:14px!important}
+ body>header .sendora-header-tools{grid-column:2!important;grid-row:1!important;display:flex!important;gap:6px!important}
+ body>header .sendora-wallet-nav{min-height:38px!important;padding:4px 7px!important;gap:5px!important}
+ body>header .sendora-wallet-icon{width:27px!important;height:27px!important}
+ body>header .sendora-wallet-copy small{font-size:7px!important}
+ body>header .sendora-wallet-copy strong{font-size:10px!important}
+ body>header .sendora-cart-nav{width:38px!important;height:38px!important}
+ body>header .sendora-global-menu-toggle{grid-column:3!important;grid-row:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;min-width:40px!important;border:1px solid var(--sr-line)!important;border-radius:11px!important;background:#fff!important;color:var(--sr-ink)!important;font-size:23px!important;cursor:pointer!important}
+ body>header nav{grid-column:1/-1!important;grid-row:2!important;display:none!important;position:static!important;width:100%!important;max-height:min(65vh,460px)!important;overflow-y:auto!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;margin:0!important;padding:8px 0 2px!important;border-top:1px solid var(--sr-line)!important;background:#fff!important}
+ body>header.sendora-menu-open nav{display:flex!important}
+ body>header nav a{display:flex!important;justify-content:flex-start!important;width:100%!important;min-height:45px!important;padding:11px 12px!important;border-bottom:1px solid #f2eeea!important;border-radius:8px!important;color:var(--sr-ink)!important;font-size:13px!important;white-space:normal!important}
+ body>header nav a:last-child{border-bottom:0!important}
+ body>header .nav-cta,body>header .myus-header-cta,body>header .member-link{display:none!important}
+ .hero{width:calc(100% - 28px)!important;min-height:0!important;margin:14px auto 0!important;padding:26px 20px!important;grid-template-columns:1fr!important;gap:24px!important;border-radius:22px!important}
+ .hero h1{font-size:clamp(38px,10vw,54px)!important;letter-spacing:-1.1px!important}.hero-copy>p{font-size:14px!important}.hero-image,.hero-image>img{min-height:270px!important}.hero-actions{gap:9px!important}.hero-actions .btn{flex:1 1 140px!important;justify-content:center!important}
+ .intro,.categories,.how,.world{width:calc(100% - 32px)!important}.intro{padding:54px 0 20px!important;grid-template-columns:1fr!important;gap:10px!important}.intro h2,.how h2,.world h2{font-size:34px!important}.intro>p{font-size:13px!important}.categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:18px 0 52px!important}.category-card{min-height:126px!important;padding:14px!important}.category-card b{font-size:12px!important}.category-card small{font-size:9px!important}.how{padding:50px 0!important}.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-top:24px!important}.steps article{min-height:160px!important;padding:16px!important}.steps h3{font-size:16px!important}.steps p{font-size:11px!important}.world{margin-bottom:44px!important;padding:46px 18px!important}
+ .commerce-main,.orders-main,.notifications-main,.track-main,.support-wrap{width:calc(100% - 30px)!important;padding:28px 0 54px!important}.shop-intro h1,.cart-main h1,.product-info h1,.gift-guide-main h1,.orders-main h1,.notifications-main h1,.track-main h1,.support-wrap h1{font-size:36px!important}.shop-tools{align-items:stretch!important}.shop-tools form{flex-basis:100%!important}.shop-tools label{flex:1 1 100%!important;justify-content:space-between!important}.shop-tools label select{flex:1!important}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.shop-card-body{padding:12px!important}.shop-card-body h2,.shop-card h2,.shop-card h2 a{font-size:15px!important}.shop-price,.product-price{font-size:17px!important}.product-layout,.cart-layout{grid-template-columns:1fr!important;gap:18px!important}.cart-summary{padding:17px!important}.product-photo{max-height:430px!important}.product-photo img{max-height:430px!important;object-fit:contain!important}
+ body:has(.sendora-dashboard) .sendora-dashboard{padding:25px 14px 44px!important}body:has(.sendora-dashboard) .dashboard-heading{align-items:flex-start!important;flex-direction:column!important;gap:12px!important}body:has(.sendora-dashboard) .dashboard-heading h1{font-size:29px!important}body:has(.sendora-dashboard) .dashboard-shop-link{width:100%!important;justify-content:center!important;box-sizing:border-box!important}body:has(.sendora-dashboard) .dashboard-welcome{align-items:center!important;flex-wrap:wrap!important;padding:16px!important;gap:10px!important}body:has(.sendora-dashboard) .dashboard-welcome-copy{flex:1 1 calc(100% - 66px)!important}body:has(.sendora-dashboard) .dashboard-status{margin-left:62px!important}body:has(.sendora-dashboard) .dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin-bottom:27px!important}body:has(.sendora-dashboard) .dashboard-shortcut{align-items:flex-start!important;flex-direction:column!important;min-height:100px!important;padding:12px!important;gap:8px!important}body:has(.sendora-dashboard) .dashboard-shortcut>b{display:none!important}body:has(.sendora-dashboard) .dashboard-panels{grid-template-columns:1fr!important}body:has(.sendora-dashboard) .dashboard-panel{padding:17px!important}
+ .member-page{padding:30px 14px 48px!important}.member-card,.sendora-member-card,.signup-form-card,.myus-membership-card{padding:22px 17px!important;border-radius:18px!important}
+ .myus-hero{width:calc(100% - 28px)!important;margin:14px auto 0!important;padding:24px 18px!important;grid-template-columns:1fr!important;gap:22px!important;border-radius:21px!important}.myus-hero h1{font-size:40px!important}.myus-hero-photo,.myus-hero-photo img{min-height:250px!important}.myus-category-intro,.myus-stats,.myus-how,.myus-benefits{width:calc(100% - 32px)!important;padding-top:42px!important}
+}
+@media(max-width:420px){body>header .brand small,body>header .myus-logo small,body>header .commerce-brand small{display:none!important}.sendora-wallet-copy{display:none!important}.sendora-wallet-nav{width:38px!important;justify-content:center!important}.hero h1{font-size:36px!important}.categories{grid-template-columns:1fr 1fr!important}.shop-grid{gap:8px!important}.shop-card-body{padding:10px!important}.shop-card-body h2,.shop-card h2,.shop-card h2 a{font-size:14px!important}.shop-price,.product-price{font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* SENDORA BRAND ABOVE NAV + VISIBLE WALLET AMOUNT */
+/* Desktop and tablet: brand gets a full row; navigation and account tools sit beneath it. */
+body>header.topbar,body>header.commerce-header,body>header.myus-header,body>header.support-top{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;align-items:center!important;column-gap:20px!important;row-gap:9px!important;padding-top:13px!important;padding-bottom:12px!important}
+body>header .brand,body>header .commerce-brand,body>header .myus-logo,body>header .support-brand{grid-column:1/-1!important;grid-row:1!important;justify-self:center!important;justify-content:center!important;text-align:center!important}
+body>header nav{grid-column:2!important;grid-row:2!important;justify-self:center!important;flex-wrap:wrap!important}
+body>header .sendora-header-tools{grid-column:1!important;grid-row:2!important;justify-self:start!important}
+body>header .nav-cta,body>header .myus-header-cta,body>header .member-link{grid-column:3!important;grid-row:2!important;justify-self:end!important}
+body>header .sendora-wallet-nav{min-width:126px!important;gap:9px!important;padding:6px 11px!important}
+body>header .sendora-wallet-copy{display:grid!important;min-width:0!important}
+body>header .sendora-wallet-copy strong{display:block!important;max-width:120px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+/* Phone: centered Sendora masthead, wallet/cart/menu controls below, then expandable links. */
+@media(max-width:760px){
+ body>header.topbar,body>header.commerce-header,body>header.myus-header,body>header.support-top{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-rows:auto auto auto!important;align-items:center!important;row-gap:8px!important;padding:10px 13px!important}
+ body>header .brand,body>header .commerce-brand,body>header .myus-logo,body>header .support-brand{grid-column:1/-1!important;grid-row:1!important;justify-self:center!important;text-align:center!important}
+ body>header .sendora-header-tools{grid-column:1!important;grid-row:2!important;justify-self:start!important}
+ body>header .sendora-wallet-nav{min-width:118px!important;min-height:40px!important;padding:5px 9px!important;gap:8px!important}
+ body>header .sendora-wallet-copy{display:grid!important;gap:1px!important}
+ body>header .sendora-wallet-copy small{font-size:7px!important}
+ body>header .sendora-wallet-copy strong{display:block!important;max-width:92px!important;font-size:11px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+ body>header .sendora-global-menu-toggle{grid-column:3!important;grid-row:2!important}
+ body>header nav{grid-column:1/-1!important;grid-row:3!important}
+ body>header .nav-cta,body>header .myus-header-cta,body>header .member-link{display:none!important}
+}
+@media(max-width:420px){
+ body>header .sendora-wallet-nav{min-width:108px!important;width:auto!important;justify-content:flex-start!important}
+ body>header .sendora-wallet-copy{display:grid!important}
+ body>header .sendora-wallet-copy small{display:block!important}
+ body>header .sendora-wallet-copy strong{max-width:82px!important;font-size:10px!important}
+}
+
+
+
+/* SENDORA HEADER POLISH — balanced controls and refined vertical menu */
+body>header.topbar,body>header.commerce-header,body>header.myus-header,body>header.support-top{
+  border-bottom:1px solid #eae2ef!important;
+  box-shadow:0 8px 26px rgba(43,27,53,.065)!important;
+  background:rgba(255,255,255,.98)!important;
+}
+body>header .brand,body>header .commerce-brand,body>header .myus-logo,body>header .support-brand{
+  min-height:48px!important;
+}
+body>header nav a{
+  transition:background .18s ease,color .18s ease,transform .18s ease!important;
+}
+body>header nav a:hover{
+  transform:translateY(-1px)!important;
+}
+.sendora-wallet-nav, .sendora-cart-nav{
+  box-shadow:0 4px 12px rgba(43,27,53,.045)!important;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important;
+}
+.sendora-wallet-nav:hover,.sendora-cart-nav:hover{
+  transform:translateY(-2px)!important;
+  border-color:#f0c7c0!important;
+  box-shadow:0 8px 18px rgba(43,27,53,.08)!important;
+}
+@media(max-width:760px){
+  body>header.topbar,body>header.commerce-header,body>header.myus-header,body>header.support-top{
+    display:grid!important;
+    grid-template-columns:48px minmax(0,1fr) auto!important;
+    grid-template-rows:auto auto auto!important;
+    column-gap:10px!important;
+    row-gap:9px!important;
+    min-height:0!important;
+    padding:12px 14px 10px!important;
+    border-bottom:1px solid #eae2ef!important;
+    border-radius:0 0 16px 16px!important;
+    box-shadow:0 8px 24px rgba(43,27,53,.07)!important;
+  }
+  body>header .brand,body>header .commerce-brand,body>header .myus-logo,body>header .support-brand{
+    grid-column:1/-1!important;
+    grid-row:1!important;
+    justify-self:center!important;
+    padding:2px 0 5px!important;
+  }
+  body>header .brand-mark,body>header .myus-logo-mark{
+    width:40px!important;height:40px!important;border-radius:13px!important;
+    box-shadow:0 7px 16px rgba(237,107,97,.22)!important;
+  }
+  body>header .sendora-global-menu-toggle{
+    grid-column:1!important;grid-row:2!important;
+    display:inline-flex!important;justify-self:start!important;align-self:center!important;
+    width:44px!important;height:44px!important;min-width:44px!important;
+    border:1px solid #eee2dc!important;border-radius:14px!important;
+    background:linear-gradient(145deg,#fff 0%,#fff8f5 100%)!important;
+    color:#2b1b35!important;font-size:24px!important;font-weight:700!important;
+    box-shadow:0 5px 14px rgba(43,27,53,.075)!important;
+    transition:transform .18s ease,background .18s ease!important;
+  }
+  body>header .sendora-global-menu-toggle:active{transform:scale(.96)!important}
+  body>header .sendora-header-tools{
+    grid-column:3!important;grid-row:2!important;
+    justify-self:end!important;display:flex!important;align-items:center!important;
+    gap:7px!important;max-width:100%!important;overflow:visible!important;
+  }
+  body>header .sendora-wallet-nav{
+    min-width:112px!important;min-height:42px!important;padding:5px 9px!important;
+    gap:7px!important;border-radius:13px!important;background:#fff!important;
+  }
+  body>header .sendora-wallet-icon{width:29px!important;height:29px!important;border-radius:9px!important}
+  body>header .sendora-wallet-copy{display:grid!important;gap:1px!important}
+  body>header .sendora-wallet-copy small{display:block!important;font-size:7px!important}
+  body>header .sendora-wallet-copy strong{display:block!important;max-width:86px!important;font-size:10px!important}
+  body>header .sendora-cart-nav{width:42px!important;height:42px!important;border-radius:13px!important}
+  body>header nav{
+    grid-column:1/-1!important;grid-row:3!important;
+    display:none!important;flex-direction:column!important;align-items:stretch!important;
+    justify-content:flex-start!important;gap:2px!important;
+    width:100%!important;max-height:min(68vh,520px)!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    margin:1px 0 2px!important;padding:9px!important;
+    border:1px solid #eae2ef!important;border-radius:17px!important;
+    background:linear-gradient(180deg,#fff 0%,#fffaf7 100%)!important;
+    box-shadow:0 16px 34px rgba(43,27,53,.12)!important;
+  }
+  body>header.sendora-menu-open nav{display:flex!important}
+  body>header nav a{
+    position:relative!important;display:flex!important;align-items:center!important;
+    width:100%!important;min-height:48px!important;padding:10px 13px 10px 48px!important;
+    border:0!important;border-radius:11px!important;background:transparent!important;
+    color:#26354b!important;font-size:13px!important;font-weight:700!important;
+    text-decoration:none!important;
+  }
+  body>header nav a::before{
+    position:absolute!important;left:13px!important;top:50%!important;
+    transform:translateY(-50%)!important;width:25px!important;height:25px!important;
+    display:grid!important;place-items:center!important;border-radius:8px!important;
+    background:#f2eaf6!important;color:#df665c!important;font-size:14px!important;
+  }
+  body>header nav a:nth-child(1)::before{content:"⌂"}
+  body>header nav a:nth-child(2)::before{content:"▣"}
+  body>header nav a:nth-child(3)::before{content:"✧"}
+  body>header nav a:nth-child(4)::before{content:"⌖"}
+  body>header nav a:nth-child(5)::before{content:"▤"}
+  body>header nav a:nth-child(6)::before{content:"₦"}
+  body>header nav a:nth-child(7)::before{content:"♙"}
+  body>header nav a:nth-child(8)::before{content:"?"}
+  body>header nav a:hover,body>header nav a:focus-visible{
+    background:#f2eaf6!important;color:#58366f!important;transform:none!important;
+  }
+  body>header nav a:last-child{border-bottom:0!important}
+  body>header .nav-cta,body>header .myus-header-cta,body>header .member-link{display:none!important}
+}
+@media(max-width:420px){
+  body>header.topbar,body>header.commerce-header,body>header.myus-header,body>header.support-top{
+    padding-left:11px!important;padding-right:11px!important;
+  }
+  body>header .sendora-wallet-nav{min-width:105px!important;padding:5px 7px!important}
+  body>header .sendora-wallet-copy strong{max-width:75px!important;font-size:9px!important}
+  body>header .sendora-global-menu-toggle{width:42px!important;height:42px!important;min-width:42px!important}
+  body>header nav{padding:7px!important}
+}
+
+
+/* SENDORA HEADER DE-CLUTTER — compact phone masthead and calmer menu */
+
+@media(max-width:760px){
+ body>header.topbar,body>header.commerce-header,body>header.myus-header,body>header.support-top{
+  grid-template-columns:44px minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto!important;
+  column-gap:8px!important;row-gap:5px!important;
+  padding:8px 12px 9px!important;
+  border-radius:0 0 13px 13px!important;
+ }
+ body>header .brand,body>header .commerce-brand,body>header .myus-logo,body>header .support-brand{
+  min-height:0!important;padding:0 0 3px!important;gap:8px!important;
+ }
+ body>header .brand-mark,body>header .myus-logo-mark{
+  width:34px!important;height:34px!important;border-radius:10px!important;
+ }
+ body>header .brand small,body>header .commerce-brand small,body>header .myus-logo small,body>header .support-brand small{
+  display:none!important;
+ }
+ body>header .brand b,body>header .commerce-brand span,body>header .myus-logo b{
+  font-size:17px!important;line-height:1.1!important;letter-spacing:.5px!important;
+ }
+ body>header .sendora-global-menu-toggle{
+  width:40px!important;height:40px!important;min-width:40px!important;
+  border-radius:11px!important;font-size:21px!important;
+  box-shadow:none!important;
+ }
+ body>header .sendora-header-tools{
+  gap:6px!important;align-self:center!important;
+ }
+ body>header .sendora-wallet-nav{
+  min-width:0!important;width:auto!important;min-height:38px!important;
+  padding:4px 8px!important;gap:6px!important;border-radius:11px!important;
+  box-shadow:none!important;
+ }
+ body>header .sendora-wallet-icon{width:25px!important;height:25px!important}
+ body>header .sendora-wallet-copy{display:grid!important;gap:0!important}
+ body>header .sendora-wallet-copy small{display:none!important}
+ body>header .sendora-wallet-copy strong{max-width:74px!important;font-size:10px!important;line-height:1.2!important}
+ body>header .sendora-cart-nav{width:38px!important;height:38px!important;border-radius:11px!important;box-shadow:none!important}
+ body>header nav{
+  margin:5px 0 1px!important;padding:7px!important;gap:2px!important;
+  border-radius:13px!important;box-shadow:0 9px 22px rgba(43,27,53,.08)!important;
+  max-height:min(62vh,440px)!important;
+ }
+ body>header nav a{
+  min-height:40px!important;padding:8px 10px 8px 43px!important;
+  font-size:13px!important;border-radius:9px!important;
+ }
+ body>header nav a::before{left:10px!important;width:24px!important;height:24px!important}
+}
+@media(max-width:360px){
+ body>header.topbar,body>header.commerce-header,body>header.myus-header,body>header.support-top{padding-left:9px!important;padding-right:9px!important;column-gap:6px!important}
+ body>header .sendora-wallet-copy strong{max-width:63px!important;font-size:9px!important}
+ body>header .sendora-wallet-nav{padding-left:6px!important;padding-right:6px!important}
+ body>header .sendora-cart-nav{width:35px!important;height:36px!important}
+ body>header .sendora-global-menu-toggle{width:38px!important;height:38px!important;min-width:38px!important}
+}
+
+
+/* SENDORA HOMEPAGE HEADER SPACING — utility row separated from navigation */
+@media(min-width:761px){
+ body>header.topbar{
+  display:grid!important;
+  grid-template-columns:auto auto minmax(0,1fr) auto auto!important;
+  grid-template-rows:auto auto auto!important;
+  column-gap:22px!important;row-gap:13px!important;
+  padding:18px clamp(22px,4vw,58px) 16px!important;
+ }
+ body>header.topbar .brand{grid-column:1/-1!important;grid-row:1!important;justify-self:center!important;margin-bottom:3px!important}
+ body>header.topbar .sendora-global-menu-toggle{display:none!important}
+ body>header.topbar .sendora-header-tools{grid-column:1!important;grid-row:2!important;justify-self:start!important;display:flex!important;gap:12px!important}
+ body>header.topbar .member-link{grid-column:4!important;grid-row:2!important;justify-self:end!important;display:inline-flex!important}
+ body>header.topbar #create-account-nav{grid-column:5!important;grid-row:2!important;justify-self:end!important;display:inline-flex!important}
+ body>header.topbar>.nav-cta:not(#create-account-nav){grid-column:3!important;grid-row:2!important;justify-self:end!important}
+ body>header.topbar nav{grid-column:1/-1!important;grid-row:3!important;justify-self:center!important;width:100%!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:8px 12px!important;padding-top:10px!important;border-top:1px solid #f0e9e3!important}
+ body>header.topbar nav a{padding:9px 13px!important;min-height:40px!important;border-radius:10px!important;font-size:13px!important}
+}
+
+
+/* SENDORA HOMEPAGE HEADER OVERLAP FIX — explicit non-overlapping rows */
+@media(max-width:900px){
+ body>header.topbar{
+  display:grid!important;
+  grid-template-columns:44px minmax(0,1fr) max-content!important;
+  grid-template-rows:auto auto auto!important;
+  grid-template-areas:"brand brand brand" "menu . tools" "nav nav nav"!important;
+  align-items:center!important;justify-items:stretch!important;
+  column-gap:10px!important;row-gap:9px!important;
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+  min-height:0!important;height:auto!important;
+  padding:12px 14px 11px!important;
+  overflow:visible!important;
+ }
+ body>header.topbar>.brand{grid-area:brand!important;grid-column:1/-1!important;grid-row:1!important;justify-self:center!important;min-width:0!important;margin:0!important;padding:0 0 3px!important}
+ body>header.topbar>.sendora-global-menu-toggle{grid-area:menu!important;grid-column:1!important;grid-row:2!important;justify-self:start!important;align-self:center!important;position:relative!important;margin:0!important}
+ body>header.topbar>.sendora-header-tools{grid-area:tools!important;grid-column:3!important;grid-row:2!important;justify-self:end!important;align-self:center!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:8px!important;width:max-content!important;max-width:100%!important;min-width:0!important;overflow:visible!important;margin:0!important}
+ body>header.topbar>.sendora-header-tools>.sendora-wallet-nav{display:inline-flex!important;flex:0 1 auto!important;min-width:0!important;max-width:150px!important;white-space:nowrap!important}
+ body>header.topbar>.sendora-header-tools>.sendora-cart-nav{display:inline-flex!important;flex:0 0 40px!important}
+ body>header.topbar>nav#nav{grid-area:nav!important;grid-column:1/-1!important;grid-row:3!important;position:relative!important;inset:auto!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;margin:0!important}
+ body>header.topbar>.nav-cta,body>header.topbar>.member-link{display:none!important}
+}
+@media(max-width:420px){
+ body>header.topbar{grid-template-columns:40px minmax(0,1fr) max-content!important;column-gap:7px!important;padding:10px 10px 9px!important}
+ body>header.topbar>.sendora-header-tools{gap:6px!important}
+ body>header.topbar>.sendora-header-tools>.sendora-wallet-nav{max-width:122px!important;padding:4px 7px!important}
+ body>header.topbar>.sendora-header-tools>.sendora-cart-nav{flex-basis:37px!important;width:37px!important;height:37px!important}
+}
+
+
+/* SENDORA HOMEPAGE SIGN-IN POPUP */
+body.sendora-home.sendora-modal-lock{overflow:hidden!important}
+body.sendora-home .sendora-join-section{display:none;position:fixed;inset:0;z-index:100000;width:100%;height:100dvh;max-height:100dvh;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:30px 6%;margin:0;background:rgba(17,10,24,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);grid-template-columns:minmax(0,.82fr) minmax(320px,560px);justify-content:center;align-content:center;align-items:center;gap:clamp(24px,5vw,70px);opacity:0;visibility:hidden;transition:opacity .24s ease,visibility .24s ease}
+body.sendora-home .sendora-join-section.sendora-modal-open{display:grid;opacity:1;visibility:visible;animation:sendoraHomeModalIn .24s ease both}
+body.sendora-home .sendora-join-copy{color:#fff;max-width:390px}
+body.sendora-home .sendora-join-copy h2,body.sendora-home .sendora-join-copy>p:not(.signup-eyebrow),body.sendora-home .sendora-join-copy .account-points{color:#fff}
+body.sendora-home .sendora-member-card{position:relative;width:100%;max-width:560px;max-height:calc(100dvh - 50px);overflow-y:auto;box-sizing:border-box;border:0;border-radius:18px;padding:34px 32px 28px;background:#fff;box-shadow:0 25px 90px rgba(0,0,0,.32)}
+body.sendora-home .sendora-modal-close{position:absolute;top:12px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:#f2eaf6;color:#2b1b35;font-size:25px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2}
+body.sendora-home .sendora-modal-close:hover{background:#e7d9ef}
+@keyframes sendoraHomeModalIn{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){body.sendora-home .sendora-join-section{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;padding:18px 14px;gap:12px}body.sendora-home .sendora-join-copy{display:none}body.sendora-home .sendora-member-card{max-width:480px;max-height:calc(100dvh - 36px);padding:30px 19px 22px}}

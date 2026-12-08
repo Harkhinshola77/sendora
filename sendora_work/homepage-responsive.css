@@ -1,0 +1,371 @@
+/* Sendora homepage responsive refinement */
+@media (max-width: 900px) {
+  body > header.topbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+    align-items: center !important;
+    gap: 12px !important;
+    height: auto !important;
+    min-height: 76px !important;
+    padding: 10px 4% !important;
+  }
+  body > header.topbar > .brand { grid-column: 1; grid-row: 1; min-width: 0 !important; }
+  body > header.topbar > .sendora-header-tools { grid-column: 2; grid-row: 1; }
+  body > header.topbar > .menu { display: inline-flex !important; grid-column: 3; grid-row: 1; align-items: center !important; justify-content: center !important; width: 42px !important; height: 42px !important; padding: 0 !important; border: 1px solid #eee3d8 !important; border-radius: 12px !important; background: #fff !important; }
+  body > header.topbar > nav { display: none !important; }
+  body > header.topbar > nav.show {
+    display: flex !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 10px 18px 16px !important;
+    background: #fffdfa !important;
+    border-top: 1px solid #eee3d8 !important;
+    box-shadow: 0 16px 30px rgba(23,36,58,.12) !important;
+    z-index: 10002 !important;
+  }
+  body > header.topbar > nav.show a { display: flex !important; min-height: 44px !important; align-items: center !important; border-bottom: 1px solid #f0e9e2 !important; font-size: 14px !important; }
+  body > header.topbar > nav.show a:last-child { border-bottom: 0 !important; }
+  body > header.topbar > .nav-cta,
+  body > header.topbar > .member-link { display: none !important; }
+}
+@media (max-width: 760px) {
+  body > header.topbar { min-height: 70px !important; padding: 9px 5% !important; gap: 8px !important; }
+  body > header.topbar .brand-mark { width: 38px !important; height: 38px !important; font-size: 23px !important; }
+  body > header.topbar .brand b { font-size: 17px !important; letter-spacing: 1.1px !important; }
+  body > header.topbar .brand small { font-size: 8px !important; }
+  body > header.topbar .sendora-header-tools .sendora-wallet-nav { max-width: 118px !important; padding: 6px 8px !important; }
+  body > header.topbar .sendora-wallet-copy small { font-size: 7px !important; }
+  body > header.topbar .sendora-wallet-copy strong { font-size: 10px !important; }
+  body > header.topbar .sendora-cart-nav { width: 38px !important; height: 40px !important; }
+  .hero { grid-template-columns: minmax(0, 1fr) !important; gap: 22px !important; padding: 28px 6% 42px !important; min-height: 0 !important; }
+  .hero-image { grid-row: 1 !important; height: clamp(220px, 62vw, 330px) !important; border-radius: 10px 58px 10px 10px !important; }
+  .hero-copy { grid-row: 2 !important; }
+  .hero h1 { font-size: clamp(38px, 10vw, 48px) !important; line-height: 1.06 !important; margin: 14px 0 !important; }
+  .hero-copy > p { font-size: 15px !important; line-height: 1.7 !important; }
+  .hero-note { margin-top: 22px !important; line-height: 1.6 !important; }
+  .intro { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; padding: 38px 6% 24px !important; }
+  .intro h2, .how h2, .world h2 { font-size: clamp(30px, 8vw, 36px) !important; line-height: 1.12 !important; }
+  .intro > p { margin: 0 !important; font-size: 13px !important; }
+  .categories { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 10px !important; padding: 18px 6% 46px !important; }
+  .category-card { min-height: 138px !important; padding: 14px !important; }
+  .category-card b { font-size: 12px !important; }
+  .category-card small { font-size: 10px !important; line-height: 1.4 !important; }
+  .how { padding: 54px 6% !important; }
+  .steps { grid-template-columns: minmax(0,1fr) !important; gap: 18px !important; margin-top: 30px !important; }
+  .steps article { padding: 16px 16px 14px !important; border: 1px solid #eee3d8 !important; border-radius: 15px !important; background: #fffdfa !important; }
+  .steps h3 { margin: 10px 0 7px !important; }
+  .world { padding: 54px 7% 62px !important; }
+  footer { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; padding: 26px 6% !important; }
+}
+@media (max-width: 390px) {
+  body > header.topbar { grid-template-columns: minmax(0,1fr) auto auto !important; gap: 5px !important; }
+  body > header.topbar .brand { gap: 7px !important; }
+  body > header.topbar .brand small { display: none !important; }
+  body > header.topbar .sendora-header-tools { gap: 5px !important; }
+  body > header.topbar .sendora-header-tools .sendora-wallet-nav { max-width: 96px !important; }
+  body > header.topbar .menu { width: 38px !important; }
+  .hero-actions { gap: 9px !important; }
+  .btn { padding: 13px 16px !important; font-size: 12px !important; }
+}
+
+/* Touch-first layout: also applies when mobile browsers request a desktop-width viewport */
+@media (hover: none) and (pointer: coarse) {
+  body > header.topbar {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+    height: auto !important;
+    min-height: 70px !important;
+    padding: 9px 5% !important;
+    position: sticky !important;
+    top: 0 !important;
+  }
+  body > header.topbar > .brand { grid-column: 1; grid-row: 1; min-width: 0 !important; gap: 7px !important; }
+  body > header.topbar .brand-mark { width: 38px !important; height: 38px !important; font-size: 23px !important; }
+  body > header.topbar .brand b { font-size: 17px !important; letter-spacing: 1.1px !important; }
+  body > header.topbar .brand small { display: none !important; }
+  body > header.topbar > .sendora-header-tools { grid-column: 2; grid-row: 1; gap: 6px !important; }
+  body > header.topbar .sendora-header-tools .sendora-wallet-nav { max-width: 108px !important; padding: 6px 8px !important; }
+  body > header.topbar .sendora-wallet-copy small { font-size: 7px !important; }
+  body > header.topbar .sendora-wallet-copy strong { font-size: 10px !important; }
+  body > header.topbar .sendora-cart-nav { width: 38px !important; height: 40px !important; }
+  body > header.topbar > .menu { display: inline-flex !important; grid-column: 3; grid-row: 1; align-items: center !important; justify-content: center !important; width: 38px !important; height: 40px !important; padding: 0 !important; border: 1px solid #eee3d8 !important; border-radius: 12px !important; background: #fff !important; }
+  body > header.topbar > nav { display: none !important; }
+  body > header.topbar > nav.show { display: flex !important; position: absolute !important; top: 100% !important; left: 0 !important; right: 0 !important; flex-direction: column !important; gap: 0 !important; padding: 10px 18px 16px !important; background: #fffdfa !important; border-top: 1px solid #eee3d8 !important; box-shadow: 0 16px 30px rgba(23,36,58,.12) !important; z-index: 10002 !important; }
+  body > header.topbar > nav.show a { display: flex !important; min-height: 44px !important; align-items: center !important; border-bottom: 1px solid #f0e9e2 !important; font-size: 14px !important; }
+  body > header.topbar > .nav-cta, body > header.topbar > .member-link { display: none !important; }
+  .hero { grid-template-columns: minmax(0,1fr) !important; gap: 22px !important; padding: 28px 6% 42px !important; min-height: 0 !important; }
+  .hero-image { grid-row: 1 !important; height: clamp(220px,62vw,330px) !important; border-radius: 10px 58px 10px 10px !important; }
+  .hero-copy { grid-row: 2 !important; }
+  .hero h1 { font-size: clamp(38px,10vw,48px) !important; line-height: 1.06 !important; margin: 14px 0 !important; }
+  .hero-copy > p { font-size: 15px !important; line-height: 1.7 !important; }
+  .hero-note { margin-top: 22px !important; line-height: 1.6 !important; }
+  .intro { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 8px !important; padding: 38px 6% 24px !important; }
+  .intro h2, .how h2, .world h2 { font-size: clamp(30px,8vw,36px) !important; line-height: 1.12 !important; }
+  .intro > p { margin: 0 !important; font-size: 13px !important; }
+  .categories { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; padding: 18px 6% 46px !important; }
+  .category-card { min-height: 138px !important; padding: 14px !important; }
+  .category-card b { font-size: 12px !important; }
+  .category-card small { font-size: 10px !important; line-height: 1.4 !important; }
+  .how { padding: 54px 6% !important; }
+  .steps { grid-template-columns: minmax(0,1fr) !important; gap: 18px !important; margin-top: 30px !important; }
+  .steps article { padding: 16px 16px 14px !important; border: 1px solid #eee3d8 !important; border-radius: 15px !important; background: #fffdfa !important; }
+  .steps h3 { margin: 10px 0 7px !important; }
+  .world { padding: 54px 7% 62px !important; }
+  footer { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; padding: 26px 6% !important; }
+}
+
+/* Opaque mobile dropdown surface and readable menu links */
+@media (hover: none) and (pointer: coarse) {
+  body > header.topbar { overflow: visible !important; isolation: isolate !important; }
+  body > header.topbar > nav.show {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #17243a !important;
+    background: #fffdfa !important;
+    background-color: #fffdfa !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border: 1px solid #eee3d8 !important;
+    border-top: 1px solid #eee3d8 !important;
+    border-radius: 0 0 18px 18px !important;
+    box-shadow: 0 18px 32px rgba(23,36,58,.18) !important;
+    z-index: 10020 !important;
+    isolation: isolate !important;
+  }
+  body > header.topbar > nav.show a,
+  body > header.topbar > nav.show a:visited {
+    color: #17243a !important;
+    background: #fffdfa !important;
+    background-color: #fffdfa !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-shadow: none !important;
+    font-weight: 600 !important;
+    padding: 12px 4px !important;
+  }
+}
+
+/* Final mobile navigation correction: collapsed by default, compact dropdown when opened */
+@media (hover: none) and (pointer: coarse), (max-width: 760px) {
+  header.topbar { position: sticky !important; top: 0 !important; z-index: 10010 !important; overflow: visible !important; }
+  header.topbar button#menu,
+  header.topbar .menu#menu {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #17243a !important;
+    -webkit-text-fill-color: #17243a !important;
+    font-size: 25px !important;
+    line-height: 1 !important;
+    font-weight: 700 !important;
+    background: #fffdfa !important;
+    border: 1px solid #e9ded4 !important;
+    border-radius: 12px !important;
+    width: 42px !important;
+    height: 42px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative !important;
+    z-index: 10012 !important;
+  }
+  header.topbar nav#nav {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: min(72vh, 520px) !important;
+    overflow-y: auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 8px 18px 14px !important;
+    background: #fffdfa !important;
+    background-color: #fffdfa !important;
+    background-image: none !important;
+    opacity: 1 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    border: 1px solid #eee3d8 !important;
+    border-top: 1px solid #eee3d8 !important;
+    border-radius: 0 0 16px 16px !important;
+    box-shadow: 0 18px 32px rgba(23,36,58,.18) !important;
+    z-index: 10011 !important;
+  }
+  header.topbar nav#nav.show {
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  header.topbar nav#nav a,
+  header.topbar nav#nav.show a {
+    display: flex !important;
+    position: static !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 10px 6px !important;
+    margin: 0 !important;
+    color: #17243a !important;
+    background: #fffdfa !important;
+    background-color: #fffdfa !important;
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    border: 0 !important;
+    border-bottom: 1px solid #f0e9e2 !important;
+    text-shadow: none !important;
+  }
+  header.topbar nav#nav a:last-child { border-bottom: 0 !important; }
+}
+
+
+/* FINAL FIX: expanded mobile navigation participates in document flow */
+@media (hover: none) and (pointer: coarse), (max-width: 760px) {
+  body > header.topbar {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto auto !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    height: auto !important;
+    min-height: 70px !important;
+    overflow: visible !important;
+  }
+  body > header.topbar > .brand {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+  body > header.topbar > .sendora-header-tools {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+  body > header.topbar > button#menu {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+  }
+  body > header.topbar > nav#nav {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-height: min(65vh, 460px) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 8px 18px 14px !important;
+    transform: none !important;
+    border: 1px solid #eee3d8 !important;
+    border-radius: 0 0 16px 16px !important;
+    background: #fffdfa !important;
+    box-shadow: 0 12px 22px rgba(23,36,58,.10) !important;
+    z-index: 1 !important;
+  }
+  body > header.topbar > nav#nav.show {
+    display: flex !important;
+    position: static !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  body > header.topbar > nav#nav a,
+  body > header.topbar > nav#nav.show a {
+    position: static !important;
+    display: flex !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    padding: 10px 6px !important;
+    color: #17243a !important;
+    background: #fffdfa !important;
+    border-bottom: 1px solid #f0e9e2 !important;
+  }
+  body > header.topbar > nav#nav a:last-child {
+    border-bottom: 0 !important;
+  }
+}
+
+
+
+/* FINAL FIX: expanded mobile menu participates in document flow */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  body > header.topbar {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto auto !important;
+    grid-template-rows: auto !important;
+    height: auto !important;
+    min-height: 70px !important;
+    overflow: visible !important;
+    align-content: start !important;
+  }
+  body > header.topbar > .brand { grid-column: 1 !important; grid-row: 1 !important; }
+  body > header.topbar > .sendora-header-tools { grid-column: 2 !important; grid-row: 1 !important; }
+  body > header.topbar > button#menu { grid-column: 3 !important; grid-row: 1 !important; }
+  body > header.topbar > nav#nav {
+    display: none !important;
+    position: static !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: min(65vh, 460px) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 8px 18px 14px !important;
+    transform: none !important;
+    inset: auto !important;
+    background: #fffdfa !important;
+    border: 1px solid #eee3d8 !important;
+    border-radius: 0 0 16px 16px !important;
+    box-shadow: 0 12px 22px rgba(23,36,58,.10) !important;
+    z-index: 2 !important;
+  }
+  body > header.topbar > nav#nav.show {
+    display: flex !important;
+    position: static !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  body > header.topbar > nav#nav a,
+  body > header.topbar > nav#nav.show a {
+    position: static !important;
+    display: flex !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 10px 6px !important;
+    margin: 0 !important;
+    color: #17243a !important;
+    background: #fffdfa !important;
+    border: 0 !important;
+    border-bottom: 1px solid #f0e9e2 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  body > header.topbar > nav#nav a:last-child { border-bottom: 0 !important; }
+}

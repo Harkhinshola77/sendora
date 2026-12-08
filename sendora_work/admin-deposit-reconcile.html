@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17152b">
+<title>Sendora · Deposit Reconciliation</title>
+<style>
+:root{color-scheme:dark;--bg:#10101b;--panel:#1b1a2b;--line:#333149;--muted:#aaa8bd;--text:#f7f6ff;--accent:#8b78ff;--good:#36c995;--bad:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#282348 0,#10101b 52%);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:28px 16px}
+main{width:min(100%,620px);margin:5vh auto}.brand{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#b9afff;font-weight:800}.card{margin-top:18px;padding:28px;border:1px solid var(--line);border-radius:20px;background:rgba(27,26,43,.96);box-shadow:0 22px 70px #0005}h1{font-size:clamp(25px,5vw,34px);line-height:1.15;margin:8px 0 10px}.sub{color:var(--muted);margin:0 0 24px}.field{display:block;margin:18px 0 6px;font-size:13px;color:#d8d5e8;font-weight:650}input{width:100%;border:1px solid #45415f;border-radius:11px;padding:14px 15px;background:#12111e;color:white;font:inherit;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b78ff25}button{border:0;border-radius:11px;padding:13px 18px;background:var(--accent);color:#fff;font:700 14px inherit;cursor:pointer;width:100%;margin-top:18px}button:disabled{opacity:.55;cursor:wait}.secondary{background:#343149;margin-top:10px}.danger{background:#8b3947}.notice{border:1px solid #6b5d2c;background:#322c1b;color:#f4df9c;padding:13px 14px;border-radius:12px;font-size:13px;margin:18px 0}.result{display:none;margin-top:18px;padding:15px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.result.good{display:block;background:#123328;border:1px solid #236b53;color:#b8f5df}.result.bad{display:block;background:#351f25;border:1px solid #80434d;color:#ffd1d1}.small{font-size:12px;color:var(--muted);margin-top:18px}.hidden{display:none!important}.signed{font-size:13px;color:#c4bfd9;margin:0 0 10px}.refhint{font-size:12px;color:var(--muted);margin-top:7px}
+</style>
+<script id="wix-site-script" src="https://manage.wix.com/_api/headless-business-setup/v1/headless-business/site-script.js" data-client-id="47b1ee2e-b16e-4296-9306-9c18b7d66248" async></script></head>
+<body>
+<main>
+<div class="brand">SENDORA · ADMIN TOOLS</div>
+<section class="card">
+<div id="loginView">
+<h1>Deposit reconciliation</h1>
+<p class="sub">Sign in with your Sendora administrator account to verify a wallet deposit directly against Paystack.</p>
+<label class="field" for="email">Admin email</label>
+<input id="email" type="email" autocomplete="username" placeholder="Your admin email">
+<label class="field" for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="Your account password">
+<button id="loginBtn">Sign in securely</button>
+<div id="loginResult" class="result"></div>
+</div>
+<div id="toolView" class="hidden">
+<p class="signed" id="signedAs"></p>
+<h1>Reconcile a deposit</h1>
+<p class="sub">Paystack is checked before any wallet credit is attempted.</p>
+<div class="notice"><strong>Safety checks:</strong> only pending NGN Paystack deposits are eligible. The reference, successful payment status and exact amount must match. Already-credited deposits are handled idempotently.</div>
+<label class="field" for="reference">Sendora deposit reference</label>
+<input id="reference" type="text" autocomplete="off" spellcheck="false" placeholder="SNDW_… or KADO_…">
+<div class="refhint">Example: SNDW_… or KADO_…</div>
+<button id="verifyBtn">Verify with Paystack & reconcile</button>
+<div class="notice"><strong>Failed deposit cleanup:</strong> this action only closes a pending deposit when Paystack verifies the same reference and exact NGN amount with status failed or abandoned. Pending, ongoing, reversed, successful, missing, or mismatched records are never marked failed.</div>
+<button id="failBtn" class="danger">Verify failure & mark deposit failed</button>
+<div id="actionResult" class="result"></div>
+<button id="logoutBtn" class="secondary">Sign out</button>
+</div>
+<p class="small">This page does not display or request your Paystack secret key. Never share your password or one-time login code.</p>
+</section>
+</main>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.0/+esm";
+const SUPABASE_URL = "https://olpabwxwstmftmdjxgjx.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_E1H0fP9dmnYoQX7MhVp03Q_xiqI5XIs";
+const FUNCTION_URL = SUPABASE_URL + "/functions/v1/wallet-deposit-reconcile";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $ = id => document.getElementById(id);
+function showResult(id, message, good=false){const el=$(id);el.textContent=message;el.className="result "+(good?"good":"bad");}
+function showSession(session){$("loginView").classList.toggle("hidden",!!session);$("toolView").classList.toggle("hidden",!session);if(session)$("signedAs").textContent="Signed in as "+(session.user.email||"Sendora administrator");}
+async function refreshSession(){const {data:{session}}=await supabase.auth.getSession();showSession(session);return session;}
+$("loginBtn").addEventListener("click",async()=>{const email=$("email").value.trim(),password=$("password").value;if(!email||!password){showResult("loginResult","Enter your admin email and password.");return;}$("loginBtn").disabled=true;$("loginBtn").textContent="Signing in…";try{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;showSession(data.session);$("password").value="";$("loginResult").className="result";}catch(e){showResult("loginResult",e.message||"Sign-in failed.");}finally{$("loginBtn").disabled=false;$("loginBtn").textContent="Sign in securely";}});
+$("verifyBtn").addEventListener("click",async()=>{const reference=$("reference").value.trim();if(!/^(SNDW_|KADO_)[A-Za-z0-9_-]{12,80}$/.test(reference)){showResult("actionResult","Enter a valid Sendora deposit reference.");return;}const session=await refreshSession();if(!session){showResult("actionResult","Your session has expired. Sign in again.");return;}const ok=window.confirm("Verify this reference directly with Paystack? If Paystack confirms the exact amount and successful NGN payment, Sendora will credit the wallet. Continue?");if(!ok)return;$("verifyBtn").disabled=true;$("verifyBtn").textContent="Checking Paystack…";$("actionResult").className="result";try{const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({reference})});const result=await response.json().catch(()=>({error:"Unexpected response from reconciliation service."}));if(!response.ok||!result.success){throw new Error(result.message||result.error||"Reconciliation could not be completed.");}const naira=Number.isFinite(result.amountKobo)?(result.amountKobo/100).toLocaleString("en-NG",{style:"currency",currency:"NGN"}):"";showResult("actionResult",(result.message||"Reconciliation complete.")+(naira?"\nAmount: "+naira:"")+"\nReference: "+reference,true);}catch(e){showResult("actionResult",e.message||"Reconciliation failed. No confirmation was returned.");}finally{$("verifyBtn").disabled=false;$("verifyBtn").textContent="Verify with Paystack & reconcile";}});
+$("failBtn").addEventListener("click",async()=>{const reference=$("reference").value.trim();if(!/^(SNDW_|KADO_)[A-Za-z0-9_-]{12,80}$/.test(reference)){showResult("actionResult","Enter a valid Sendora deposit reference.");return;}const session=await refreshSession();if(!session){showResult("actionResult","Your session has expired. Sign in again.");return;}const ok=window.confirm("Ask Paystack to verify this exact deposit. Sendora will mark it failed only if Paystack returns failed or abandoned and the exact NGN amount matches. No wallet balance will be deducted or credited. Continue?");if(!ok)return;$("failBtn").disabled=true;$("failBtn").textContent="Checking Paystack…";$("actionResult").className="result";try{const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({reference,action:"mark_failed"})});const result=await response.json().catch(()=>({error:"Unexpected response from reconciliation service."}));if(!response.ok||!result.success)throw new Error(result.message||result.error||"Failed-deposit cleanup could not be completed.");showResult("actionResult",(result.message||"Deposit cleanup complete.")+"\nPaystack status: "+(result.paystackStatus||"already failed")+"\nReference: "+reference,true);}catch(e){showResult("actionResult",e.message||"Could not verify failure. No transaction change was made.");}finally{$("failBtn").disabled=false;$("failBtn").textContent="Verify failure & mark deposit failed";}});
+$("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();showSession(null);$("reference").value="";$("actionResult").className="result";});
+await refreshSession();
+</script>
+</body>
+</html>

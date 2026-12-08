@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My orders | Sendora</title>
+<meta name="description" content="View your Sendora purchase history and delivery progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/sendora-signature.css"><link rel="stylesheet" href="/orders.css">
+<script type="module" src="/orders.js"></script><script type="module" src="/member-nav.js"></script>
+<link rel="stylesheet" href="/sendora-global-nav.css">
+
+<link rel="stylesheet" href="/sendora-responsive-rebuild.css">
+<script id="wix-site-script" src="https://manage.wix.com/_api/headless-business-setup/v1/headless-business/site-script.js" data-client-id="47b1ee2e-b16e-4296-9306-9c18b7d66248" async></script><link rel="stylesheet" href="/paxplug-customer-theme.css">
+</head>
+<body>
+<header class="commerce-header"><a class="commerce-brand" href="/">🎁 <span>Sendora<small>Everywhere you are. Wherever they are.</small></span></a>
+<nav><a href="/">Home</a><a href="/shop.html">Shop gifts</a><a href="/account.html">My profile</a><a href="/notifications.html">Notifications</a><a href="/wallet.html">Wallet</a><a href="/cart.html">Cart</a><a id="member-link" class="member-link" href="/login.html?returnTo=%2Forders.html">Sign in</a></nav></header>
+<main class="orders-main">
+<section class="orders-hero"><span class="orders-eyebrow">YOUR SENDORA SPACE</span><h1>My <em>orders.</em></h1><p>Every purchase in one place. Check your order details and follow delivery progress.</p></section>
+<section class="orders-panel"><div class="orders-panel-head"><div><h2>Order history</h2><p id="orders-count">Loading your purchases…</p></div><a href="/shop.html" class="orders-shop-link">Explore gifts ↗</a></div>
+<div id="orders-signin" class="orders-message" hidden><p>Sign in with the account you used to make your purchases.</p><a href="/login.html?returnTo=%2Forders.html">Sign in to Sendora →</a></div>
+<div id="orders-error" class="orders-error" role="alert"></div><div id="orders-list" class="orders-list" aria-live="polite"></div>
+</section></main>
+<footer class="commerce-footer"><a href="/">Sendora</a> · Gifts chosen with love, delivered with care.</footer>
+<script type="module" src="/sendora-motion.js"></script>
+<script defer src="/sendora-global-nav.js"></script>
+
+</body></html>

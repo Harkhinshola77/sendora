@@ -1,0 +1,25 @@
+
+/* Dashboard navigation polish */
+html{scroll-padding-top:24px}
+body:has(.sendora-dashboard) .topbar nav a[aria-current="page"]{
+ background:#fff0ed!important;color:#e65e56!important
+}
+body:has(.sendora-dashboard) .topbar nav a[aria-current="page"] span{color:#e65e56!important}
+body:has(.sendora-dashboard) .topbar nav a:focus-visible,
+.admin-side-nav a:focus-visible{
+ outline:3px solid rgba(240,107,98,.42);outline-offset:2px
+}
+.admin-side-nav a[aria-current="page"]{
+ background:#292125;color:#ff9388
+}
+.admin-side-nav a[aria-current="page"] span{color:#ff9388}
+.admin-wrap section[id]{scroll-margin-top:28px}
+@media(max-width:850px){
+ body:has(.sendora-dashboard) .topbar nav{max-height:calc(100vh - 76px);overflow-y:auto}
+ .admin-side-nav{scrollbar-width:thin;scrollbar-color:#555 #171a20}
+ .admin-wrap section[id]{scroll-margin-top:90px}
+}
+@media(max-width:560px){
+ body:has(.sendora-dashboard) .topbar nav{max-height:calc(100vh - 70px)}
+ .admin-side-nav a{min-height:40px}
+}

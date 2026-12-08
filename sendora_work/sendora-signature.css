@@ -1,0 +1,634 @@
+/* SENDORA SIGNATURE — single source of truth */
+:root{--s-bg:#fcf9fd;--s-paper:#fff;--s-ink:#2b1b35;--s-muted:#756b7b;--s-line:#eae2ef;--s-brand:#76518f;--s-brand-dark:#58366f;--s-soft:#f2eaf6;--s-dark:#2b1b35;--s-radius:20px;--s-shadow:0 18px 55px rgba(43,27,53,.09);--s-width:1240px}
+*{box-sizing:border-box}html{background:var(--s-bg)!important;color-scheme:light;scroll-behavior:smooth}body,body.signup-body{margin:0!important;background:var(--s-bg)!important;color:var(--s-ink)!important;font-family:'DM Sans',Arial,sans-serif!important;line-height:1.6!important}a{color:inherit}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}::selection{background:#ffd2c5;color:var(--s-ink)}
+.topbar,.commerce-header,.myus-header,.signup-header{position:sticky!important;top:0!important;z-index:1000!important;min-height:82px!important;height:auto!important;padding:13px clamp(18px,5vw,76px)!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;background:rgba(255,255,255,.97)!important;border:0!important;border-bottom:1px solid var(--s-line)!important;box-shadow:0 4px 22px rgba(43,27,53,.045)!important;backdrop-filter:blur(18px)!important}
+.brand,.commerce-brand,.myus-logo{display:flex!important;align-items:center!important;gap:11px!important;min-width:max-content!important;text-decoration:none!important;color:var(--s-ink)!important}.brand-mark,.myus-logo-mark{width:43px!important;height:43px!important;display:grid!important;place-items:center!important;border-radius:13px!important;background:var(--s-brand)!important;color:#fff!important;font:800 25px 'Playfair Display',Georgia,serif!important;transform:none!important}.brand b,.commerce-brand span,.myus-logo b{display:block!important;color:var(--s-ink)!important;font-size:18px!important;letter-spacing:1.8px!important;line-height:1.1!important}.brand small,.commerce-brand small,.myus-logo small{display:block!important;color:var(--s-muted)!important;font-size:9px!important;letter-spacing:.25px!important;line-height:1.5!important}.commerce-brand{font-size:0!important}.commerce-brand>span{font-size:18px!important}.topbar nav,.commerce-header nav,.myus-header nav,.signup-header nav{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:clamp(12px,2vw,28px)!important;width:auto!important;margin:0!important;padding:0!important;background:transparent!important}.topbar nav a,.commerce-header nav a,.myus-header nav a,.signup-header nav a{padding:9px 0!important;color:#49535e!important;font-size:13px!important;font-weight:650!important;text-decoration:none!important;white-space:nowrap!important;transition:color .2s!important}.topbar nav a:hover,.commerce-header nav a:hover,.myus-header nav a:hover,.signup-header nav a:hover{color:var(--s-brand)!important}.nav-cta,.member-link,.myus-header-cta,.signup-header-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:45px!important;padding:12px 19px!important;border-radius:999px!important;font-size:12px!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important}.nav-cta,.myus-header-cta,.signup-header-link{background:var(--s-brand)!important;color:#fff!important;border:1px solid var(--s-brand)!important}.nav-cta:hover,.myus-header-cta:hover,.signup-header-link:hover{background:var(--s-brand-dark)!important}.member-link{background:#fff!important;color:var(--s-ink)!important;border:1px solid var(--s-line)!important}.menu{display:none!important;border:1px solid var(--s-line)!important;border-radius:12px!important;background:#fff!important;color:var(--s-ink)!important;padding:8px 12px!important;font-size:22px!important;cursor:pointer!important}
+.hero{width:min(var(--s-width),calc(100% - 64px))!important;max-width:var(--s-width)!important;margin:0 auto!important;padding:64px 0 72px!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;align-items:center!important;gap:clamp(36px,6vw,88px)!important}.hero-copy{max-width:590px!important}.eyebrow,.myus-eyebrow,.signup-eyebrow{display:inline-flex!important;align-items:center!important;gap:9px!important;color:var(--s-brand)!important;font-size:10px!important;font-weight:850!important;letter-spacing:2px!important}.eyebrow i,.signup-eyebrow span{width:7px!important;height:7px!important;border-radius:50%!important;background:var(--s-brand)!important}.hero h1,.intro h2,.how h2,.world h2{margin:20px 0!important;color:var(--s-ink)!important;font:700 clamp(47px,5.4vw,76px)/1.02 'Playfair Display',Georgia,serif!important;letter-spacing:-2.3px!important}.hero h1 em,.intro h2 em,.how h2 em,.world h2 em,.myus-hero h1 em,.myus-category-intro h2 em,.myus-stats h2 em,.myus-how h2 em,.myus-price-title h2 em,.myus-benefits h2 em,.myus-trust h2 em,.myus-membership h2 em{color:var(--s-brand)!important;font-style:normal!important}.hero-copy>p{max-width:470px!important;color:var(--s-muted)!important;font-size:16px!important;line-height:1.9!important}.hero-actions{display:flex!important;flex-wrap:wrap!important;gap:12px!important;margin-top:29px!important}.btn,.btn.primary,.btn.secondary{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:14px!important;min-height:52px!important;padding:14px 23px!important;border-radius:999px!important;font-size:13px!important;font-weight:800!important;text-decoration:none!important;transition:transform .2s,background .2s!important}.btn:hover{transform:translateY(-2px)!important}.btn.primary,.primary{background:var(--s-brand)!important;color:#fff!important;border:1px solid var(--s-brand)!important;box-shadow:0 12px 25px rgba(239,98,71,.22)!important}.btn.secondary,.secondary{background:#fff!important;color:var(--s-ink)!important;border:1px solid var(--s-line)!important}.hero-note{margin-top:25px!important;color:var(--s-muted)!important;font-size:12px!important}.hero-note span{color:var(--s-brand)!important}.hero-image{height:550px!important;min-height:0!important;position:relative!important;border-radius:22px 22px 140px 22px!important;overflow:hidden!important;background:#eadfd6!important;box-shadow:var(--s-shadow)!important}.hero-image img{width:100%!important;height:100%!important;object-fit:cover!important}.image-stamp{position:absolute!important;bottom:22px!important;left:22px!important;width:112px!important;height:112px!important;display:grid!important;place-content:center!important;border-radius:50%!important;background:rgba(255,255,255,.96)!important;color:var(--s-ink)!important;text-align:center!important;font:13px/1.25 'Playfair Display',Georgia,serif!important;box-shadow:var(--s-shadow)!important;transform:none!important}.image-stamp strong{color:var(--s-brand)!important}
+.intro,.categories,.how,.world{width:min(var(--s-width),calc(100% - 64px))!important;max-width:var(--s-width)!important;margin-left:auto!important;margin-right:auto!important}.intro{padding:42px 0 25px!important;display:grid!important;grid-template-columns:1fr .78fr!important;gap:50px!important;align-items:end!important;background:transparent!important}.intro h2,.how h2,.world h2{font-size:clamp(36px,4vw,52px)!important;letter-spacing:-1.2px!important}.intro>p,.world>p{max-width:510px!important;color:var(--s-muted)!important;font-size:15px!important;line-height:1.9!important}.categories{padding:25px 0 88px!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:13px!important;background:transparent!important}.category-card{min-height:170px!important;padding:20px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;gap:10px!important;border:1px solid var(--s-line)!important;border-radius:18px!important;background:#fff!important;color:var(--s-ink)!important;box-shadow:0 7px 24px rgba(43,27,53,.035)!important;text-decoration:none!important;transition:transform .2s,border-color .2s,box-shadow .2s!important}.category-card:hover{transform:translateY(-5px)!important;border-color:#f3b5a5!important;box-shadow:var(--s-shadow)!important}.cat-icon{width:46px!important;height:46px!important;display:grid!important;place-items:center!important;border-radius:14px!important;background:var(--s-soft)!important;color:var(--s-brand)!important;font-size:23px!important}.category-card b{display:block!important;color:var(--s-ink)!important;font-size:13px!important}.category-card small{display:block!important;margin-top:4px!important;color:var(--s-muted)!important;font-size:10px!important}.category-card>i{align-self:flex-end!important;color:var(--s-brand)!important;font-style:normal!important}.gift,.flower,.cake,.letter,.personal{background:#fff!important}.how{padding:76px 0 82px!important;border-top:1px solid var(--s-line)!important;background:transparent!important}.how-heading{text-align:center!important}.steps{width:100%!important;max-width:none!important;margin:38px auto 0!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}.steps article{min-height:190px!important;padding:23px!important;border:1px solid var(--s-line)!important;border-radius:18px!important;background:#fff!important}.steps article>span{color:var(--s-brand)!important;font-weight:850!important}.steps h3{margin:15px 0 8px!important;color:var(--s-ink)!important;font:700 18px 'Playfair Display',Georgia,serif!important}.steps p{color:var(--s-muted)!important;font-size:13px!important;line-height:1.8!important}.world{margin-bottom:76px!important;padding:70px 28px!important;border:0!important;border-radius:26px!important;background:var(--s-dark)!important;color:#fff!important;text-align:center!important}.world-icon,.world>span{color:#c7a46a!important}.world>span{font-size:10px!important;font-weight:850!important;letter-spacing:2px!important}.world h2{color:#fff!important}.world h2 em{color:#c7a46a!important}.world>p{margin:0 auto 25px!important;color:#d0d5db!important}.world .btn.primary{background:var(--s-brand)!important;color:#fff!important}
+.commerce-main{width:min(1160px,calc(100% - 56px))!important;max-width:1160px!important;margin:0 auto!important;padding:46px 0 86px!important;background:transparent!important;color:var(--s-ink)!important}.shop-intro{padding:18px 0 27px!important;text-align:left!important}.shop-intro h1,.cart-main h1,.product-info h1,.member-card h1{margin:8px 0 12px!important;color:var(--s-ink)!important;font:700 clamp(36px,4.6vw,54px)/1.08 'Playfair Display',Georgia,serif!important;letter-spacing:-1.3px!important}.shop-intro>p:last-child{color:var(--s-muted)!important}.fx-note,.trust-note,.shop-fulfilment-note,.inline-note{padding:15px 18px!important;border:1px solid var(--s-line)!important;border-radius:14px!important;background:#fff!important;color:var(--s-muted)!important;font-size:12px!important;line-height:1.7!important}.shop-tools{display:flex!important;align-items:center!important;gap:14px!important;margin:24px 0 18px!important;padding:17px 0!important;border-top:1px solid var(--s-line)!important;border-bottom:1px solid var(--s-line)!important}.shop-tools form{display:flex!important;gap:9px!important;flex:1!important;max-width:650px!important}.shop-tools input,.shop-tools select,.commerce-main input,.commerce-main select,.commerce-main textarea,.member-form input{min-height:48px!important;border:1px solid var(--s-line)!important;border-radius:12px!important;background:#fff!important;color:var(--s-ink)!important;padding:11px 14px!important;outline:none!important}.shop-tools input{flex:1!important;min-width:0!important}.shop-tools label{color:var(--s-muted)!important;font-size:13px!important}.shop-tools input:focus,.commerce-main input:focus,.member-form input:focus{border-color:var(--s-brand)!important;box-shadow:0 0 0 3px rgba(239,98,71,.1)!important}.shop-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important;margin:22px 0 35px!important}.shop-card,.product-card{overflow:hidden!important;border:1px solid var(--s-line)!important;border-radius:18px!important;background:#fff!important;box-shadow:0 8px 26px rgba(43,27,53,.045)!important;transition:transform .2s,box-shadow .2s!important}.shop-card:hover{transform:translateY(-4px)!important;box-shadow:var(--s-shadow)!important}.shop-card-image{display:block!important;aspect-ratio:1.08/1!important;background:#f0ece6!important;overflow:hidden!important}.shop-card-image img{width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .3s!important}.shop-card:hover .shop-card-image img{transform:scale(1.045)!important}.shop-card-body{padding:18px!important}.shop-card-body h2,.shop-card h2,.shop-card h2 a{margin:7px 0 10px!important;color:var(--s-ink)!important;font:700 18px/1.3 'Playfair Display',Georgia,serif!important;text-decoration:none!important}.shop-price,.product-price{color:var(--s-brand)!important;font-size:20px!important;font-weight:850!important}.ngn-price{color:#617b65!important;font-size:12px!important}.availability-label{color:#54775b!important;font-size:11px!important}.shop-ribbon{background:var(--s-soft)!important;color:var(--s-brand-dark)!important;border-radius:99px!important}.commerce-button,.member-submit,.account-primary,.wallet-deposit-row button,.myus-orange-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:46px!important;padding:12px 20px!important;border:0!important;border-radius:999px!important;background:var(--s-brand)!important;color:#fff!important;font-weight:800!important;text-decoration:none!important;cursor:pointer!important}.commerce-button:hover,.member-submit:hover,.account-primary:hover{background:var(--s-brand-dark)!important}.commerce-button.wide{width:100%!important}.product-layout{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr)!important;gap:clamp(28px,5vw,58px)!important;align-items:start!important}.product-photo{border-radius:22px!important;background:#f0ece6!important;overflow:hidden!important}.product-description{color:var(--s-muted)!important;line-height:1.85!important}.commerce-field{margin:18px 0!important}.commerce-field label,.commerce-field>span,.commerce-field legend{color:var(--s-ink)!important;font-weight:700!important}.choice{border:1px solid var(--s-line)!important;border-radius:999px!important;background:#fff!important;color:var(--s-ink)!important}.choice.selected,.choice[aria-pressed=true]{border-color:var(--s-brand)!important;background:var(--s-soft)!important;color:var(--s-brand-dark)!important}.cart-layout{gap:26px!important}.cart-summary,.cart-item,.delivery-panel{border:1px solid var(--s-line)!important;border-radius:18px!important;background:#fff!important;box-shadow:0 8px 26px rgba(43,27,53,.04)!important}.cart-summary{padding:24px!important}.cart-summary h2,.cart-line-detail h2,.delivery-panel h2{color:var(--s-ink)!important;font-family:'Playfair Display',Georgia,serif!important}.cart-line{border-color:var(--s-line)!important}.cart-line-image{border-radius:14px!important;background:#f0ece6!important}.commerce-error{color:#b42318!important}.commerce-message,.loading-state{padding:44px 24px!important;text-align:center!important;background:#fff!important;border:1px solid var(--s-line)!important;border-radius:18px!important;color:var(--s-muted)!important}.crumb{color:var(--s-muted)!important}.crumb a,.text-link{color:var(--s-brand-dark)!important}.commerce-footer{text-align:center!important;padding:28px!important;background:var(--s-dark)!important;color:#d0d5db!important;border:0!important}.commerce-footer a{color:#fff!important;font-weight:850!important}.load-more-wrap{text-align:center!important;padding:28px!important}
+.member-page{width:100%!important;max-width:none!important;min-height:calc(100vh - 160px)!important;margin:0!important;padding:62px 18px 78px!important;display:grid!important;place-items:center!important;background:radial-gradient(ellipse at top left,#fff0e9 0%,transparent 50%),var(--s-bg)!important}.member-card,.sendora-member-card,.signup-form-card,.myus-membership-card{width:min(100%,560px)!important;padding:34px!important;border:1px solid var(--s-line)!important;border-radius:23px!important;background:#fff!important;color:var(--s-ink)!important;box-shadow:var(--s-shadow)!important}.member-kicker,.signup-eyebrow,.myus-eyebrow{color:var(--s-brand)!important;letter-spacing:1.8px!important;font-size:10px!important;font-weight:850!important}.member-card h1,.sendora-member-card h2,.signup-form-card h2{color:var(--s-ink)!important;font-family:'Playfair Display',Georgia,serif!important}.member-lead,.sendora-member-card p,.signup-form-card p{color:var(--s-muted)!important}.member-tabs{padding:5px!important;border-radius:999px!important;background:#f3f0eb!important}.member-tabs button{border-radius:999px!important;color:var(--s-muted)!important}.member-tabs button[aria-pressed=true]{background:var(--s-ink)!important;color:#fff!important}.member-form{display:grid!important;gap:14px!important}.member-form[hidden]{display:none!important}.member-form label{display:grid!important;gap:7px!important;color:var(--s-ink)!important;font-size:13px!important;font-weight:700!important}.member-form input{width:100%!important}.member-submit{width:100%!important}.member-notice{padding:14px 16px!important;border-radius:12px!important;background:var(--s-soft)!important;color:var(--s-muted)!important}.member-error{color:#b42318!important}.account-row,.wallet-transaction{border-color:var(--s-line)!important}.account-row strong,.wallet-transaction strong{color:var(--s-ink)!important}.account-secondary{border:1px solid var(--s-line)!important;border-radius:999px!important;background:#fff!important;color:var(--s-ink)!important;padding:12px 18px!important}.sendora-wallet{padding:25px!important;border:1px solid var(--s-line)!important;border-radius:20px!important;background:#fff!important}.wallet-balance{border-radius:17px!important;background:var(--s-ink)!important}.wallet-balance small,.wallet-balance strong{color:#fff!important}.wallet-heading h2,.wallet-history h3{color:var(--s-ink)!important;font-family:'Playfair Display',Georgia,serif!important}
+.myus-topline,.signup-announcement{padding:9px 15px!important;background:var(--s-ink)!important;color:#fff!important;text-align:center!important;font-size:10px!important;letter-spacing:1.4px!important;font-weight:750!important}.myus-hero,.signup-hero{padding:66px clamp(22px,7vw,100px)!important;display:grid!important;grid-template-columns:1fr .92fr!important;gap:6%!important;align-items:center!important;background:var(--s-bg)!important}.myus-hero h1,.signup-hero h1,.myus-category-intro h2,.myus-stats h2,.myus-how h2,.myus-price-title h2,.myus-benefits h2,.myus-trust h2,.myus-membership h2{color:var(--s-ink)!important;font:700 clamp(42px,5vw,66px)/1.06 'Playfair Display',Georgia,serif!important;letter-spacing:-1.6px!important}.myus-hero-sub,.myus-category-intro>p,.myus-stats-heading>p,.myus-price-title>p{color:var(--s-muted)!important;line-height:1.85!important}.myus-hero-photo,.signup-photo,.myus-how-image,.myus-benefits-photo{border-radius:22px 22px 110px 22px!important;overflow:hidden!important;box-shadow:var(--s-shadow)!important}.myus-hero-photo img,.signup-photo img,.myus-how-image img,.myus-benefits-photo img{width:100%!important;height:100%!important;object-fit:cover!important}.myus-hero-points{display:flex!important;flex-wrap:wrap!important;gap:10px 18px!important;color:var(--s-muted)!important;font-size:11px!important}.myus-category-intro,.myus-stats,.myus-how,.myus-price-section,.myus-benefits,.myus-trust,.myus-membership{padding:68px clamp(22px,7vw,100px)!important;background:var(--s-paper)!important;color:var(--s-ink)!important}.myus-category-intro{text-align:center!important}.myus-brand-row{display:flex!important;justify-content:center!important;flex-wrap:wrap!important;gap:12px 24px!important;color:var(--s-muted)!important;font-size:11px!important;font-weight:800!important}.myus-stat-grid,.myus-price-cards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}.myus-stat-grid article,.myus-price-cards article,.myus-membership-card{padding:22px!important;border:1px solid var(--s-line)!important;border-radius:18px!important;background:#fff!important;box-shadow:0 8px 25px rgba(43,27,53,.04)!important}.myus-stat-grid article b,.myus-price-cards article span{color:var(--s-brand)!important}.myus-stat-grid strong,.myus-price-cards b{display:block!important;color:var(--s-ink)!important}.myus-stat-grid span,.myus-price-cards p{color:var(--s-muted)!important;font-size:13px!important}.myus-how,.myus-benefits{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7%!important;align-items:center!important}.myus-number-band{padding:70px 20px!important;background:var(--s-ink)!important;color:#fff!important;text-align:center!important}.myus-number-band h2{color:#fff!important;font-family:'Playfair Display',Georgia,serif!important}.myus-number-band h2 em{color:#c7a46a!important}.myus-trust{text-align:center!important}.myus-occasion-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}.myus-occasion-grid article{padding:24px!important;border:1px solid var(--s-line)!important;border-radius:16px!important;background:#fff!important}.myus-occasion-grid b{display:block!important;color:var(--s-ink)!important}.myus-membership{background:var(--s-bg)!important}.myus-membership-card{max-width:620px!important;margin:auto!important}.myus-orange-btn{background:var(--s-brand)!important;color:#fff!important;border-radius:999px!important}.myus-sendora footer,.signup-body footer{background:var(--s-ink)!important;color:#fff!important}
+footer,.commerce-footer,.myus-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;margin:0!important;padding:32px clamp(18px,5vw,76px)!important;background:var(--s-ink)!important;color:#fff!important;border:0!important}footer .brand b,footer .brand small,footer p,footer>small,.commerce-footer,.commerce-footer a{color:#fff!important}footer p{font-size:12px!important}
+@media(max-width:980px){.topbar,.commerce-header,.myus-header{gap:12px!important}.topbar nav,.commerce-header nav,.myus-header nav{gap:12px!important}.topbar nav a,.commerce-header nav a{font-size:12px!important}.hero{gap:30px!important}.categories{grid-template-columns:repeat(3,minmax(0,1fr))!important}.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.myus-stat-grid,.myus-price-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){.topbar,.commerce-header,.myus-header,.signup-header{min-height:68px!important;padding:10px 15px!important;display:flex!important;flex-wrap:wrap!important;gap:9px!important}.brand-mark,.myus-logo-mark{width:38px!important;height:38px!important}.brand b,.commerce-brand span{font-size:15px!important}.menu{display:inline-flex!important;align-items:center!important;justify-content:center!important;margin-left:auto!important}.topbar nav,.commerce-header nav,.myus-header nav,.signup-header nav{display:none!important;order:5!important;width:100%!important;flex:0 0 100%!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:8px 0 12px!important;border-top:1px solid var(--s-line)!important}.topbar nav.show,.commerce-header nav.show,.myus-header nav.show,.signup-header nav.show{display:flex!important}.topbar nav a,.commerce-header nav a,.myus-header nav a{padding:12px 8px!important;border-bottom:1px solid var(--s-line)!important;font-size:14px!important}.topbar>.nav-cta,.topbar>.member-link{min-height:38px!important;padding:8px 11px!important;font-size:10px!important}.topbar>.nav-cta:last-child{display:none!important}.hero{width:calc(100% - 34px)!important;padding:36px 0 48px!important;grid-template-columns:1fr!important;gap:23px!important}.hero h1{font-size:clamp(42px,11vw,56px)!important;letter-spacing:-1.7px!important}.hero-copy>p{font-size:14px!important}.hero-image{height:340px!important;grid-row:1!important;border-radius:18px 18px 90px 18px!important}.hero-copy{grid-row:2!important}.intro,.categories,.how,.world{width:calc(100% - 34px)!important}.intro{padding:25px 0 16px!important;grid-template-columns:1fr!important;gap:8px!important}.intro h2,.how h2,.world h2{font-size:35px!important}.intro>p{font-size:13px!important}.categories{padding:16px 0 52px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.category-card{min-height:130px!important;padding:14px!important}.cat-icon{width:39px!important;height:39px!important;font-size:19px!important}.category-card b{font-size:12px!important}.category-card small{font-size:9px!important}.how{padding:48px 0!important}.steps{grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:25px!important}.steps article{min-height:160px!important;padding:15px!important}.steps h3{font-size:15px!important}.steps p{font-size:11px!important}.world{padding:48px 18px!important;margin-bottom:48px!important}.commerce-main{width:calc(100% - 30px)!important;padding:27px 0 56px!important}.shop-intro h1,.cart-main h1,.product-info h1{font-size:35px!important}.shop-tools{flex-wrap:wrap!important}.shop-tools form{flex:1 1 100%!important;max-width:none!important}.shop-tools label{flex:1!important;justify-content:space-between!important}.shop-grid{gap:11px!important}.shop-card-body{padding:12px!important}.shop-card-body h2,.shop-card h2,.shop-card h2 a{font-size:14px!important}.shop-price,.product-price{font-size:16px!important}.shop-card-body .commerce-button{width:100%!important;padding:10px 8px!important;font-size:11px!important}.product-layout,.cart-layout{grid-template-columns:1fr!important;gap:20px!important}.member-page{padding:35px 14px 52px!important}.member-card,.sendora-member-card,.signup-form-card,.myus-membership-card{padding:22px!important;border-radius:18px!important}.myus-hero,.signup-hero{padding:36px 18px 48px!important;grid-template-columns:1fr!important;gap:25px!important}.myus-hero h1,.signup-hero h1{font-size:43px!important}.myus-category-intro,.myus-stats,.myus-how,.myus-price-section,.myus-benefits,.myus-trust,.myus-membership{padding:48px 18px!important}.myus-how,.myus-benefits{grid-template-columns:1fr!important}.myus-stat-grid,.myus-price-cards,.myus-occasion-grid{grid-template-columns:1fr 1fr!important}.myus-hero-photo,.signup-photo,.myus-how-image,.myus-benefits-photo{min-height:270px!important}.myus-brand-row{gap:10px!important;font-size:9px!important}footer,.commerce-footer,.myus-footer{flex-direction:column!important;align-items:flex-start!important;padding:25px 18px!important}}
+@media(max-width:380px){.topbar>.nav-cta{display:none!important}.categories,.shop-grid,.steps{grid-template-columns:1fr 1fr!important}.category-card{padding:11px!important}.hero-image{height:285px!important}.shop-card-body{padding:10px!important}}
+
+/* Persistent wallet shortcut in every page header */
+.sendora-wallet-nav{display:inline-flex!important;align-items:center!important;gap:10px!important;min-height:46px!important;padding:7px 14px!important;border:1px solid var(--s-line)!important;border-radius:14px!important;background:#fff!important;color:var(--s-ink)!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:0 5px 18px rgba(43,27,53,.045)!important;transition:border-color .18s,transform .18s,box-shadow .18s!important}
+.sendora-wallet-nav:hover{border-color:#b895d0!important;transform:translateY(-1px)!important;box-shadow:0 9px 22px rgba(43,27,53,.08)!important}
+.sendora-wallet-icon{display:grid!important;place-items:center!important;width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:11px!important;background:var(--s-soft)!important;color:var(--s-brand-dark)!important}
+.sendora-wallet-icon svg{width:21px!important;height:21px!important;display:block!important}
+.sendora-wallet-copy{display:grid!important;gap:2px!important;min-width:0!important}
+.sendora-wallet-copy small{font-size:8px!important;line-height:1.2!important;letter-spacing:1.1px!important;font-weight:850!important;color:var(--s-muted)!important}
+.sendora-wallet-copy strong{font-size:13px!important;line-height:1.25!important;font-weight:850!important;color:var(--s-ink)!important}
+@media(max-width:700px){.sendora-wallet-nav{order:2!important;min-height:42px!important;margin-left:0!important;padding:5px 9px!important;gap:7px!important;border-radius:12px!important}.sendora-wallet-icon{width:31px!important;height:31px!important;flex-basis:31px!important}.sendora-wallet-icon svg{width:18px!important;height:18px!important}.sendora-wallet-copy small{font-size:7px!important}.sendora-wallet-copy strong{font-size:11px!important}.topbar .sendora-wallet-nav,.commerce-header .sendora-wallet-nav,.myus-header .sendora-wallet-nav{max-width:170px!important}.topbar .menu,.commerce-header .menu,.myus-header .menu{order:3!important}}
+@media(max-width:380px){.sendora-wallet-nav{padding:5px 7px!important}.sendora-wallet-copy strong{font-size:10px!important}}
+
+/* Sendora gift guide */
+.gift-guide-main{padding-top:28px!important}.gift-guide-hero{padding:48px clamp(22px,5vw,64px)!important;border-radius:24px!important;background:linear-gradient(125deg,#fff0e9 0%,#fff 65%,#f5eee7 100%)!important;border:1px solid var(--s-line)!important}.gift-guide-hero h1{max-width:760px!important;margin:10px 0 14px!important;font:700 clamp(38px,5vw,60px)/1.08 'Playfair Display',Georgia,serif!important;color:var(--s-ink)!important;letter-spacing:-1.5px!important}.gift-guide-hero h1 em{color:var(--s-brand)!important}.gift-guide-hero>p:not(.eyebrow){max-width:650px!important;color:var(--s-muted)!important;line-height:1.8!important}.gift-guide-stats{display:flex!important;flex-wrap:wrap!important;gap:28px!important;margin-top:30px!important;color:var(--s-muted)!important;font-size:12px!important}.gift-guide-stats strong{display:block!important;color:var(--s-ink)!important;font-size:22px!important}.gift-guide-jump{display:flex!important;gap:9px!important;flex-wrap:wrap!important;padding:24px 0!important}.gift-guide-jump a{padding:10px 14px!important;border:1px solid var(--s-line)!important;border-radius:999px!important;background:#fff!important;color:var(--s-ink)!important;text-decoration:none!important;font-size:12px!important;font-weight:700!important}.gift-guide-category{margin:18px 0!important;padding:25px!important;border:1px solid var(--s-line)!important;border-radius:20px!important;background:#fff!important;box-shadow:0 8px 25px rgba(43,27,53,.035)!important;scroll-margin-top:20px!important}.gift-guide-category-head{display:flex!important;align-items:center!important;gap:14px!important;padding-bottom:18px!important;border-bottom:1px solid var(--s-line)!important}.gift-guide-icon{display:grid!important;place-items:center!important;width:52px!important;height:52px!important;border-radius:16px!important;background:var(--s-soft)!important;font-size:25px!important}.gift-guide-kicker{margin:0 0 3px!important;color:var(--s-brand)!important;font-size:9px!important;font-weight:850!important;letter-spacing:1.5px!important}.gift-guide-category h2{margin:0!important;color:var(--s-ink)!important;font:700 23px/1.2 'Playfair Display',Georgia,serif!important}.gift-guide-shop-link{margin-left:auto!important;color:var(--s-brand-dark)!important;font-size:12px!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important}.gift-guide-items{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 26px!important;margin:14px 0 0!important;padding:0!important;list-style:none!important;counter-reset:none!important}.gift-guide-items li{display:flex!important;align-items:center!important;gap:12px!important;min-height:48px!important;border-bottom:1px solid #f1eee9!important;color:var(--s-ink)!important;font-size:13px!important;font-weight:600!important}.gift-guide-items li span{color:#a2a5a8!important;font-size:10px!important;font-weight:800!important;letter-spacing:.7px!important}.gift-guide-bottom{margin:28px 0 10px!important;padding:38px!important;border-radius:22px!important;background:var(--s-ink)!important;color:#fff!important;text-align:center!important}.gift-guide-bottom>span{color:#c7a46a!important;font-size:10px!important;font-weight:850!important;letter-spacing:1.6px!important}.gift-guide-bottom h2{margin:10px 0!important;color:#fff!important;font:700 clamp(25px,3vw,36px)/1.2 'Playfair Display',Georgia,serif!important}.gift-guide-bottom p{max-width:600px!important;margin:0 auto 20px!important;color:#d0d5db!important;line-height:1.7!important;font-size:13px!important}@media(max-width:700px){.gift-guide-hero{padding:30px 20px!important}.gift-guide-category{padding:17px!important}.gift-guide-category h2{font-size:18px!important}.gift-guide-icon{width:44px!important;height:44px!important;flex-basis:44px!important}.gift-guide-items{grid-template-columns:1fr!important}.gift-guide-items li{min-height:44px!important}.gift-guide-shop-link{font-size:10px!important}.gift-guide-bottom{padding:28px 18px!important}.gift-guide-jump{flex-wrap:nowrap!important;overflow-x:auto!important;white-space:nowrap!important;padding-bottom:12px!important}}
+
+/* Click-to-open gift category layout */
+.gift-guide-categories{padding:24px 0 8px!important}.gift-guide-category-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}.gift-guide-tile{display:flex!important;align-items:center!important;gap:14px!important;width:100%!important;min-height:104px!important;padding:18px!important;text-align:left!important;border:1px solid var(--s-line)!important;border-radius:18px!important;background:#fff!important;color:var(--s-ink)!important;cursor:pointer!important;box-shadow:0 7px 22px rgba(43,27,53,.035)!important;transition:transform .18s,border-color .18s,box-shadow .18s!important}.gift-guide-tile:hover,.gift-guide-tile[aria-expanded="true"]{border-color:#b895d0!important;transform:translateY(-2px)!important;box-shadow:0 12px 28px rgba(43,27,53,.075)!important}.gift-guide-tile[aria-expanded="true"]{background:#fff8f4!important}.gift-guide-tile-icon{display:grid!important;place-items:center!important;width:54px!important;height:54px!important;flex:0 0 54px!important;border-radius:16px!important;background:var(--s-soft)!important;font-size:26px!important}.gift-guide-tile-copy{display:grid!important;gap:5px!important;min-width:0!important}.gift-guide-tile-copy strong{font-size:15px!important;font-weight:800!important;line-height:1.3!important}.gift-guide-tile-copy small{font-size:11px!important;color:var(--s-muted)!important}.gift-guide-tile-arrow{margin-left:auto!important;color:var(--s-brand)!important;font-size:20px!important;font-weight:800!important}.gift-guide-tile[aria-expanded="true"] .gift-guide-tile-arrow{transform:rotate(135deg)!important}.gift-guide-list{padding-top:8px!important}.gift-guide-panel[hidden]{display:none!important}.gift-guide-panel{margin:12px 0 20px!important;scroll-margin-top:18px!important}@media(max-width:700px){.gift-guide-category-grid{grid-template-columns:1fr!important;gap:10px!important}.gift-guide-tile{min-height:82px!important;padding:13px!important}.gift-guide-tile-icon{width:46px!important;height:46px!important;flex-basis:46px!important;font-size:23px!important}.gift-guide-tile-copy strong{font-size:14px!important}}
+/* Gift catalogue product cards */
+.gift-product-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;padding-top:18px!important}.gift-product-card{display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;gap:14px!important;align-items:center!important;padding:12px!important;border:1px solid var(--s-line)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 6px 20px rgba(43,27,53,.035)!important}.gift-product-art{display:grid!important;place-items:center!important;min-height:112px!important;border-radius:12px!important;background:linear-gradient(145deg,#fff0e9,#f7f4ef)!important;font-size:42px!important}.gift-product-info{min-width:0!important}.gift-product-tag{margin:0 0 5px!important;color:var(--s-brand)!important;font-size:8px!important;font-weight:850!important;letter-spacing:1.1px!important}.gift-product-info h3{margin:0 0 7px!important;color:var(--s-ink)!important;font-size:14px!important;font-weight:800!important;line-height:1.35!important}.gift-product-price{margin:0 0 10px!important;color:var(--s-muted)!important;font-size:12px!important;font-weight:700!important}.gift-product-order{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:8px 12px!important;border-radius:999px!important;background:var(--s-brand)!important;color:#fff!important;text-decoration:none!important;font-size:10px!important;font-weight:850!important}.gift-product-order:hover{background:var(--s-brand-dark)!important}@media(max-width:700px){.gift-product-grid{grid-template-columns:1fr!important;gap:10px!important}.gift-product-card{grid-template-columns:92px minmax(0,1fr)!important;padding:10px!important}.gift-product-art{min-height:100px!important;font-size:36px!important}.gift-product-info h3{font-size:13px!important}}
+
+.gift-guide-tile-icon{overflow:hidden!important;padding:0!important}.gift-guide-tile-icon img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}.gift-product-art{overflow:hidden!important;padding:0!important}.gift-product-art img{display:block!important;width:100%!important;height:100%!important;min-height:112px!important;object-fit:cover!important;border-radius:12px!important}@media(max-width:700px){.gift-product-art img{min-height:100px!important}}
+
+/* Sendora wallet: complete visible layout and form controls */
+.wallet-page-card{width:min(100%,760px)!important}
+.sendora-wallet{display:grid!important;gap:24px!important;padding:clamp(18px,4vw,30px)!important;border:1px solid var(--s-line)!important;border-radius:20px!important;background:#fff!important;box-shadow:0 14px 40px rgba(43,27,53,.06)!important}
+.wallet-heading{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:18px!important;flex-wrap:wrap!important}
+.wallet-kicker{display:block!important;color:var(--s-brand)!important;font-size:10px!important;font-weight:850!important;letter-spacing:1.5px!important}
+.wallet-heading h2{margin:8px 0!important;font-size:28px!important}
+.wallet-heading p{margin:0!important;color:var(--s-muted)!important;font-size:13px!important;line-height:1.6!important}
+.wallet-balance{display:grid!important;gap:8px!important;min-width:175px!important;padding:18px 20px!important;border-radius:16px!important;background:var(--s-ink)!important}
+.wallet-balance small{font-size:9px!important;letter-spacing:1.2px!important;font-weight:800!important;color:#d9dce2!important}
+.wallet-balance strong{font-size:25px!important;line-height:1.2!important;font-weight:850!important;color:#fff!important}
+.wallet-deposit{display:grid!important;gap:10px!important;padding:20px!important;border:1px solid var(--s-line)!important;border-radius:16px!important;background:#fffaf6!important}
+.wallet-deposit label{font-size:13px!important;font-weight:800!important;color:var(--s-ink)!important}
+.wallet-deposit-row{display:flex!important;gap:10px!important;align-items:stretch!important}
+.wallet-deposit-row input{display:block!important;flex:1 1 220px!important;min-width:0!important;min-height:48px!important;padding:0 14px!important;border:1px solid #dfd5cc!important;border-radius:11px!important;background:#fff!important;color:var(--s-ink)!important;font:600 15px 'DM Sans',sans-serif!important;outline:none!important}
+.wallet-deposit-row input:focus{border-color:var(--s-brand)!important;box-shadow:0 0 0 3px rgba(118,81,143,.14)!important}
+.wallet-deposit-row button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:48px!important;padding:0 22px!important;border:0!important;border-radius:999px!important;background:var(--s-brand)!important;color:#fff!important;font:800 13px 'DM Sans',sans-serif!important;white-space:nowrap!important;cursor:pointer!important}
+.wallet-deposit-row button:disabled{opacity:.65!important;cursor:wait!important}
+.wallet-deposit>small{color:var(--s-muted)!important;font-size:11px!important;line-height:1.6!important}
+#wallet-message{min-height:0!important;margin:0!important;color:var(--s-brand-dark)!important;font-size:12px!important;line-height:1.5!important}
+.wallet-history{display:grid!important;gap:12px!important}
+.wallet-history h3{margin:0!important;font-size:21px!important}
+.wallet-empty{margin:0!important;padding:16px!important;border:1px dashed var(--s-line)!important;border-radius:12px!important;background:#fffaf6!important;color:var(--s-muted)!important;font-size:12px!important;line-height:1.7!important}
+.wallet-transaction-list{display:grid!important;gap:0!important;border:1px solid var(--s-line)!important;border-radius:13px!important;overflow:hidden!important}
+.wallet-transaction{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:14px!important;border-bottom:1px solid var(--s-line)!important;background:#fff!important}
+.wallet-transaction:last-child{border-bottom:0!important}
+.wallet-transaction>div{display:grid!important;gap:5px!important;min-width:0!important}
+.wallet-transaction strong{font-size:12px!important}
+.wallet-transaction small{color:var(--s-muted)!important;font-size:10px!important}
+.wallet-transaction>b{white-space:nowrap!important;font-size:13px!important}
+.wallet-transaction .credit{color:#17834b!important}
+.wallet-transaction .debit{color:#b5473d!important}
+@media(max-width:560px){.wallet-heading{display:grid!important;grid-template-columns:1fr!important}.wallet-balance{min-width:0!important}.wallet-deposit-row{display:grid!important;grid-template-columns:1fr!important}.wallet-deposit-row button{width:100%!important}.wallet-transaction{align-items:flex-start!important}.sendora-wallet{padding:16px!important}}
+
+.shop-category-nav{display:flex;gap:10px;overflow-x:auto;padding:8px 0 16px;margin:0 0 8px;scrollbar-width:thin}
+.shop-category-nav button{flex:0 0 auto;border:1px solid #e5d9ed;background:#fff;color:#4b315c;border-radius:999px;padding:10px 16px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.shop-category-nav button[aria-pressed="true"]{background:#6b3d83;border-color:#6b3d83;color:#fff}
+
+/* Sendora header cart — paired with the wallet */
+.sendora-header-tools{display:flex!important;align-items:center!important;gap:10px!important;flex-shrink:0!important}
+.sendora-cart-nav{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:48px!important;height:46px!important;border:1px solid var(--s-line)!important;border-radius:14px!important;background:#fff!important;color:var(--s-ink)!important;text-decoration:none!important;box-shadow:0 5px 18px rgba(43,27,53,.045)!important;transition:border-color .18s,transform .18s,box-shadow .18s!important}
+.sendora-cart-nav:hover{border-color:#b895d0!important;transform:translateY(-1px)!important;box-shadow:0 9px 22px rgba(43,27,53,.08)!important}
+.sendora-cart-icon{width:23px!important;height:23px!important;display:block!important}
+.sendora-cart-count{position:absolute!important;top:-7px!important;right:-7px!important;display:grid!important;place-items:center!important;min-width:20px!important;height:20px!important;padding:0 5px!important;border:2px solid #fff!important;border-radius:999px!important;background:var(--s-brand)!important;color:#fff!important;font-size:10px!important;line-height:1!important;font-weight:850!important;box-shadow:0 2px 7px rgba(43,27,53,.14)!important}
+@media(max-width:700px){.sendora-header-tools{order:2!important;gap:7px!important}.sendora-cart-nav{width:42px!important;height:42px!important;border-radius:12px!important}.sendora-cart-icon{width:21px!important;height:21px!important}.sendora-header-tools .sendora-wallet-nav{order:0!important;margin:0!important}.topbar .menu,.commerce-header .menu,.myus-header .menu{order:3!important}}
+@media(max-width:380px){.sendora-header-tools{gap:6px!important}.sendora-cart-nav{width:40px!important;height:40px!important}}
+
+
+/* Sendora mobile navigation: solid dropdown surface */
+@media (max-width: 700px) {
+  header.topbar,
+  header.commerce-header,
+  header.myus-header,
+  header.signup-header {
+    position: relative !important;
+    z-index: 1000 !important;
+    isolation: isolate !important;
+  }
+  header.topbar nav.show,
+  header.commerce-header nav.show,
+  header.myus-header nav.show,
+  header.signup-header nav.show {
+    position: absolute !important;
+    top: calc(100% - 1px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 10001 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 10px 16px 14px !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: #2b1b35 !important;
+    border: 1px solid #eae2ef !important;
+    border-top: 1px solid #eae2ef !important;
+    border-radius: 0 0 16px 16px !important;
+    box-shadow: 0 16px 32px rgba(43,27,53,.18) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  header.topbar nav.show a,
+  header.commerce-header nav.show a,
+  header.myus-header nav.show a,
+  header.signup-header nav.show a {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    padding: 12px 10px !important;
+    color: #2b1b35 !important;
+    background: #FFFFFF !important;
+    opacity: 1 !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid #F0E9E2 !important;
+    font-weight: 700 !important;
+  }
+  header.topbar nav.show a:last-child,
+  header.commerce-header nav.show a:last-child,
+  header.myus-header nav.show a:last-child,
+  header.signup-header nav.show a:last-child {
+    border-bottom: 0 !important;
+  }
+  header.topbar nav.show a:hover,
+  header.commerce-header nav.show a:hover,
+  header.myus-header nav.show a:hover,
+  header.signup-header nav.show a:hover {
+    color: #58366f !important;
+    background: #f8f3fa !important;
+  }
+}
+
+
+/* SENDORA MOTION DESIGN — soft, warm and accessible */
+@keyframes sendora-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes sendora-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sendora-float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-8px) rotate(-5deg); }
+}
+@keyframes sendora-gentle-glow {
+  0%, 100% { box-shadow: 0 10px 22px rgba(118,81,143,.16); }
+  50% { box-shadow: 0 13px 30px rgba(118,81,143,.28); }
+}
+@keyframes sendora-pop {
+  0% { transform: scale(.96); opacity: .6; }
+  70% { transform: scale(1.025); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* Homepage welcome */
+.hero-copy { animation: sendora-rise-in .75s cubic-bezier(.2,.7,.2,1) both; }
+.hero-image { animation: sendora-soft-in 1s ease-out both; }
+.hero-image img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.hero-image:hover img { transform: scale(1.035); }
+.image-stamp { animation: sendora-float 5s ease-in-out 1s infinite; }
+.intro { animation: sendora-soft-in .8s ease-out .12s both; }
+.categories .category-card { animation: sendora-rise-in .65s cubic-bezier(.2,.7,.2,1) both; }
+.categories .category-card:nth-child(2) { animation-delay: .08s; }
+.categories .category-card:nth-child(3) { animation-delay: .16s; }
+.categories .category-card:nth-child(4) { animation-delay: .24s; }
+.categories .category-card:nth-child(5) { animation-delay: .32s; }
+.steps article { animation: sendora-rise-in .65s ease-out both; }
+.steps article:nth-child(2) { animation-delay: .08s; }
+.steps article:nth-child(3) { animation-delay: .16s; }
+.steps article:nth-child(4) { animation-delay: .24s; }
+.world { animation: sendora-soft-in .9s ease-out both; }
+
+/* Shop and gift browsing */
+.shop-card, .product-card, .category-card, .cart-item, .cart-line,
+.cart-summary, .delivery-panel, .member-card, .sendora-member-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease, border-color .28s ease !important;
+}
+.shop-card:hover, .product-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 18px 38px rgba(39,16,77,.12) !important;
+}
+.shop-card-image img, .shop-card img, .product-photo img {
+  transition: transform .55s cubic-bezier(.2,.7,.2,1) !important;
+}
+.shop-card:hover .shop-card-image img, .shop-card:hover img,
+.product-photo:hover img { transform: scale(1.045); }
+.shop-grid .shop-card { animation: sendora-rise-in .55s ease-out both; }
+.shop-grid .shop-card:nth-child(3n+2) { animation-delay: .07s; }
+.shop-grid .shop-card:nth-child(3n) { animation-delay: .14s; }
+
+/* Buttons and navigation feel responsive */
+.btn, .nav-cta, .commerce-button, .member-submit, .account-primary,
+.checkout-button, .address-search-button, .sendora-cart-nav,
+.sendora-wallet-nav {
+  transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, filter .22s ease !important;
+}
+.btn:hover, .nav-cta:hover, .commerce-button:hover, .member-submit:hover,
+.account-primary:hover, .checkout-button:hover, .address-search-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.035);
+}
+.btn:active, .nav-cta:active, .commerce-button:active, .member-submit:active,
+.account-primary:active, .checkout-button:active { transform: translateY(0) scale(.985); }
+.hero .btn.primary { animation: sendora-gentle-glow 3.8s ease-in-out 1.2s infinite; }
+.brand-mark { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.brand:hover .brand-mark { transform: rotate(5deg) scale(1.06); }
+.topbar nav a, .commerce-header nav a { transition: color .2s ease, opacity .2s ease; }
+.sendora-cart-nav:hover, .sendora-wallet-nav:hover { transform: translateY(-2px); }
+
+/* Keyboard focus and reduced-motion support */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(118,81,143,.55) !important;
+  outline-offset: 3px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Scroll-triggered reveal states */
+.sendora-motion-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1) var(--sendora-motion-delay, 0ms),
+              transform .72s cubic-bezier(.2,.7,.2,1) var(--sendora-motion-delay, 0ms);
+  will-change: opacity, transform;
+}
+.sendora-motion-reveal.sendora-motion-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.category-card.sendora-motion-reveal,
+.shop-card.sendora-motion-reveal,
+.steps article.sendora-motion-reveal {
+  transform: translate3d(0, 34px, 0) scale(.975);
+}
+.category-card.sendora-motion-reveal.sendora-motion-visible,
+.shop-card.sendora-motion-reveal.sendora-motion-visible,
+.steps article.sendora-motion-reveal.sendora-motion-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.hero-image.sendora-motion-reveal {
+  transform: translate3d(24px, 0, 0) scale(.98);
+}
+.hero-image.sendora-motion-reveal.sendora-motion-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.shop-card:hover, .category-card:hover {
+  transform: translateY(-7px) scale(1.012) !important;
+}
+.shop-card:hover .shop-card-image img,
+.shop-card:hover img,
+.product-photo:hover img {
+  transform: scale(1.07) !important;
+}
+.btn:hover, .commerce-button:hover, .member-submit:hover,
+.nav-cta:hover, .checkout-button:hover {
+  box-shadow: 0 12px 28px rgba(118,81,143,.25) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sendora-motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* SENDORA SIGNATURE MOTION — expressive homepage hero */
+.hero {
+  position: relative !important;
+  isolation: isolate !important;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 430px;
+  height: 430px;
+  top: 4px;
+  right: -115px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,210,190,.55) 0%, rgba(255,210,190,.18) 48%, transparent 72%);
+  animation: sendora-orbit-glow 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.hero-image {
+  isolation: isolate !important;
+  overflow: hidden !important;
+}
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(43,27,53,.08), transparent 38%, rgba(118,81,143,.10));
+}
+.sendora-floating-gift {
+  position: absolute;
+  z-index: 3;
+  top: 12%;
+  right: 7%;
+  width: 76px;
+  height: 66px;
+  border-radius: 9px 9px 12px 12px;
+  background: linear-gradient(145deg,#f58b7d,#e75d59);
+  box-shadow: 0 15px 35px rgba(113,43,48,.25), inset 0 2px 5px rgba(255,255,255,.4);
+  transform: rotate(9deg);
+  animation: sendora-gift-drift 4.6s ease-in-out infinite;
+}
+.sendora-floating-gift::before {
+  content: "";
+  position: absolute;
+  left: 31px;
+  top: 0;
+  width: 13px;
+  height: 100%;
+  background: linear-gradient(90deg,#ffe2a9,#fff0ca,#e7b76f);
+}
+.sendora-floating-gift .gift-lid {
+  position: absolute;
+  z-index: 2;
+  left: -6px;
+  top: -10px;
+  width: 88px;
+  height: 17px;
+  border-radius: 6px;
+  background: linear-gradient(180deg,#ffb0a0,#ee766d);
+  box-shadow: 0 4px 8px rgba(99,35,40,.15);
+}
+.sendora-floating-gift .gift-ribbon {
+  position: absolute;
+  z-index: 3;
+  left: 31px;
+  top: -10px;
+  width: 13px;
+  height: 17px;
+  background: #ffe7b5;
+}
+.sendora-floating-gift .gift-bow {
+  position: absolute;
+  z-index: 4;
+  left: 28px;
+  top: -23px;
+  width: 20px;
+  height: 15px;
+  border: 5px solid #f8dca8;
+  border-radius: 70% 70% 20% 70%;
+  transform: rotate(25deg);
+}
+.sendora-floating-note {
+  position: absolute;
+  z-index: 3;
+  left: 6%;
+  top: 19%;
+  display: grid;
+  grid-template-columns: 34px auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 9px;
+  padding: 11px 15px 11px 11px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 15px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 12px 32px rgba(43,27,53,.14);
+  animation: sendora-note-float 5.2s ease-in-out .5s infinite;
+  backdrop-filter: blur(12px);
+}
+.sendora-floating-note span {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #fde7e2;
+  color: #e65f5a;
+  font-size: 21px;
+}
+.sendora-floating-note b { color: #2b1b35; font-size: 11px; line-height: 1.3; }
+.sendora-floating-note small { color: #7b8490; font-size: 9px; line-height: 1.3; }
+.sendora-sparkle {
+  position: absolute;
+  z-index: 3;
+  color: #fff0c7;
+  text-shadow: 0 2px 12px rgba(43,27,53,.25);
+  pointer-events: none;
+}
+.sparkle-one { top: 10%; left: 45%; font-size: 27px; animation: sendora-sparkle 2.8s ease-in-out infinite; }
+.sparkle-two { right: 12%; bottom: 32%; font-size: 34px; animation: sendora-sparkle 3.4s ease-in-out .4s infinite; }
+.sparkle-three { left: 36%; bottom: 13%; font-size: 18px; animation: sendora-sparkle 2.5s ease-in-out .8s infinite; }
+@keyframes sendora-gift-drift {
+  0%,100% { transform: translate3d(0,0,0) rotate(9deg); }
+  50% { transform: translate3d(-7px,-15px,0) rotate(15deg); }
+}
+@keyframes sendora-note-float {
+  0%,100% { transform: translate3d(0,0,0) rotate(-2deg); }
+  50% { transform: translate3d(5px,-9px,0) rotate(1deg); }
+}
+@keyframes sendora-sparkle {
+  0%,100% { opacity: .45; transform: scale(.75) rotate(0); }
+  50% { opacity: 1; transform: scale(1.2) rotate(22deg); }
+}
+@keyframes sendora-orbit-glow {
+  from { transform: translate3d(0,0,0) scale(.9); opacity: .65; }
+  to { transform: translate3d(-35px,22px,0) scale(1.12); opacity: 1; }
+}
+.hero-copy .eyebrow { animation: sendora-rise-in .65s .05s both; }
+.hero-copy h1 { animation: sendora-rise-in .8s .14s both; }
+.hero-copy > p { animation: sendora-rise-in .8s .24s both; }
+.hero-copy .hero-actions { animation: sendora-rise-in .8s .34s both; }
+.hero-copy .hero-note { animation: sendora-rise-in .8s .44s both; }
+@media (max-width: 700px) {
+  .hero { overflow: hidden !important; }
+  .sendora-floating-gift { width: 56px; height: 49px; right: 7%; top: 10%; }
+  .sendora-floating-gift::before { left: 23px; width: 10px; }
+  .sendora-floating-gift .gift-lid { width: 68px; left: -6px; height: 14px; top: -8px; }
+  .sendora-floating-gift .gift-ribbon { left: 23px; width: 10px; top: -8px; height: 14px; }
+  .sendora-floating-gift .gift-bow { left: 21px; top: -19px; transform: scale(.8) rotate(25deg); }
+  .sendora-floating-note { left: 4%; top: 15%; padding: 8px 10px 8px 8px; transform: scale(.9); transform-origin: top left; }
+  .sparkle-one { left: 40%; top: 7%; }
+  .sparkle-two { right: 8%; bottom: 25%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sendora-floating-gift, .sendora-floating-note, .sendora-sparkle, .hero::before,
+  .hero-copy .eyebrow, .hero-copy h1, .hero-copy > p, .hero-copy .hero-actions,
+  .hero-copy .hero-note { animation: none !important; }
+}
+
+
+/* SENDORA 2026 CUSTOMER EXPERIENCE REFRESH */
+:root {
+  --s-bg:#fcf9fd;
+  --s-paper:#ffffff;
+  --s-ink:#2b1b35;
+  --s-muted:#756b7b;
+  --s-line:#eae2ef;
+  --s-brand:#76518f;
+  --s-brand-dark:#58366f;
+}
+body:not(.admin-body) { background:var(--s-bg)!important; color:var(--s-ink)!important; }
+.commerce-header,.topbar:not(.admin-top),.support-top {
+  min-height:76px!important;
+  padding:12px clamp(16px,4.5vw,64px)!important;
+  background:rgba(255,255,255,.97)!important;
+  border-bottom:1px solid var(--s-line)!important;
+  box-shadow:0 5px 22px rgba(43,27,53,.045)!important;
+  backdrop-filter:blur(14px);
+}
+.commerce-header nav,.topbar:not(.admin-top) nav,.support-top nav {
+  gap:clamp(10px,1.8vw,23px)!important;
+}
+.commerce-header nav a,.topbar:not(.admin-top) nav a,.support-top nav a {
+  color:#495568!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  transition:color .18s ease,background .18s ease;
+}
+.commerce-header nav a:hover,.topbar:not(.admin-top) nav a:hover,.support-top nav a:hover {
+  color:var(--s-brand-dark)!important;
+}
+.commerce-main,.orders-main,.notifications-main,.track-main,.support-wrap {
+  width:min(1160px,calc(100% - 48px))!important;
+  max-width:1160px!important;
+  margin:0 auto!important;
+  padding:44px 0 76px!important;
+}
+.orders-hero,.notifications-hero,.track-hero,.support-intro {
+  text-align:left!important;
+  max-width:760px!important;
+  margin:0 0 28px!important;
+}
+.orders-hero h1,.notifications-hero h1,.track-hero h1,.support-intro h1 {
+  font:700 clamp(34px,4.5vw,50px)/1.08 'Playfair Display',Georgia,serif!important;
+  letter-spacing:-1.2px!important;
+  color:var(--s-ink)!important;
+}
+.orders-hero p,.notifications-hero p,.track-hero p,.support-intro p {
+  max-width:650px!important;
+  color:var(--s-muted)!important;
+  line-height:1.8!important;
+}
+.orders-panel,.notifications-panel,.track-card,.support-wrap .panel,
+.support-wrap .sla-dashboard,.support-wrap .feedback-dashboard {
+  border:1px solid var(--s-line)!important;
+  border-radius:20px!important;
+  background:#fff!important;
+  box-shadow:0 12px 36px rgba(43,27,53,.055)!important;
+}
+.orders-panel,.notifications-panel,.track-card { padding:clamp(20px,3.5vw,32px)!important; }
+.orders-card,.notification-card,.track-updates,.support-wrap .messages {
+  border-color:var(--s-line)!important;
+  border-radius:14px!important;
+}
+.orders-card,.notification-card { background:#fff!important; }
+.orders-status,.track-paid { border-radius:999px!important; }
+.orders-shop-link,.notification-actions button,.orders-card-bottom a,
+.orders-empty a,.notifications-empty a,.track-help a {
+  color:var(--s-brand-dark)!important;
+}
+.track-order-head { background:#fff4ef!important;border:1px solid #f4e5dc!important; }
+.track-input-row input,.support-wrap input,.support-wrap select,.support-wrap textarea {
+  border-radius:11px!important;
+}
+.track-input-row button,.support-wrap .primary {
+  min-height:46px!important;border-radius:999px!important;
+  background:var(--s-brand)!important;
+}
+.support-top {
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:18px!important;position:sticky!important;top:0!important;z-index:1000!important;
+}
+.support-brand { color:var(--s-ink)!important;font-weight:850!important;letter-spacing:1.4px!important; }
+.support-brand small { color:var(--s-brand-dark)!important; }
+.support-wrap .layout { gap:18px!important; }
+.support-wrap .panel { padding:20px!important; }
+.support-wrap .head { gap:12px!important; }
+.support-wrap .primary,.support-wrap .secondary { border-radius:999px!important; }
+.commerce-footer,.support-footer {
+  margin-top:30px!important;
+  padding:28px 20px!important;
+  background:var(--s-ink)!important;
+  color:#d6dce5!important;
+  text-align:center!important;
+}
+.commerce-footer a,.support-footer a { color:#fff!important; }
+.member-page { background:radial-gradient(ellipse at top left,#fff0e9 0%,transparent 48%),var(--s-bg)!important; }
+.member-card,.sendora-member-card,.sendora-wallet {
+  border:1px solid var(--s-line)!important;
+  border-radius:22px!important;
+  box-shadow:0 16px 44px rgba(43,27,53,.07)!important;
+}
+body:has(.sendora-dashboard) .sendora-dashboard { background:#f7f8fa!important; }
+body:has(.sendora-dashboard) .topbar nav a[aria-current=page] {
+  background:#f2eaf6!important;color:var(--s-brand-dark)!important;
+}
+body:has(.sendora-dashboard) .dashboard-panel,
+body:has(.sendora-dashboard) .dashboard-shortcut {
+  border-radius:16px!important;
+  box-shadow:0 8px 26px rgba(43,27,53,.045)!important;
+}
+body:has(.sendora-dashboard) .dashboard-primary-button,
+body:has(.sendora-dashboard) .dashboard-shop-link {
+  background:var(--s-brand)!important;border-radius:999px!important;
+}
+@media(max-width:850px) {
+  .commerce-header,.topbar:not(.admin-top),.support-top {
+    min-height:66px!important;padding:10px 15px!important;gap:10px!important;
+  }
+  .commerce-header nav,.topbar:not(.admin-top) nav,.support-top nav {
+    max-height:calc(100vh - 75px)!important;overflow-y:auto!important;
+  }
+  .commerce-main,.orders-main,.notifications-main,.track-main,.support-wrap {
+    width:calc(100% - 30px)!important;padding:32px 0 54px!important;
+  }
+  .orders-hero,.notifications-hero,.track-hero,.support-intro { margin-bottom:22px!important; }
+  .support-wrap .layout { grid-template-columns:1fr!important; }
+  .support-top nav { flex-wrap:wrap!important;justify-content:flex-end!important; }
+}
+@media(max-width:600px) {
+  .orders-hero h1,.notifications-hero h1,.track-hero h1,.support-intro h1 { font-size:36px!important; }
+  .orders-panel,.notifications-panel,.track-card { border-radius:16px!important;padding:18px!important; }
+  .notifications-head,.orders-panel-head { align-items:flex-start!important; }
+  .support-wrap .panel { padding:15px!important; }
+  .support-top nav { gap:10px!important; }
+}
+
+
+/* WALLET — balance, funding and rewards workspace */
+body:has(.wallet-page-card) .member-page{width:min(1120px,calc(100% - 40px))!important;max-width:1120px!important;margin:0 auto!important;padding:42px 0 70px!important}
+body:has(.wallet-page-card) .wallet-page-card{width:100%!important;max-width:none!important;padding:28px!important;border:1px solid #e7ebef!important;border-radius:16px!important;background:#fff!important;box-shadow:0 5px 24px rgba(24,40,61,.04)!important}
+body:has(.wallet-page-card) .member-kicker{color:#df655d!important;font-size:9px!important;letter-spacing:1.6px!important}
+body:has(.wallet-page-card) .wallet-page-card>h1{margin:8px 0!important;color:#1d2b40!important;font:750 clamp(28px,3vw,36px)/1.15 'DM Sans',sans-serif!important;letter-spacing:-.8px!important}
+body:has(.wallet-page-card) .wallet-page-card>.member-lead{margin:0 0 23px!important;color:#778393!important;font-size:12px!important}
+body:has(.wallet-page-card) .sendora-wallet{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px!important;align-items:start!important}
+body:has(.wallet-page-card) .wallet-heading{grid-column:1/-1!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;margin:0!important;padding:24px!important;border:1px solid #f1d9d5!important;border-radius:14px!important;background:linear-gradient(115deg,#f2eaf6,#fff 72%)!important}
+body:has(.wallet-page-card) .wallet-kicker{color:#df655d!important;font-size:9px!important;font-weight:850!important;letter-spacing:1.5px!important}
+body:has(.wallet-page-card) .wallet-heading h2{margin:7px 0!important;color:#1d2b40!important;font:750 22px 'DM Sans',sans-serif!important}
+body:has(.wallet-page-card) .wallet-heading p{margin:0!important;color:#778393!important;font-size:11px!important}
+body:has(.wallet-page-card) .wallet-balance{min-width:230px!important;padding:17px 20px!important;border-radius:12px!important;background:#24354d!important;color:#fff!important;text-align:left!important}
+body:has(.wallet-page-card) .wallet-balance small{display:block!important;color:#c5cfdb!important;font-size:8px!important;font-weight:800!important;letter-spacing:1.2px!important}
+body:has(.wallet-page-card) .wallet-balance strong{display:block!important;margin-top:7px!important;color:#fff!important;font:750 clamp(23px,3vw,30px) 'DM Sans',sans-serif!important;letter-spacing:-.5px!important;overflow-wrap:anywhere!important}
+body:has(.wallet-page-card) .wallet-deposit,body:has(.wallet-page-card) .wallet-promo,body:has(.wallet-page-card) #sendora-loyalty,body:has(.wallet-page-card) .wallet-history{min-width:0!important;margin:0!important;padding:20px!important;border:1px solid #e8edf1!important;border-radius:13px!important;background:#fff!important;box-shadow:none!important}
+body:has(.wallet-page-card) .wallet-deposit{background:#fafbfc!important}
+body:has(.wallet-page-card) .wallet-deposit>label,body:has(.wallet-page-card) .wallet-promo>label{display:block!important;margin-bottom:9px!important;color:#34445a!important;font-size:11px!important;font-weight:750!important}
+body:has(.wallet-page-card) .wallet-deposit-row{display:flex!important;gap:8px!important}
+body:has(.wallet-page-card) .wallet-deposit-row input,body:has(.wallet-page-card) .wallet-promo input,body:has(.wallet-page-card) #sendora-loyalty input{min-width:0!important;flex:1!important;padding:11px 12px!important;border:1px solid #dfe5ea!important;border-radius:8px!important;background:#fff!important;color:#24344a!important;font-size:12px!important}
+body:has(.wallet-page-card) .wallet-deposit-row button,body:has(.wallet-page-card) .wallet-promo button,body:has(.wallet-page-card) #sendora-loyalty button{padding:11px 15px!important;border:0!important;border-radius:8px!important;background:#f06b62!important;color:#fff!important;font-size:10px!important;font-weight:800!important}
+body:has(.wallet-page-card) .wallet-deposit>small{display:block!important;margin-top:10px!important;color:#8993a0!important;font-size:9px!important;line-height:1.6!important}
+body:has(.wallet-page-card) .wallet-deposit>p,body:has(.wallet-page-card) .wallet-promo>p{font-size:10px!important;color:#657486!important}
+body:has(.wallet-page-card) .wallet-promo{background:#fff!important}
+body:has(.wallet-page-card) #sendora-loyalty{grid-column:1/-1!important;margin:0!important;padding:22px!important;background:#fff!important}
+body:has(.wallet-page-card) #sendora-loyalty h2{color:#1d2b40!important;font:700 18px 'DM Sans',sans-serif!important}
+body:has(.wallet-page-card) #sendora-loyalty h3{color:#26364b!important;font:700 14px 'DM Sans',sans-serif!important}
+body:has(.wallet-page-card) #sendora-loyalty p{color:#778393!important;font-size:11px!important;line-height:1.6!important}
+body:has(.wallet-page-card) #sendora-loyalty>div:first-child>div:last-child{min-width:120px!important;border-radius:10px!important;background:#24354d!important}
+body:has(.wallet-page-card) #sendora-loyalty form{border-color:#edf0f2!important}
+body:has(.wallet-page-card) .wallet-history h3{margin:0 0 13px!important;color:#1d2b40!important;font:700 16px 'DM Sans',sans-serif!important}
+body:has(.wallet-page-card) .wallet-transaction-list{display:grid!important;gap:8px!important}
+body:has(.wallet-page-card) .wallet-transaction{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;padding:13px!important;border:1px solid #edf0f2!important;border-radius:9px!important;background:#fafbfc!important}
+body:has(.wallet-page-card) .wallet-transaction strong{color:#26364b!important;font-size:11px!important}
+body:has(.wallet-page-card) .wallet-transaction small{color:#8993a0!important;font-size:9px!important;line-height:1.5!important}
+body:has(.wallet-page-card) .wallet-transaction>b{color:#b54740!important;font-size:11px!important;white-space:nowrap!important}
+body:has(.wallet-page-card) .wallet-transaction>b.credit{color:#18794e!important}
+body:has(.wallet-page-card) .wallet-empty{padding:15px!important;border:1px dashed #dfe5ea!important;border-radius:9px!important;background:#fafbfc!important;color:#8993a0!important;font-size:10px!important;line-height:1.6!important}
+body:has(.wallet-page-card) .account-actions{display:flex!important;justify-content:flex-start!important;gap:10px!important;margin-top:15px!important}
+body:has(.wallet-page-card) .account-actions a{padding:10px 14px!important;border:1px solid #e1e6eb!important;border-radius:8px!important;background:#fff!important;color:#34445a!important;font-size:10px!important;font-weight:750!important;text-decoration:none!important}
+@media(max-width:760px){body:has(.wallet-page-card) .member-page{width:calc(100% - 24px)!important;padding:25px 0 48px!important}body:has(.wallet-page-card) .wallet-page-card{padding:17px!important}body:has(.wallet-page-card) .sendora-wallet{grid-template-columns:1fr!important}body:has(.wallet-page-card) .wallet-heading{align-items:stretch!important;flex-direction:column!important;padding:18px!important}body:has(.wallet-page-card) .wallet-balance{min-width:0!important}body:has(.wallet-page-card) #sendora-loyalty{grid-column:auto!important;padding:17px!important}body:has(.wallet-page-card) .wallet-deposit-row{flex-wrap:wrap!important}body:has(.wallet-page-card) .wallet-deposit-row button{width:100%!important}}

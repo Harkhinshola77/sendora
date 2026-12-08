@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administrator sign in | Sendora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--plum:#2b1b35;--accent:#76518f;--lavender:#f2eaf6;--ivory:#fcf9fd;--muted:#756b7b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#f2eaf6,#fcf9fd 55%,#f7f0e8);color:var(--plum);font-family:'DM Sans',sans-serif;display:grid;place-items:center;padding:24px}
+.login-shell{width:min(100%,460px)}.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:24px;color:var(--plum);text-decoration:none}.brand-mark{width:46px;height:46px;border-radius:15px;background:var(--plum);color:#fff;display:grid;place-items:center;font:800 24px 'Playfair Display',serif}.brand-name{font:800 22px 'Playfair Display',serif;letter-spacing:2px}.brand-name small{display:block;font:700 9px 'DM Sans',sans-serif;letter-spacing:2.5px;color:var(--accent);margin-top:3px}
+.panel{background:#fff;border:1px solid #e9deee;border-radius:22px;padding:clamp(24px,6vw,38px);box-shadow:0 22px 65px #2b1b3514}.eyebrow{text-align:center;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:2px}.panel h1{text-align:center;font:700 30px 'Playfair Display',serif;margin:10px 0 8px}.intro{text-align:center;color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 26px}
+label{display:block;font-size:12px;font-weight:700;margin:16px 0 7px}input{width:100%;height:48px;border:1px solid #e3d9e8;border-radius:11px;padding:0 14px;font:14px 'DM Sans',sans-serif;color:var(--plum);outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #76518f18}.captcha{display:flex;justify-content:center;margin:18px 0 8px;min-height:65px}.submit{width:100%;border:0;border-radius:11px;background:var(--plum);color:#fff;height:50px;font:700 13px 'DM Sans',sans-serif;cursor:pointer;margin-top:12px}.submit:hover{background:var(--accent)}.submit:disabled{opacity:.6;cursor:wait}.message{min-height:22px;color:#a13e4a;font-size:12px;line-height:1.5;margin:14px 0 0;text-align:center}.message.success{color:#28734c}.foot{text-align:center;color:var(--muted);font-size:12px;margin:22px 0 0}.foot a{color:var(--accent);font-weight:700;text-decoration:none}.secure-note{text-align:center;font-size:10px;color:#8c8292;margin-top:18px}
+</style>
+<script id="wix-site-script" src="https://manage.wix.com/_api/headless-business-setup/v1/headless-business/site-script.js" data-client-id="47b1ee2e-b16e-4296-9306-9c18b7d66248" async></script></head>
+<body>
+<main class="login-shell">
+<a class="brand" href="/" aria-label="Sendora home"><span class="brand-mark">S</span><span class="brand-name">SENDORA<small>ADMIN CONSOLE</small></span></a>
+<section class="panel">
+<div class="eyebrow">PRIVATE ADMINISTRATION</div>
+<h1>Administrator sign in</h1>
+<p class="intro">Sign in with your authorised Sendora administrator account to continue to the management dashboard.</p>
+<form id="admin-login-form">
+<label for="admin-email">Email address</label>
+<input id="admin-email" name="email" type="email" autocomplete="username" placeholder="Admin email address" required>
+<label for="admin-password">Password</label>
+<input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+<div id="admin-captcha" class="captcha" aria-label="Security verification"></div>
+<button id="admin-submit" class="submit" type="submit">Sign in to admin</button>
+<p id="admin-message" class="message" role="status" aria-live="polite"></p>
+</form>
+<p class="foot"><a href="#" id="admin-forgot">Forgot your password?</a> · <a href="/">Back to Sendora</a></p>
+<p class="secure-note">Administrator access is checked securely by Sendora's server.</p>
+</section>
+</main>
+<script type="module">
+import { supabase } from "/js/supabase.js";
+const form=document.getElementById("admin-login-form");
+const message=document.getElementById("admin-message");
+const submit=document.getElementById("admin-submit");
+const captchaBox=document.getElementById("admin-captcha");
+const siteKey="0x4AAAAAAGaCQ3zWChZsxI36";
+let captchaToken="",captchaWidget=null,turnstilePromise=null;
+function say(text,success=false){message.textContent=text;message.classList.toggle("success",success);}
+function loadTurnstile(){
+ if(window.turnstile)return Promise.resolve(window.turnstile);
+ if(turnstilePromise)return turnstilePromise;
+ turnstilePromise=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  script.async=true;script.defer=true;
+  script.onload=()=>resolve(window.turnstile);
+  script.onerror=()=>reject(new Error("Security verification could not load. Refresh and try again."));
+  document.head.appendChild(script);
+ });
+ return turnstilePromise;
+}
+async function setupCaptcha(){
+ try{
+  const turnstile=await loadTurnstile();
+  captchaWidget=turnstile.render(captchaBox,{sitekey:siteKey,theme:"auto",callback:token=>{captchaToken=token;}, "expired-callback":()=>{captchaToken="";},"error-callback":()=>{captchaToken="";say("Security verification failed. Please try again.");}});
+ }catch(error){say(error.message||"Security verification could not load.");}
+}
+async function verifyAdminSession(){
+ const {data,error}=await supabase.functions.invoke("sendora-admin",{body:{action:"overview"}});
+ if(error)throw error;
+ if(!data?.success)throw new Error(data?.error||"This account is not authorised for Sendora administration.");
+ return true;
+}
+(async()=>{
+ const {data}=await supabase.auth.getSession();
+ if(data?.session){
+  say("Checking administrator permissions…");
+  try{await verifyAdminSession();location.replace("/admin.html");}
+  catch(error){say(error.message||"This account does not have administrator access.");}
+ }
+ setupCaptcha();
+})();
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!form.reportValidity())return;
+ if(!captchaToken){say("Please complete the security check before signing in.");return;}
+ const email=form.elements.email.value.trim().toLowerCase();
+ const password=form.elements.password.value;
+ submit.disabled=true;submit.textContent="Verifying access…";say("");
+ try{
+  const {data,error}=await supabase.auth.signInWithPassword({email,password,options:{captchaToken}});
+  if(error)throw error;
+  if(!data?.session)throw new Error("Please confirm your email address before signing in.");
+  await verifyAdminSession();
+  say("Access verified. Opening the admin dashboard…",true);
+  location.replace("/admin.html");
+ }catch(error){
+  const raw=error?.message||"We couldn't sign you in. Please check your details.";
+  say(/not authorised|permission|403/i.test(raw)?"This account is not authorised to access Sendora administration.":raw);
+  if(window.turnstile&&captchaWidget!==null){captchaToken="";window.turnstile.reset(captchaWidget);}
+ }finally{submit.disabled=false;submit.textContent="Sign in to admin";}
+});
+document.getElementById("admin-forgot").addEventListener("click",async event=>{
+ event.preventDefault();
+ const email=form.elements.email.value.trim().toLowerCase();
+ if(!email){say("Enter your administrator email address first.");form.elements.email.focus();return;}
+ try{
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/reset-password.html"});
+  if(error)throw error;
+  say("If this email belongs to an account, a password reset link has been sent.",true);
+ }catch(error){say(error?.message||"We couldn't send the reset link.");}
+});
+</script>
+</body>
+</html>

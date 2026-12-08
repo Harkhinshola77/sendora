@@ -1,0 +1,408 @@
+:root{--sd-purple:#6841c6;--sd-purple-dark:#4c2b9c;--sd-ink:#262238;--sd-muted:#777286;--sd-line:#ece8f4;--sd-soft:#f7f4fc}
+.sendora-dashboard{max-width:1160px;margin:0 auto;padding:54px 28px 76px;color:var(--sd-ink)}
+.dashboard-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.dashboard-eyebrow{display:block;color:var(--sd-purple);font-size:11px;font-weight:800;letter-spacing:1.8px}
+.dashboard-heading h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(32px,5vw,46px);line-height:1.12;margin:10px 0}
+.dashboard-heading p,.dashboard-welcome-copy p,.panel-heading p,.dashboard-signout p{color:var(--sd-muted);line-height:1.65;margin:0}
+.dashboard-shop-link{display:inline-flex;align-items:center;gap:12px;padding:13px 18px;border-radius:10px;background:var(--sd-purple);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.dashboard-welcome{display:flex;align-items:center;gap:18px;padding:25px 28px;border-radius:18px;background:linear-gradient(115deg,#f0eaff,#fbfaff);border:1px solid #e8e0fa;margin-bottom:22px}
+.dashboard-avatar{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--sd-purple);color:#fff;font-size:22px;font-weight:800;flex:none}
+.dashboard-welcome-copy{min-width:0;flex:1}
+.dashboard-welcome-copy>span,.dashboard-member-since span{font-size:10px;font-weight:800;letter-spacing:1.3px;color:var(--sd-purple)}
+.dashboard-welcome-copy h2{font-family:"Playfair Display",Georgia,serif;font-size:24px;margin:5px 0}
+.dashboard-welcome-copy p{overflow-wrap:anywhere}
+.dashboard-status{padding:8px 12px;border-radius:30px;background:#fff1df;color:#9a5a11;font-size:11px;font-weight:800;white-space:nowrap}
+.dashboard-status[data-verified="true"]{background:#e7f7ee;color:#187647}
+.dashboard-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 48px}
+.dashboard-shortcut{display:flex;align-items:center;gap:12px;padding:18px 15px;border:1px solid var(--sd-line);border-radius:14px;background:#fff;color:var(--sd-ink);text-decoration:none;min-width:0;transition:transform .18s,border-color .18s,box-shadow .18s}
+.dashboard-shortcut:hover{transform:translateY(-2px);border-color:#d6c8f3;box-shadow:0 10px 26px #35205b0c}
+.shortcut-icon{width:39px;height:39px;display:grid;place-items:center;flex:none;border-radius:12px;background:var(--sd-soft);color:var(--sd-purple);font-size:20px;font-weight:800}
+.dashboard-shortcut>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+.dashboard-shortcut strong{font-size:13px}
+.dashboard-shortcut small{font-size:10px;color:var(--sd-muted);line-height:1.4}
+.dashboard-shortcut>b{color:var(--sd-purple)}
+.dashboard-section-heading{margin-bottom:17px}
+.dashboard-section-heading h2{font-family:"Playfair Display",Georgia,serif;font-size:27px;margin:7px 0 0}
+.dashboard-panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dashboard-panel{padding:25px;border:1px solid var(--sd-line);border-radius:16px;background:#fff;min-width:0}
+.panel-heading>div{display:flex;align-items:center;gap:10px}
+.panel-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--sd-soft);color:var(--sd-purple);font-size:19px}
+.panel-heading h3{font-size:17px;margin:0}
+.panel-heading p{font-size:12px;margin:7px 0 22px 44px}
+.dashboard-form{display:grid;gap:14px}
+.dashboard-form label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#514b60}
+.dashboard-form input{width:100%;box-sizing:border-box;min-height:45px;border:1px solid #e5e0ed;border-radius:9px;padding:11px 12px;background:#fff;color:var(--sd-ink);font:500 14px "DM Sans",Arial,sans-serif;outline:none}
+.dashboard-form input:focus{border-color:var(--sd-purple);box-shadow:0 0 0 3px #6841c61a}
+.dashboard-form input:disabled{background:#f7f6f9;color:#827d8c}
+.dashboard-name-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dashboard-primary-button{min-height:46px;border:0;border-radius:9px;background:var(--sd-purple);color:#fff;padding:12px 16px;font:700 13px "DM Sans",Arial,sans-serif;cursor:pointer}
+.dashboard-primary-button:hover{background:var(--sd-purple-dark)}
+.dashboard-primary-button:disabled{opacity:.65;cursor:wait}
+.dashboard-feedback{min-height:16px;margin:0;font-size:12px;color:#b42318}
+.dashboard-feedback[data-kind="success"]{color:#187647}
+.dashboard-feedback[data-kind="error"]{color:#b42318}
+.dashboard-member-since{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--sd-line);margin-top:22px;padding-top:17px;align-items:center}
+.dashboard-member-since strong{font-size:12px}
+.security-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0 17px;margin-bottom:15px;border-bottom:1px solid var(--sd-line);font-size:12px}
+.security-row strong{color:#187647}
+.security-row strong[data-verified="false"]{color:#a15c12}
+.dashboard-hint{margin:0;color:var(--sd-muted);font-size:11px;line-height:1.6}
+.dashboard-signout{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:20px 24px;border:1px solid var(--sd-line);border-radius:14px;background:#fbfaff}
+.dashboard-signout strong{font-size:14px}
+.dashboard-signout p{font-size:12px;margin-top:4px}
+.dashboard-signout-button{border:1px solid #e7d9dc;border-radius:9px;background:#fff;color:#a23b4a;padding:11px 17px;font:700 12px "DM Sans",Arial,sans-serif;cursor:pointer}
+.dashboard-signout-button:disabled{opacity:.6;cursor:wait}
+.dashboard-page-feedback{color:#b42318;font-size:12px}
+@media(max-width:850px){.dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-panels{grid-template-columns:1fr}}
+@media(max-width:560px){.sendora-dashboard{padding:34px 16px 54px}.dashboard-heading{align-items:flex-start;flex-direction:column}.dashboard-shop-link{width:100%;justify-content:center;box-sizing:border-box}.dashboard-welcome{align-items:flex-start;flex-wrap:wrap;padding:19px}.dashboard-welcome-copy{flex:1 1 calc(100% - 85px)}.dashboard-status{margin-left:80px}.dashboard-shortcuts{gap:9px;margin-bottom:36px}.dashboard-shortcut{padding:13px 10px;gap:9px}.shortcut-icon{width:34px;height:34px}.dashboard-shortcut small{font-size:9px}.dashboard-panel{padding:19px}.dashboard-name-fields{grid-template-columns:1fr}.dashboard-signout{padding:17px;align-items:flex-start}}
+
+.dashboard-readonly-details{display:grid;gap:14px}.dashboard-readonly-details>div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--sd-line)}.dashboard-readonly-details>div span{font-size:12px;color:var(--sd-muted)}.dashboard-readonly-details>div strong{font-size:13px;overflow-wrap:anywhere;text-align:right}.dashboard-readonly-details>p{font-size:12px;color:var(--sd-muted);line-height:1.7;margin:4px 0}.dashboard-readonly-details button{width:100%}.sendora-change-page{max-width:760px;min-height:55vh}.sendora-change-page .dashboard-panel{display:grid;gap:20px}.sendora-change-page [hidden]{display:none!important}
+
+
+/* SENDORA CUSTOMER DASHBOARD — light account portal */
+.sendora-dashboard{max-width:none;margin:0;padding:42px clamp(22px,4vw,58px) 72px;min-height:calc(100vh - 40px);background:#f7f8fa;color:#242b36}
+body:has(.sendora-dashboard){background:#f7f8fa}
+body:has(.sendora-dashboard) .topbar{
+ position:fixed!important;z-index:1000;inset:0 auto 0 0;width:264px;height:100vh!important;min-height:100vh;padding:27px 18px!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:24px;
+ background:#fff!important;border-right:1px solid #edf0f3!important;box-shadow:8px 0 28px rgba(24,36,54,.035)
+}
+body:has(.sendora-dashboard) .topbar .brand{order:0;margin:0 0 14px;padding:0 7px}
+body:has(.sendora-dashboard) .topbar .brand-mark{background:#f06b62!important;color:#fff!important;border-radius:13px!important}
+body:has(.sendora-dashboard) .topbar .brand b{color:#17243a!important}
+body:has(.sendora-dashboard) .topbar .brand small{color:#89919d!important}
+body:has(.sendora-dashboard) .topbar .menu{display:none!important}
+body:has(.sendora-dashboard) .topbar nav{order:1;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;width:100%;margin:0}
+body:has(.sendora-dashboard) .topbar nav a{display:flex!important;align-items:center;gap:13px;padding:13px 14px;border-radius:11px;color:#596575!important;text-decoration:none;font-size:13px!important;font-weight:650}
+body:has(.sendora-dashboard) .topbar nav a span{width:21px;text-align:center;color:#8993a0;font-size:17px}
+body:has(.sendora-dashboard) .topbar nav a:hover,body:has(.sendora-dashboard) .topbar nav a[aria-current=page]{background:#fff0ed!important;color:#e65e56!important}
+body:has(.sendora-dashboard) .topbar nav a:hover span{color:#e65e56}
+body:has(.sendora-dashboard) .topbar .member-link{order:3;margin-top:auto!important;background:#fff!important;color:#17243a!important;border:1px solid #e9edf1!important;border-radius:11px!important}
+body:has(.sendora-dashboard) .topbar .sendora-header-tools{order:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding:14px 8px;border-top:1px solid #edf0f3}
+body:has(.sendora-dashboard) .sendora-wallet-nav{display:flex;align-items:center;gap:9px;color:#263345;text-decoration:none}
+body:has(.sendora-dashboard) .sendora-wallet-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:#fff0ed;color:#e7655d}
+body:has(.sendora-dashboard) .sendora-wallet-icon svg{width:19px;height:19px}
+body:has(.sendora-dashboard) .sendora-wallet-copy small{display:block;font-size:8px;letter-spacing:1px;color:#89919d}
+body:has(.sendora-dashboard) .sendora-wallet-copy strong{font-size:12px}
+body:has(.sendora-dashboard) .sendora-cart-nav{color:#263345}
+body:has(.sendora-dashboard) .sendora-cart-count{background:#f06b62;color:#fff}
+body:has(.sendora-dashboard)>main{margin-left:264px!important}
+body:has(.sendora-dashboard)>footer{margin-left:264px!important;background:#fff!important;border-top:1px solid #edf0f3!important}
+body:has(.sendora-dashboard) .dashboard-heading{align-items:center;margin-bottom:25px}
+body:has(.sendora-dashboard) .dashboard-heading h1{font:750 clamp(28px,3vw,38px)/1.15 'DM Sans',sans-serif;color:#17243a;letter-spacing:-1.2px}
+body:has(.sendora-dashboard) .dashboard-heading p{font-size:13px;color:#7c8794}
+body:has(.sendora-dashboard) .dashboard-eyebrow{color:#e66b62}
+body:has(.sendora-dashboard) .dashboard-shop-link{background:#f06b62;border-radius:10px;box-shadow:0 8px 20px #f06b6229}
+body:has(.sendora-dashboard) .dashboard-welcome{position:relative;overflow:hidden;min-height:120px;padding:25px 28px;border:0;border-radius:17px;background:linear-gradient(110deg,#f4775f 0%,#f08a45 100%);box-shadow:0 15px 34px rgba(224,103,76,.18);color:#fff}
+body:has(.sendora-dashboard) .dashboard-welcome:after{content:"";position:absolute;width:220px;height:220px;right:8%;top:-125px;border:1px solid rgba(255,255,255,.23);border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.07),0 0 0 48px rgba(255,255,255,.045)}
+body:has(.sendora-dashboard) .dashboard-avatar{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff}
+body:has(.sendora-dashboard) .dashboard-welcome-copy>span{color:#ffe7df}
+body:has(.sendora-dashboard) .dashboard-welcome-copy h2{font:700 22px 'DM Sans',sans-serif;color:#fff}
+body:has(.sendora-dashboard) .dashboard-welcome-copy p{color:#fff1ec;font-size:12px}
+body:has(.sendora-dashboard) .dashboard-status{position:relative;z-index:1;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3)}
+body:has(.sendora-dashboard) .dashboard-status[data-verified=true]{background:#e4f7eb;color:#197447;border:0}
+body:has(.sendora-dashboard) .dashboard-shortcuts{gap:13px;margin:22px 0 38px}
+body:has(.sendora-dashboard) .dashboard-shortcut{min-height:78px;border:1px solid #edf0f3;border-radius:13px;box-shadow:0 5px 18px rgba(23,36,58,.025);padding:15px;background:#fff}
+body:has(.sendora-dashboard) .shortcut-icon{background:#fff0ed;color:#e66b62;border-radius:11px}
+body:has(.sendora-dashboard) .dashboard-shortcut strong{color:#263345;font-size:12px}
+body:has(.sendora-dashboard) .dashboard-shortcut small{color:#8b95a1}
+body:has(.sendora-dashboard) .dashboard-section-heading h2{font:700 23px 'DM Sans',sans-serif;color:#17243a}
+body:has(.sendora-dashboard) .dashboard-panel{border:1px solid #edf0f3;border-radius:14px;box-shadow:0 5px 20px rgba(23,36,58,.025);padding:23px}
+body:has(.sendora-dashboard) .panel-icon{background:#fff0ed;color:#e66b62}
+body:has(.sendora-dashboard) .panel-heading h3{color:#263345;font-size:15px}
+body:has(.sendora-dashboard) .dashboard-readonly-details>div{padding:14px 0}
+body:has(.sendora-dashboard) .dashboard-readonly-details>div span{color:#8993a0}
+body:has(.sendora-dashboard) .dashboard-primary-button{background:#f06b62;border-radius:9px}
+body:has(.sendora-dashboard) .dashboard-member-since{border-color:#edf0f3}
+body:has(.sendora-dashboard) .dashboard-signout{background:#fff;border-color:#edf0f3;border-radius:13px}
+@media(max-width:850px){
+ body:has(.sendora-dashboard) .topbar{position:sticky!important;inset:auto;width:100%;height:auto!important;min-height:68px;padding:12px 16px!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px;border-right:0!important;border-bottom:1px solid #edf0f3!important}
+ body:has(.sendora-dashboard) .topbar .brand{margin:0;flex:1}
+ body:has(.sendora-dashboard) .topbar .menu{display:block!important;color:#17243a!important}
+ body:has(.sendora-dashboard) .topbar nav{display:none!important;position:absolute;top:100%;left:0;right:0;width:auto;padding:12px 16px!important;background:#fff!important;border-bottom:1px solid #edf0f3;box-shadow:0 12px 25px #17243a12}
+ body:has(.sendora-dashboard) .topbar nav.show{display:flex!important}
+ body:has(.sendora-dashboard) .topbar .sendora-header-tools{display:none}
+ body:has(.sendora-dashboard) .topbar .member-link{display:none!important}
+ body:has(.sendora-dashboard)>main,body:has(.sendora-dashboard)>footer{margin-left:0!important}
+}
+@media(max-width:560px){
+ .sendora-dashboard{padding:30px 15px 50px}
+ body:has(.sendora-dashboard) .dashboard-heading{align-items:flex-start;flex-direction:column}
+ body:has(.sendora-dashboard) .dashboard-welcome{padding:18px;gap:12px}
+ body:has(.sendora-dashboard) .dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(.sendora-dashboard) .dashboard-shortcut{padding:12px 10px}
+ body:has(.sendora-dashboard) .dashboard-status{margin-left:0}
+}
+
+/* Mobile dashboard header polish: keep the cart visible beside the menu */
+@media(max-width:850px){
+ body:has(.sendora-dashboard) .topbar .sendora-header-tools{
+  display:flex!important;order:2!important;align-items:center!important;
+  justify-content:flex-end!important;gap:0!important;margin:0!important;
+  padding:0!important;border:0!important;background:transparent!important;
+ }
+ body:has(.sendora-dashboard) .topbar .sendora-wallet-nav{display:none!important}
+ body:has(.sendora-dashboard) .topbar .sendora-cart-nav{
+  display:inline-flex!important;width:40px!important;height:40px!important;
+  border:1px solid #edf0f3!important;border-radius:11px!important;
+  background:#fff!important;color:#263345!important;
+ }
+ body:has(.sendora-dashboard) .topbar .menu{order:3!important;margin-left:2px!important}
+}
+
+
+/* Support email preference setting */
+.support-email-preferences{align-content:start}.support-email-setting{margin-top:8px}.support-email-setting label{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid #edf0f3;border-bottom:1px solid #edf0f3;cursor:pointer}.support-email-setting label span{display:grid;gap:5px}.support-email-setting label strong{font-size:13px;color:#263345}.support-email-setting label small,.support-email-note{font-size:11px;line-height:1.65;color:#8993a0}.support-email-setting input{appearance:none;position:relative;width:46px;height:26px;min-width:46px;margin:0;border:0;border-radius:20px;background:#c9ced5;cursor:pointer;transition:background .2s}.support-email-setting input:before{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #17243a30;transition:transform .2s}.support-email-setting input:checked{background:#f06b62}.support-email-setting input:checked:before{transform:translateX(20px)}.support-email-setting input:disabled{opacity:.55;cursor:wait}.support-email-setting input:focus-visible{outline:3px solid #f6b5ad;outline-offset:3px}.support-email-setting p{margin:10px 0 0;color:#667181;font-size:11px;line-height:1.5}.support-email-note{margin:12px 0 0}
+
+
+/* STRUCTURAL REFRESH: account portal uses the same top navigation as the rest of Sendora */
+body:has(.sendora-dashboard) .topbar {
+  position:sticky!important;inset:auto!important;top:0!important;z-index:1100!important;
+  width:100%!important;height:auto!important;min-height:74px!important;
+  padding:11px clamp(18px,3.4vw,48px)!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:space-between!important;gap:18px!important;
+  background:rgba(255,255,255,.97)!important;border:0!important;
+  border-bottom:1px solid #e9e1d7!important;box-shadow:0 5px 22px rgba(23,36,58,.045)!important;
+}
+body:has(.sendora-dashboard) .topbar .brand {order:0!important;flex:0 0 auto!important;margin:0!important;padding:0!important;}
+body:has(.sendora-dashboard) .topbar nav {
+  order:1!important;position:static!important;display:flex!important;flex:1 1 auto!important;
+  flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  gap:clamp(5px,1vw,13px)!important;width:auto!important;margin:0!important;padding:0!important;
+  border:0!important;box-shadow:none!important;background:transparent!important;overflow:visible!important;
+}
+body:has(.sendora-dashboard) .topbar nav a {
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+  padding:10px 11px!important;border-radius:999px!important;white-space:nowrap!important;
+  color:#536071!important;font-size:11px!important;font-weight:700!important;
+}
+body:has(.sendora-dashboard) .topbar nav a span {width:auto!important;font-size:14px!important;}
+body:has(.sendora-dashboard) .topbar .sendora-header-tools {
+  order:2!important;display:flex!important;align-items:center!important;gap:12px!important;
+  margin:0!important;padding:0!important;border:0!important;flex:0 0 auto!important;
+}
+body:has(.sendora-dashboard) .topbar .member-link {
+  order:3!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;margin:0!important;padding:10px 16px!important;
+  min-height:40px!important;border-radius:999px!important;background:#17243a!important;
+  border:1px solid #17243a!important;color:#fff!important;font-size:11px!important;font-weight:750!important;
+}
+body:has(.sendora-dashboard) .topbar .menu {display:none!important;}
+body:has(.sendora-dashboard)>main,
+body:has(.sendora-dashboard)>footer {margin-left:0!important;}
+body:has(.sendora-dashboard) .sendora-dashboard {max-width:1320px!important;margin:0 auto!important;padding:42px clamp(18px,3vw,42px) 72px!important;}
+@media(max-width:1120px) {
+ body:has(.sendora-dashboard) .topbar {gap:10px!important;padding:10px 18px!important;}
+ body:has(.sendora-dashboard) .topbar nav {gap:2px!important;}
+ body:has(.sendora-dashboard) .topbar nav a {padding:9px 8px!important;font-size:10px!important;}
+ body:has(.sendora-dashboard) .topbar nav a span {display:none!important;}
+}
+@media(max-width:850px) {
+ body:has(.sendora-dashboard) .topbar {
+  position:sticky!important;inset:auto!important;min-height:66px!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+  padding:10px 15px!important;gap:10px!important;
+ }
+ body:has(.sendora-dashboard) .topbar .brand {order:0!important;flex:1 1 auto!important;}
+ body:has(.sendora-dashboard) .topbar .sendora-header-tools {order:1!important;}
+ body:has(.sendora-dashboard) .topbar .member-link {order:2!important;}
+ body:has(.sendora-dashboard) .topbar .menu {
+  display:inline-flex!important;order:3!important;align-items:center!important;justify-content:center!important;
+  width:40px!important;height:40px!important;border:1px solid #e9e1d7!important;border-radius:12px!important;
+  background:#fff!important;color:#17243a!important;
+ }
+ body:has(.sendora-dashboard) .topbar nav {
+  order:4!important;display:none!important;flex:1 0 100%!important;
+  flex-direction:column!important;align-items:stretch!important;gap:4px!important;
+  width:100%!important;padding:10px 0 2px!important;margin:0!important;
+  border-top:1px solid #edf0f3!important;background:#fff!important;
+ }
+ body:has(.sendora-dashboard) .topbar nav.show {display:flex!important;}
+ body:has(.sendora-dashboard) .topbar nav a {display:flex!important;padding:11px 13px!important;font-size:12px!important;}
+ body:has(.sendora-dashboard) .topbar nav a span {display:inline!important;width:20px!important;}
+ body:has(.sendora-dashboard) .sendora-dashboard {padding:30px 18px 54px!important;}
+}
+@media(max-width:520px) {
+ body:has(.sendora-dashboard) .topbar {display:grid!important;grid-template-columns:1fr auto auto!important;}
+ body:has(.sendora-dashboard) .topbar .brand {grid-column:1;grid-row:1;}
+ body:has(.sendora-dashboard) .topbar .sendora-header-tools {grid-column:2;grid-row:1;}
+ body:has(.sendora-dashboard) .topbar .member-link {grid-column:1;grid-row:2;justify-self:start;}
+ body:has(.sendora-dashboard) .topbar .menu {grid-column:3;grid-row:1;}
+ body:has(.sendora-dashboard) .topbar nav {grid-column:1/-1;grid-row:3;}
+ body:has(.sendora-dashboard) .sendora-dashboard {padding:25px 14px 44px!important;}
+}
+
+
+/* SENDORA CUSTOMER — account portal workspace redesign */
+body:has(.sendora-dashboard){background:#f3f5f8!important;color:#182438!important}
+body:has(.sendora-dashboard) .topbar{position:fixed!important;z-index:1100!important;inset:0 auto 0 0!important;width:252px!important;height:100vh!important;min-height:100vh!important;box-sizing:border-box!important;padding:25px 16px 18px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:20px!important;background:#17243a!important;border:0!important;border-right:1px solid #26364d!important;box-shadow:8px 0 30px rgba(15,29,48,.08)!important}
+body:has(.sendora-dashboard) .topbar .brand{order:0!important;display:flex!important;align-items:center!important;gap:11px!important;margin:0!important;padding:0 6px!important;flex:none!important}
+body:has(.sendora-dashboard) .topbar .brand-mark{width:40px!important;height:40px!important;border-radius:12px!important;background:#f06b62!important;color:#fff!important;transform:none!important}
+body:has(.sendora-dashboard) .topbar .brand b{color:#fff!important;font-size:17px!important;letter-spacing:1.3px!important}
+body:has(.sendora-dashboard) .topbar .brand small{color:#aeb9c8!important;font-size:9px!important}
+body:has(.sendora-dashboard) .topbar nav{order:1!important;display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:5px!important;width:100%!important;margin:0!important;padding:12px 0!important;border-top:1px solid #334158!important;border-bottom:1px solid #334158!important;background:transparent!important;overflow-y:auto!important}
+body:has(.sendora-dashboard) .topbar nav a{display:flex!important;align-items:center!important;gap:12px!important;padding:12px 12px!important;border:1px solid transparent!important;border-radius:10px!important;color:#c7d0dc!important;font-size:12px!important;font-weight:650!important;white-space:normal!important}
+body:has(.sendora-dashboard) .topbar nav a span{width:19px!important;color:#91a0b3!important;text-align:center!important;font-size:15px!important}
+body:has(.sendora-dashboard) .topbar nav a:hover,body:has(.sendora-dashboard) .topbar nav a[aria-current=page]{background:#26364d!important;border-color:#34465f!important;color:#fff!important}
+body:has(.sendora-dashboard) .topbar nav a:hover span,body:has(.sendora-dashboard) .topbar nav a[aria-current=page] span{color:#ff9b91!important}
+body:has(.sendora-dashboard) .topbar .sendora-header-tools{order:2!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:0!important;padding:13px 8px!important;border:1px solid #334158!important;border-radius:12px!important;background:#202f46!important}
+body:has(.sendora-dashboard) .topbar .sendora-wallet-nav{display:flex!important;align-items:center!important;gap:9px!important;color:#fff!important}
+body:has(.sendora-dashboard) .sendora-wallet-icon{width:34px!important;height:34px!important;border-radius:9px!important;background:#3b354b!important;color:#ff9b91!important}
+body:has(.sendora-dashboard) .sendora-wallet-copy small{color:#aeb9c8!important;font-size:8px!important}
+body:has(.sendora-dashboard) .sendora-wallet-copy strong{color:#fff!important;font-size:12px!important}
+body:has(.sendora-dashboard) .topbar .sendora-cart-nav{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;border:1px solid #46546a!important;border-radius:9px!important;color:#fff!important}
+body:has(.sendora-dashboard) .sendora-cart-count{background:#f06b62!important;color:#fff!important}
+body:has(.sendora-dashboard) .topbar .member-link{order:3!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:11px 14px!important;border:1px solid #f06b62!important;border-radius:9px!important;background:#f06b62!important;color:#fff!important;font-size:11px!important;font-weight:750!important}
+body:has(.sendora-dashboard) .topbar .menu{display:none!important}
+body:has(.sendora-dashboard)>main{margin:0 0 0 252px!important}
+body:has(.sendora-dashboard)>footer{margin:0 0 0 252px!important;padding:25px 4%!important;border-top:1px solid #e5eaf0!important;background:#fff!important}
+body:has(.sendora-dashboard) .sendora-dashboard{width:auto!important;max-width:1440px!important;min-height:calc(100vh - 75px)!important;margin:0 auto!important;padding:38px clamp(20px,3vw,44px) 64px!important;background:#f3f5f8!important;color:#182438!important}
+body:has(.sendora-dashboard) .dashboard-heading{align-items:center!important;margin-bottom:22px!important}
+body:has(.sendora-dashboard) .dashboard-heading h1{margin:7px 0!important;color:#17243a!important;font:750 clamp(27px,2.8vw,36px)/1.15 'DM Sans',sans-serif!important;letter-spacing:-1px!important}
+body:has(.sendora-dashboard) .dashboard-heading p{color:#778397!important;font-size:12px!important;line-height:1.65!important}
+body:has(.sendora-dashboard) .dashboard-eyebrow{color:#e36d62!important;font-size:9px!important;letter-spacing:1.5px!important}
+body:has(.sendora-dashboard) .dashboard-shop-link{padding:11px 15px!important;border-radius:9px!important;background:#f06b62!important;box-shadow:none!important;font-size:11px!important}
+body:has(.sendora-dashboard) .dashboard-welcome{min-height:112px!important;margin-bottom:18px!important;padding:22px 24px!important;border:0!important;border-radius:14px!important;background:#24354d!important;box-shadow:none!important;color:#fff!important}
+body:has(.sendora-dashboard) .dashboard-welcome:after{right:5%!important;top:-145px!important;opacity:.65!important}
+body:has(.sendora-dashboard) .dashboard-avatar{width:54px!important;height:54px!important;background:#f06b62!important;border:0!important;color:#fff!important}
+body:has(.sendora-dashboard) .dashboard-welcome-copy>span{color:#ffb0a8!important}
+body:has(.sendora-dashboard) .dashboard-welcome-copy h2{color:#fff!important;font:700 20px 'DM Sans',sans-serif!important}
+body:has(.sendora-dashboard) .dashboard-welcome-copy p{color:#d4dce6!important;font-size:11px!important}
+body:has(.sendora-dashboard) .dashboard-status{background:#40516a!important;border:1px solid #5b6a80!important;color:#fff!important;font-size:10px!important}
+body:has(.sendora-dashboard) .dashboard-status[data-verified=true]{background:#e4f7eb!important;border:0!important;color:#197447!important}
+body:has(.sendora-dashboard) .dashboard-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:11px!important;margin:0 0 34px!important}
+body:has(.sendora-dashboard) .dashboard-shortcut{min-height:76px!important;padding:13px!important;border:1px solid #e5eaf0!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important}
+body:has(.sendora-dashboard) .shortcut-icon{width:35px!important;height:35px!important;border-radius:9px!important;background:#fff0ed!important;color:#e36d62!important}
+body:has(.sendora-dashboard) .dashboard-shortcut strong{color:#26364b!important;font-size:11px!important}
+body:has(.sendora-dashboard) .dashboard-shortcut small{color:#8994a3!important;font-size:9px!important}
+body:has(.sendora-dashboard) .dashboard-section-heading{margin:0 0 15px!important}
+body:has(.sendora-dashboard) .dashboard-section-heading h2{color:#17243a!important;font:700 21px 'DM Sans',sans-serif!important}
+body:has(.sendora-dashboard) .dashboard-panels{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+body:has(.sendora-dashboard) .dashboard-panel{padding:20px!important;border:1px solid #e5eaf0!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important}
+body:has(.sendora-dashboard) .panel-icon{background:#fff0ed!important;color:#e36d62!important;border-radius:9px!important}
+body:has(.sendora-dashboard) .panel-heading h3{color:#26364b!important;font-size:14px!important}
+body:has(.sendora-dashboard) .panel-heading p{color:#8994a3!important;font-size:10px!important}
+body:has(.sendora-dashboard) .dashboard-primary-button{border-radius:8px!important;background:#f06b62!important}
+body:has(.sendora-dashboard) .dashboard-signout{border:1px solid #e5eaf0!important;border-radius:12px!important;background:#fff!important}
+body:has(.sendora-dashboard) .dashboard-signout-button{border-radius:8px!important}
+@media(max-width:1050px){body:has(.sendora-dashboard) .dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:900px){
+ body:has(.sendora-dashboard) .topbar{position:sticky!important;inset:auto!important;width:100%!important;height:auto!important;min-height:66px!important;padding:10px 15px!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:10px!important;border:0!important;border-bottom:1px solid #e5eaf0!important}
+ body:has(.sendora-dashboard) .topbar .brand{order:0!important;flex:1 1 auto!important}
+ body:has(.sendora-dashboard) .topbar .sendora-header-tools{order:1!important;display:flex!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+ body:has(.sendora-dashboard) .topbar .sendora-wallet-nav{display:none!important}
+ body:has(.sendora-dashboard) .topbar .sendora-cart-nav{width:38px!important;height:38px!important;border:1px solid #e5eaf0!important;background:#fff!important;color:#26364b!important}
+ body:has(.sendora-dashboard) .topbar .member-link{order:2!important;width:auto!important;padding:10px 13px!important}
+ body:has(.sendora-dashboard) .topbar .menu{display:inline-flex!important;order:3!important;align-items:center!important;justify-content:center!important;width:39px!important;height:39px!important;border:1px solid #e5eaf0!important;border-radius:9px!important;background:#fff!important;color:#17243a!important}
+ body:has(.sendora-dashboard) .topbar nav{order:4!important;display:none!important;flex:1 0 100%!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;width:100%!important;margin:0!important;padding:10px 0 0!important;border-top:1px solid #e5eaf0!important;border-bottom:0!important;background:#fff!important}
+ body:has(.sendora-dashboard) .topbar nav.show{display:flex!important}
+ body:has(.sendora-dashboard) .topbar nav a{padding:10px 12px!important;border-radius:8px!important;color:#526074!important}
+ body:has(.sendora-dashboard)>main,body:has(.sendora-dashboard)>footer{margin-left:0!important}
+ body:has(.sendora-dashboard) .sendora-dashboard{padding:27px 20px 50px!important}
+}
+@media(max-width:620px){
+ body:has(.sendora-dashboard) .dashboard-heading{align-items:flex-start!important;flex-direction:column!important;gap:12px!important}
+ body:has(.sendora-dashboard) .dashboard-shop-link{width:100%!important;justify-content:center!important;box-sizing:border-box!important}
+ body:has(.sendora-dashboard) .dashboard-welcome{align-items:flex-start!important;flex-wrap:wrap!important;padding:17px!important;gap:11px!important}
+ body:has(.sendora-dashboard) .dashboard-welcome-copy{flex:1 1 calc(100% - 75px)!important}
+ body:has(.sendora-dashboard) .dashboard-status{margin-left:65px!important}
+ body:has(.sendora-dashboard) .dashboard-shortcuts{gap:8px!important;margin-bottom:28px!important}
+ body:has(.sendora-dashboard) .dashboard-shortcut{align-items:flex-start!important;min-height:72px!important;padding:10px!important;gap:8px!important}
+ body:has(.sendora-dashboard) .dashboard-shortcut>b{display:none!important}
+ body:has(.sendora-dashboard) .dashboard-panels{grid-template-columns:1fr!important}
+ body:has(.sendora-dashboard) .dashboard-panel{padding:17px!important}
+ body:has(.sendora-dashboard) .topbar .brand small{display:none!important}
+ body:has(.sendora-dashboard) .topbar .member-link{font-size:10px!important;padding:9px 10px!important}
+ body:has(.sendora-dashboard) .sendora-dashboard{padding:22px 13px 40px!important}
+}
+
+
+/* CUSTOMER PORTAL V2 — storefront-style header, spacious account content */
+body:has(.sendora-dashboard){background:#f8f8f7!important;color:#202b3c!important}
+body:has(.sendora-dashboard) .topbar{position:sticky!important;z-index:1100!important;top:0!important;left:auto!important;right:auto!important;width:100%!important;height:auto!important;min-height:76px!important;box-sizing:border-box!important;padding:12px clamp(18px,4vw,64px)!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:22px!important;background:#fff!important;border:0!important;border-bottom:1px solid #eceeed!important;box-shadow:0 3px 16px rgba(22,35,50,.035)!important}
+body:has(.sendora-dashboard) .topbar .brand{order:0!important;display:flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important;margin:0!important;padding:0!important}
+body:has(.sendora-dashboard) .topbar .brand-mark{width:39px!important;height:39px!important;border-radius:12px!important;background:#f06b62!important;color:#fff!important;transform:none!important}
+body:has(.sendora-dashboard) .topbar .brand b{color:#1c2b40!important;font-size:16px!important;letter-spacing:1.25px!important}
+body:has(.sendora-dashboard) .topbar .brand small{color:#87909d!important;font-size:9px!important}
+body:has(.sendora-dashboard) .topbar nav{order:1!important;display:flex!important;flex:1 1 auto!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:auto!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;overflow:visible!important}
+body:has(.sendora-dashboard) .topbar nav a{display:inline-flex!important;align-items:center!important;gap:6px!important;padding:10px 11px!important;border:0!important;border-radius:8px!important;color:#5f6a79!important;font-size:11px!important;font-weight:650!important;white-space:nowrap!important}
+body:has(.sendora-dashboard) .topbar nav a span{color:#9aa3af!important;font-size:13px!important}
+body:has(.sendora-dashboard) .topbar nav a:hover,body:has(.sendora-dashboard) .topbar nav a[aria-current=page]{background:#fff1ef!important;color:#d85f57!important}
+body:has(.sendora-dashboard) .topbar nav a:hover span,body:has(.sendora-dashboard) .topbar nav a[aria-current=page] span{color:#e36d62!important}
+body:has(.sendora-dashboard) .topbar .sendora-header-tools{order:2!important;display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+body:has(.sendora-dashboard) .topbar .sendora-wallet-nav{display:flex!important;align-items:center!important;gap:8px!important;padding:8px 11px!important;border:1px solid #eceeed!important;border-radius:10px!important;background:#fff!important;color:#26364b!important}
+body:has(.sendora-dashboard) .sendora-wallet-icon{width:30px!important;height:30px!important;border-radius:8px!important;background:#fff1ef!important;color:#e36d62!important}
+body:has(.sendora-dashboard) .sendora-wallet-copy small{color:#929ba7!important;font-size:8px!important}
+body:has(.sendora-dashboard) .sendora-wallet-copy strong{color:#26364b!important;font-size:11px!important}
+body:has(.sendora-dashboard) .topbar .sendora-cart-nav{display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative!important;width:40px!important;height:40px!important;border:1px solid #eceeed!important;border-radius:10px!important;background:#fff!important;color:#34445a!important}
+body:has(.sendora-dashboard) .sendora-cart-count{background:#f06b62!important;color:#fff!important}
+body:has(.sendora-dashboard) .topbar .member-link{order:3!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:auto!important;margin:0!important;padding:11px 16px!important;border:0!important;border-radius:9px!important;background:#f06b62!important;color:#fff!important;font-size:11px!important;font-weight:750!important;white-space:nowrap!important}
+body:has(.sendora-dashboard) .topbar .menu{display:none!important}
+body:has(.sendora-dashboard)>main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+body:has(.sendora-dashboard)>footer{width:100%!important;max-width:none!important;margin:0!important;padding:26px clamp(18px,4vw,64px)!important;box-sizing:border-box!important;border-top:1px solid #eceeed!important;background:#fff!important}
+body:has(.sendora-dashboard) .sendora-dashboard{width:100%!important;max-width:1220px!important;min-height:calc(100vh - 160px)!important;box-sizing:border-box!important;margin:0 auto!important;padding:43px clamp(18px,3.2vw,42px) 70px!important;background:transparent!important;color:#202b3c!important}
+body:has(.sendora-dashboard) .dashboard-heading{align-items:flex-end!important;justify-content:space-between!important;gap:20px!important;margin-bottom:24px!important}
+body:has(.sendora-dashboard) .dashboard-heading h1{margin:8px 0!important;color:#1d2b40!important;font:750 clamp(28px,3vw,38px)/1.16 'DM Sans',sans-serif!important;letter-spacing:-1.1px!important}
+body:has(.sendora-dashboard) .dashboard-heading p{max-width:600px!important;color:#7c8794!important;font-size:12px!important;line-height:1.7!important}
+body:has(.sendora-dashboard) .dashboard-eyebrow{color:#e36d62!important;font-size:9px!important;font-weight:800!important;letter-spacing:1.6px!important}
+body:has(.sendora-dashboard) .dashboard-shop-link{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:12px 17px!important;border-radius:9px!important;background:#f06b62!important;color:#fff!important;font-size:11px!important;font-weight:750!important;white-space:nowrap!important;box-shadow:none!important}
+body:has(.sendora-dashboard) .dashboard-welcome{position:relative!important;overflow:hidden!important;display:flex!important;align-items:center!important;gap:16px!important;min-height:118px!important;margin-bottom:22px!important;padding:24px 27px!important;border:1px solid #f0d9d5!important;border-radius:16px!important;background:linear-gradient(110deg,#fff1ee 0%,#fff9f7 58%,#fff 100%)!important;box-shadow:none!important;color:#25344a!important}
+body:has(.sendora-dashboard) .dashboard-welcome:after{right:4%!important;top:-160px!important;opacity:.22!important}
+body:has(.sendora-dashboard) .dashboard-avatar{width:55px!important;height:55px!important;flex:0 0 auto!important;border:0!important;border-radius:16px!important;background:#f06b62!important;color:#fff!important}
+body:has(.sendora-dashboard) .dashboard-welcome-copy>span{color:#d56b62!important;font-size:9px!important;font-weight:800!important;letter-spacing:1.2px!important}
+body:has(.sendora-dashboard) .dashboard-welcome-copy h2{margin:5px 0!important;color:#1d2b40!important;font:750 20px 'DM Sans',sans-serif!important}
+body:has(.sendora-dashboard) .dashboard-welcome-copy p{color:#778397!important;font-size:11px!important}
+body:has(.sendora-dashboard) .dashboard-status{margin-left:auto!important;padding:7px 10px!important;border:1px solid #eadfdd!important;border-radius:20px!important;background:#fff!important;color:#687487!important;font-size:9px!important;white-space:nowrap!important}
+body:has(.sendora-dashboard) .dashboard-status[data-verified=true]{border-color:#d6eddf!important;background:#eaf8ef!important;color:#197447!important}
+body:has(.sendora-dashboard) .dashboard-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin:0 0 37px!important}
+body:has(.sendora-dashboard) .dashboard-shortcut{display:flex!important;align-items:center!important;gap:12px!important;min-height:83px!important;padding:15px!important;border:1px solid #e9ecee!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 13px rgba(22,35,50,.025)!important;transition:transform .15s,border-color .15s!important}
+body:has(.sendora-dashboard) .dashboard-shortcut:hover{transform:translateY(-2px)!important;border-color:#f1c9c4!important}
+body:has(.sendora-dashboard) .shortcut-icon{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 auto!important;border-radius:11px!important;background:#fff1ef!important;color:#e36d62!important}
+body:has(.sendora-dashboard) .dashboard-shortcut strong{color:#26364b!important;font-size:11px!important}
+body:has(.sendora-dashboard) .dashboard-shortcut small{color:#8994a3!important;font-size:9px!important;line-height:1.5!important}
+body:has(.sendora-dashboard) .dashboard-shortcut>b{margin-left:auto!important;color:#e36d62!important}
+body:has(.sendora-dashboard) .dashboard-section-heading{margin:0 0 16px!important}
+body:has(.sendora-dashboard) .dashboard-section-heading h2{margin:6px 0!important;color:#1d2b40!important;font:750 21px 'DM Sans',sans-serif!important;letter-spacing:-.4px!important}
+body:has(.sendora-dashboard) .dashboard-panels{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px!important}
+body:has(.sendora-dashboard) .dashboard-panel{min-width:0!important;padding:22px!important;border:1px solid #e9ecee!important;border-radius:14px!important;background:#fff!important;box-shadow:0 3px 13px rgba(22,35,50,.025)!important}
+body:has(.sendora-dashboard) .panel-icon{background:#fff1ef!important;color:#e36d62!important;border-radius:9px!important}
+body:has(.sendora-dashboard) .panel-heading h3{color:#26364b!important;font-size:14px!important}
+body:has(.sendora-dashboard) .panel-heading p{color:#8994a3!important;font-size:10px!important}
+body:has(.sendora-dashboard) .dashboard-readonly-details>div{border-bottom:1px solid #f0f1f2!important}
+body:has(.sendora-dashboard) .dashboard-readonly-details span{color:#8a95a2!important;font-size:10px!important}
+body:has(.sendora-dashboard) .dashboard-readonly-details strong{color:#27374c!important;font-size:11px!important;overflow-wrap:anywhere!important}
+body:has(.sendora-dashboard) .dashboard-primary-button{border-radius:8px!important;background:#f06b62!important;color:#fff!important}
+body:has(.sendora-dashboard) .dashboard-signout{margin-top:16px!important;padding:19px 21px!important;border:1px solid #e9ecee!important;border-radius:13px!important;background:#fff!important}
+body:has(.sendora-dashboard) .dashboard-signout-button{border-radius:8px!important}
+@media(max-width:1120px){body:has(.sendora-dashboard) .topbar{gap:12px!important;padding-left:18px!important;padding-right:18px!important}body:has(.sendora-dashboard) .topbar nav a{padding:9px 7px!important;font-size:10px!important}body:has(.sendora-dashboard) .topbar .brand small{display:none!important}}
+@media(max-width:900px){
+ body:has(.sendora-dashboard) .topbar{position:sticky!important;top:0!important;width:100%!important;min-height:66px!important;box-sizing:border-box!important;padding:10px 15px!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:10px!important}
+ body:has(.sendora-dashboard) .topbar .brand{order:0!important;flex:1 1 auto!important}
+ body:has(.sendora-dashboard) .topbar .sendora-header-tools{order:1!important;display:flex!important;margin:0!important}
+ body:has(.sendora-dashboard) .topbar .sendora-wallet-nav{display:none!important}
+ body:has(.sendora-dashboard) .topbar .sendora-cart-nav{width:38px!important;height:38px!important}
+ body:has(.sendora-dashboard) .topbar .member-link{order:2!important;width:auto!important;padding:10px 13px!important}
+ body:has(.sendora-dashboard) .topbar .menu{display:inline-flex!important;order:3!important;align-items:center!important;justify-content:center!important;width:39px!important;height:39px!important;border:1px solid #eceeed!important;border-radius:9px!important;background:#fff!important;color:#26364b!important}
+ body:has(.sendora-dashboard) .topbar nav{order:4!important;display:none!important;flex:1 0 100%!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:2px!important;width:100%!important;margin:0!important;padding:10px 0 2px!important;border-top:1px solid #eceeed!important;background:#fff!important}
+ body:has(.sendora-dashboard) .topbar nav.show{display:flex!important}
+ body:has(.sendora-dashboard) .topbar nav a{padding:10px 12px!important;font-size:11px!important}
+ body:has(.sendora-dashboard)>main,body:has(.sendora-dashboard)>footer{margin:0!important}
+ body:has(.sendora-dashboard) .sendora-dashboard{padding:28px 20px 50px!important}
+}
+@media(max-width:620px){
+ body:has(.sendora-dashboard) .dashboard-heading{align-items:flex-start!important;flex-direction:column!important;gap:12px!important}
+ body:has(.sendora-dashboard) .dashboard-shop-link{width:100%!important;justify-content:center!important;box-sizing:border-box!important}
+ body:has(.sendora-dashboard) .dashboard-welcome{align-items:center!important;flex-wrap:wrap!important;padding:17px!important;gap:11px!important}
+ body:has(.sendora-dashboard) .dashboard-welcome-copy{flex:1 1 calc(100% - 75px)!important}
+ body:has(.sendora-dashboard) .dashboard-status{margin-left:66px!important}
+ body:has(.sendora-dashboard) .dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-bottom:29px!important}
+ body:has(.sendora-dashboard) .dashboard-shortcut{align-items:flex-start!important;flex-direction:column!important;min-height:102px!important;padding:11px!important;gap:8px!important}
+ body:has(.sendora-dashboard) .dashboard-shortcut>b{display:none!important}
+ body:has(.sendora-dashboard) .dashboard-shortcut small{display:block!important}
+ body:has(.sendora-dashboard) .dashboard-panels{grid-template-columns:1fr!important}
+ body:has(.sendora-dashboard) .dashboard-panel{padding:17px!important}
+ body:has(.sendora-dashboard) .topbar .brand small{display:none!important}
+ body:has(.sendora-dashboard) .topbar .member-link{font-size:10px!important;padding:9px 10px!important}
+ body:has(.sendora-dashboard) .sendora-dashboard{padding:22px 13px 40px!important}
+}

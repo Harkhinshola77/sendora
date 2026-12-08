@@ -1,0 +1,83 @@
+/* Sendora customer-facing layout refresh inspired by the supplied PaxPlug screenshots.
+   Presentation only. No scripts, data, pricing, checkout rules, auth, or API behaviour changed. */
+:root{
+  --sp-navy:#101d38;
+  --sp-blue:#0754b8;
+  --sp-blue-2:#0b63d1;
+  --sp-blue-deep:#073b82;
+  --sp-ink:#111827;
+  --sp-muted:#667085;
+  --sp-bg:#f5f7fa;
+  --sp-surface:#fff;
+  --sp-line:#e7ebf1;
+  --sp-radius:16px;
+  --sp-shadow:0 8px 24px rgba(16,29,56,.07);
+}
+html{background:var(--sp-bg)}
+body{background:var(--sp-bg);color:var(--sp-ink);font-family:Inter,"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+
+/* Public-facing top navigation: deep navy with a clear blue action. */
+header.topbar,header.commerce-header,header.support-top{
+  background:var(--sp-navy)!important;color:#fff!important;border-color:var(--sp-navy)!important;
+  box-shadow:0 3px 16px rgba(16,29,56,.12)!important
+}
+header.topbar a,header.commerce-header a,header.support-top a{color:inherit}
+header.topbar .brand,header.commerce-header .commerce-brand{color:#fff!important}
+header.topbar .brand-mark{background:#fff!important;color:var(--sp-navy)!important}
+header.topbar .nav-cta,header.commerce-header .myus-header-cta{
+  background:var(--sp-blue)!important;color:#fff!important;border:1px solid var(--sp-blue)!important
+}
+.sendora-header-tools a,.sendora-wallet-nav,.sendora-cart-nav{color:#fff!important}
+.sendora-wallet-nav,.sendora-cart-nav{border-color:rgba(255,255,255,.25)!important;background:rgba(255,255,255,.10)!important;border-radius:11px!important}
+.sendora-global-menu-toggle{background:#fff!important;border-color:rgba(255,255,255,.28)!important;color:var(--sp-navy)!important}
+.sendora-global-menu-toggle>span{background:var(--sp-navy)!important}
+
+/* PaxPlug-style simple white hero, bold dark type and blue calls to action. */
+.hero,.shop-intro,.gift-guide-hero,.track-hero,.orders-hero,.notifications-hero,.dashboard-heading,.support-intro{color:var(--sp-ink)}
+.hero h1,.shop-intro h1,.gift-guide-hero h1,.track-hero h1,.orders-hero h1,.dashboard-heading h1{color:var(--sp-ink)}
+.hero h1 em,.shop-intro h1 em,.gift-guide-hero h1 em{color:var(--sp-blue);font-style:normal}
+.eyebrow,.dashboard-eyebrow,.track-eyebrow,.orders-eyebrow,.notifications-eyebrow,.shop-intro .eyebrow,.gift-guide-hero .eyebrow{color:var(--sp-blue)!important}
+
+/* Blue primary actions, restrained borders and familiar rounded controls. */
+button,.commerce-button,.primary,.nav-cta,.myus-header-cta,.dashboard-primary-button,.sendora-recovery-submit,input[type=submit],a.button{
+  border-radius:11px!important
+}
+button.primary,.primary,.commerce-button.primary,.nav-cta,.myus-header-cta,.dashboard-primary-button,.sendora-recovery-submit,input[type=submit],.member-submit{
+  background:var(--sp-blue)!important;border-color:var(--sp-blue)!important;color:#fff!important;box-shadow:none!important
+}
+button.primary:hover,.primary:hover,.commerce-button.primary:hover,.nav-cta:hover,.dashboard-primary-button:hover,.sendora-recovery-submit:hover,.member-submit:hover{background:var(--sp-blue-deep)!important}
+input,select,textarea{border:1px solid #dce2ea!important;border-radius:11px!important;background:#fff!important;color:var(--sp-ink)!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(7,84,184,.13)!important;border-color:var(--sp-blue)!important}
+
+/* Product, account and order areas use the light, card-based structure in the reference. */
+.member-card,.dashboard-panel,.orders-panel,.notifications-panel,.track-card,.support-wrap .panel,.cart-panel,.product-card,.gift-card,
+.shop-product-card,.product-layout,.myus-hero,.sendora-recovery-card,.category-card,.steps article{
+  border:1px solid var(--sp-line)!important;border-radius:var(--sp-radius)!important;background:var(--sp-surface)!important;box-shadow:var(--sp-shadow)!important
+}
+.shop-category-nav a,.shop-category-nav button{border-radius:999px!important}
+.shop-category-nav button[aria-pressed="true"]{background:var(--sp-blue)!important;color:#fff!important;border-color:var(--sp-blue)!important}
+.shop-grid{gap:16px!important}
+.commerce-main,.member-page,.sendora-dashboard,.track-main,.orders-main,.notifications-main,.support-wrap{max-width:1160px}
+.shop-intro,.gift-guide-hero,.track-hero,.orders-hero,.notifications-hero,.dashboard-heading,.support-intro{margin-bottom:22px}
+a{text-underline-offset:3px}
+
+/* Account/dashboard pages use a pale header surface, like the signed-in PaxPlug view. */
+body:has(.sendora-dashboard) header.topbar,
+body:has(.member-card) header.topbar,
+body:has(.wallet-page-card) header.topbar{
+  background:#eef0f3!important;color:var(--sp-ink)!important;border-color:#e4e7ec!important;box-shadow:none!important
+}
+body:has(.sendora-dashboard) header.topbar a,
+body:has(.member-card) header.topbar a,
+body:has(.wallet-page-card) header.topbar a{color:var(--sp-ink)!important}
+body:has(.sendora-dashboard) .sendora-wallet-nav,
+body:has(.sendora-dashboard) .sendora-cart-nav{color:var(--sp-blue)!important;background:#fff!important;border-color:#e4e7ec!important}
+
+@media(max-width:760px){
+  body{font-size:15px}
+  header.topbar,header.commerce-header,header.support-top{border-radius:0!important}
+  main{padding-left:16px!important;padding-right:16px!important}
+  .commerce-main,.member-page,.sendora-dashboard,.track-main,.orders-main,.notifications-main,.support-wrap{width:100%!important}
+  .member-card,.dashboard-panel,.orders-panel,.notifications-panel,.track-card,.support-wrap .panel,.sendora-recovery-card{border-radius:14px!important}
+  .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+}
