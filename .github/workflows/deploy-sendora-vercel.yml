@@ -1,0 +1,26 @@
+name: Deploy Sendora to Vercel
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Sendora source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Configure Vercel project
+        working-directory: sendora_work
+        run: |
+          mkdir -p .vercel
+          printf '{"projectId":"prj_8brC7KfUXpFh5mVO2FhPo5vZ6mns","orgId":"team_YwFvHDULiAnpoL0QGE1A4eOr"}' > .vercel/project.json
+
+      - name: Deploy original static site
+        working-directory: sendora_work
+        run: npx --yes vercel@41.7.2 deploy --prod --yes --scope akinsolatundewumi-8601
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
