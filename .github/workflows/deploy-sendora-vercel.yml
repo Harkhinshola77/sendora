@@ -2,6 +2,11 @@ name: Deploy Sendora to Vercel
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "sendora_work/**"
+      - ".github/workflows/deploy-sendora-vercel.yml"
 
 permissions:
   contents: read
@@ -12,6 +17,8 @@ jobs:
     steps:
       - name: Check out Sendora source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
 
       - name: Configure Vercel project
         working-directory: sendora_work
