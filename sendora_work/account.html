@@ -2,70 +2,71 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Account dashboard | Sendora</title>
+<title>Sendora — My Dashboard</title>
 <meta name="description" content="Manage your Sendora profile, security and customer account.">
 <meta property="og:title" content="Account dashboard | Sendora"><meta property="og:description" content="Manage your Sendora account details and settings.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/sendora-signature.css">
-<link rel="stylesheet" href="/account-dashboard.css"><link rel="stylesheet" href="/dashboard-nav.css">
-<script type="module" src="/cart-nav.js"></script>
-<link rel="stylesheet" href="/sendora-global-nav.css">
-
-<link rel="stylesheet" href="/sendora-responsive-rebuild.css">
-<script id="wix-site-script" src="https://manage.wix.com/_api/headless-business-setup/v1/headless-business/site-script.js" data-client-id="47b1ee2e-b16e-4296-9306-9c18b7d66248" async></script><link rel="stylesheet" href="/paxplug-customer-theme.css">
+<link rel="stylesheet" href="/styles.css?v=20261209dashboardfix">
+<!-- Legacy account-dashboard.css intentionally excluded from the app dashboard. -->
+<link rel="stylesheet" href="/sendora-app-dashboard.css?v=20261209dashboardfix">
+<!-- SENDORA DASHBOARD STABLE STYLE V2 -->
+<style id="sendora-dashboard-stable-v2">
+body.sendora-app-dashboard{background:#101722!important;color:#f7f9ff!important;padding-bottom:104px!important;min-height:100vh!important}
+body.sendora-app-dashboard .app-topbar{background:#f7f9fc!important;color:#17243a!important;border-bottom:1px solid #dce4ef!important}
+body.sendora-app-dashboard .app-dashboard-main{width:min(100% - 32px,820px)!important;margin:28px auto 42px!important}
+body.sendora-app-dashboard .app-balance-card{min-height:300px!important;border-radius:28px!important;padding:30px clamp(20px,5vw,48px)!important;background:linear-gradient(135deg,#2679e8 0%,#0754b5 52%,#063b82 100%)!important;border:1px solid #4b94f0!important;box-shadow:0 18px 42px #001a443d!important}
+body.sendora-app-dashboard .app-balance-card>strong{font-size:clamp(38px,7vw,58px)!important;color:#fff!important}
+body.sendora-app-dashboard .app-balance-actions a{min-height:50px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+body.sendora-app-dashboard .app-quick-actions{gap:10px!important;margin:28px 0 34px!important}
+body.sendora-app-dashboard .app-quick-actions a span{width:66px!important;height:66px!important;background:#1b2637!important;border:1px solid #34465f!important;color:#72aaff!important}
+body.sendora-app-dashboard .app-quick-actions a b{color:#e9f0fb!important}
+body.sendora-app-dashboard .app-transaction-card{background:#f8faff!important;color:#182437!important;border:1px solid #dce5f2!important;border-radius:24px!important;padding:24px clamp(17px,4vw,30px)!important}
+body.sendora-app-dashboard .app-section-title h2{color:#17243a!important}
+body.sendora-app-dashboard .app-bottom-nav{z-index:100!important;background:#f9fbff!important;border-top:1px solid #dce5f2!important}
+body.sendora-app-dashboard .app-bottom-nav a{color:#75849a!important}
+body.sendora-app-dashboard .app-bottom-nav a.active{color:#0754b5!important}
+body.sendora-app-dashboard .app-footer{display:none!important}
+@media(max-width:600px){body.sendora-app-dashboard .app-dashboard-main{width:calc(100% - 24px)!important;margin:20px auto 30px!important}body.sendora-app-dashboard .app-balance-card{min-height:258px!important;padding:24px 17px!important;border-radius:24px!important}body.sendora-app-dashboard .app-balance-card>strong{font-size:clamp(34px,10vw,48px)!important}body.sendora-app-dashboard .app-balance-actions a{min-height:44px!important;font-size:12px!important}body.sendora-app-dashboard .app-quick-actions{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;margin:24px 0 28px!important}body.sendora-app-dashboard .app-quick-actions a span{width:min(15vw,58px)!important;height:min(15vw,58px)!important;font-size:22px!important}body.sendora-app-dashboard .app-quick-actions a b{font-size:9px!important}body.sendora-app-dashboard .app-transaction-card{padding:20px 15px!important;border-radius:20px!important}}
+</style>
 </head>
-<body>
-<header class="topbar"><div class="sendora-header-tools"><a class="sendora-wallet-nav" id="sendora-wallet-nav" href="/wallet.html" aria-label="Open Sendora wallet"><span class="sendora-wallet-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h13.5v15H6a2.5 2.5 0 0 1-2.5-2.5v-10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 8h16M15.5 13h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.2" cy="13" r=".8" fill="currentColor"/></svg></span><span class="sendora-wallet-copy"><small>WALLET BALANCE</small><strong id="sendora-wallet-balance">Loading…</strong></span></a><a class="sendora-cart-nav" id="sendora-cart-nav" href="/cart.html" aria-label="Open your shopping cart"><svg class="sendora-cart-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg><span class="sendora-cart-count" id="sendora-cart-count" aria-live="polite">0</span></a></div><a class="brand" href="/"><span class="brand-mark">S</span><span><b>SENDORA</b><small>Everywhere you are. Wherever they are.</small></span></a><button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false">☰</button><nav aria-label="Customer navigation"><a href="/"><span aria-hidden="true">⌂</span> Home</a><a href="/wallet.html"><span aria-hidden="true">▣</span> Wallet</a><a href="/orders.html"><span aria-hidden="true">◷</span> History & orders</a><a href="#profile"><span aria-hidden="true">♙</span> Profile</a><a href="#settings"><span aria-hidden="true">⚙</span> Settings</a><a href="/notifications.html"><span aria-hidden="true">♧</span> Notifications</a><a href="/support.html"><span aria-hidden="true">?</span> Help & support</a></nav><a class="member-link" id="member-link" href="/login.html">Sign in</a></header>
-<main class="sendora-dashboard">
-      <section class="dashboard-heading">
-        <div><span class="dashboard-eyebrow">YOUR SENDORA SPACE</span><h1>Welcome to your dashboard</h1><p>Manage your profile, keep track of your activity and make your next thoughtful delivery.</p></div>
-        <a class="dashboard-shop-link" href="/shop.html">Explore gifts <span aria-hidden="true">↗</span></a>
-      </section>
-      <section class="dashboard-welcome" aria-live="polite" id="profile">
-        <div class="dashboard-avatar" id="dashboard-avatar">S</div>
-        <div class="dashboard-welcome-copy"><span>WELCOME BACK</span><h2 id="dashboard-greeting">Your Sendora account</h2><p id="dashboard-email">Loading your account details…</p></div>
-        <span class="dashboard-status" id="dashboard-status">Checking account</span>
-      </section>
-      <section class="dashboard-shortcuts" aria-label="Your Sendora services">
-        <a class="dashboard-shortcut" href="/orders.html"><span class="shortcut-icon">↗</span><span><strong>My orders</strong><small>View and follow your orders</small></span><b aria-hidden="true">→</b></a>
-        <a class="dashboard-shortcut" href="/wallet.html"><span class="shortcut-icon">₦</span><span><strong>My wallet</strong><small>View your wallet balance</small></span><b aria-hidden="true">→</b></a>
-        <a class="dashboard-shortcut" href="/notifications.html"><span class="shortcut-icon">♧</span><span><strong>Notifications</strong><small>See your latest updates</small></span><b aria-hidden="true">→</b></a>
-        <a class="dashboard-shortcut" href="/support.html"><span class="shortcut-icon">?</span><span><strong>Help & support</strong><small>Get help from Sendora</small></span><b aria-hidden="true">→</b></a>
-      </section>
-      <div class="dashboard-section-heading"><div><span class="dashboard-eyebrow">ACCOUNT SETTINGS</span><h2>Your personal details</h2></div></div>
-      <section class="dashboard-panels" id="settings">
-        <article class="dashboard-panel">
-          <div class="panel-heading"><div><span class="panel-icon">◎</span><h3>Profile information</h3></div><p>Keep your name up to date.</p></div>
-          <div class="dashboard-readonly-details"><div><span>First name</span><strong id="dashboard-first-name">—</strong></div><div><span>Last name</span><strong id="dashboard-last-name">—</strong></div><div><span>Email address</span><strong id="dashboard-email-input">—</strong></div><p>For your security, account details cannot be edited directly. Request a secure link sent to your registered email address to make changes.</p><button class="dashboard-primary-button" id="request-account-change" type="button">Request account information change</button><p class="dashboard-feedback" id="profile-feedback" role="status"></p></div>
-          <div class="dashboard-member-since"><span>MEMBER SINCE</span><strong id="dashboard-joined">—</strong></div>
-        </article>
-        <article class="dashboard-panel">
-          <div class="panel-heading"><div><span class="panel-icon">✓</span><h3>Account security</h3></div><p>Protect your Sendora account.</p></div>
-          <div class="security-row"><span>Email verification</span><strong id="dashboard-verification">Checking…</strong></div>
-          <div class="dashboard-readonly-details"><p>Password changes must be requested first. We will send a secure, one-time reset link to your registered email address.</p><button class="dashboard-primary-button" id="request-password-change" type="button">Request password change</button><p class="dashboard-feedback" id="password-feedback" role="status"></p></div>
-        </article>
-      </section>
-        <article class="dashboard-panel support-email-preferences">
-          <div class="panel-heading"><div><span class="panel-icon">✉</span><h3>Support email preferences</h3></div><p>Choose how Sendora contacts you about support tickets.</p></div>
-          <div class="support-email-setting"><label for="support-email-enabled"><span><strong>Support ticket email updates</strong><small>Receive an email when our team replies or changes your ticket status.</small></span><input id="support-email-enabled" type="checkbox" disabled></label><p id="support-email-feedback" role="status" aria-live="polite">Loading your preference…</p></div>
-          <p class="support-email-note">Your in-app notifications will continue even when support emails are off. Order, payment, security and account emails are not affected.</p>
-        </article>
-      
-<article class="dashboard-panel" style="margin-top:18px">
-<div class="panel-heading"><div><span class="panel-icon">✉</span><h3>Marketing email preferences</h3></div><p>Choose whether Sendora can send you promotional emails.</p></div>
-<div class="support-email-setting"><label for="marketing-email-enabled"><span><strong>Send me offers and product updates</strong><small>Receive Sendora promotions, new collection announcements and abandoned-basket reminders.</small></span><input id="marketing-email-enabled" type="checkbox" disabled></label><p id="marketing-email-feedback" role="status" aria-live="polite">Loading your preference…</p></div>
-<p class="support-email-note">Off by default. You can change this anytime. Essential order, payment, delivery, support, security and account emails are unaffected.</p>
-</article>
-
-<section class="dashboard-signout"><div><strong>Ready to leave?</strong><p>Sign out securely from this device.</p></div><button id="logout-button" class="dashboard-signout-button" type="button">Sign out</button></section>
-      <p class="dashboard-page-feedback" id="dashboard-error" role="alert"></p>
-    </main>
-<footer><a class="brand" href="/"><span class="brand-mark">S</span><span><b>SENDORA</b><small>Everywhere you are. Wherever they are.</small></span></a><p>From Nigeria to the world, one thoughtful delivery at a time.</p><small>© Sendora. Made with care.</small></footer>
-<script type="module" src="/member-nav.js"></script><script type="module" src="/account.js"></script>
-
-<script defer src="/dashboard-nav.js"></script><script type="module" src="/sendora-motion.js"></script>
-<script defer src="/sendora-global-nav.js"></script>
-
+<body class="sendora-app-dashboard">
+<header class="app-topbar">
+  <button class="app-menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+  <div class="app-welcome"><span>Welcome Back,</span><strong id="dashboard-greeting">Sendora customer!</strong><small id="dashboard-tagline">Your Gateway to Thoughtful Gifting</small></div>
+  <a class="app-support-icon" href="/support.html" aria-label="Support">♧</a>
+  <a class="app-profile-icon" href="#profile" aria-label="Profile">♙</a>
+</header>
+<nav class="app-hidden-nav" aria-label="Customer navigation"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/wallet.html">Wallet</a><a href="/orders.html">History &amp; orders</a><a href="/notifications.html">Notifications</a><a href="/support.html">Help &amp; support</a></nav>
+<main class="app-dashboard-main">
+  <section class="app-balance-card" aria-label="Wallet balance">
+    <div class="app-balance-label">Total balance <button id="balance-visibility" type="button" aria-label="Hide balance">◉</button></div>
+    <strong id="dashboard-wallet-balance" data-visible="true">Loading…</strong>
+    <div class="app-balance-actions"><a href="/wallet.html#deposit">Add Money</a><a href="/wallet.html#transactions">Transactions</a></div>
+    <p class="app-balance-error" id="dashboard-wallet-error" role="status"></p>
+  </section>
+  <section class="app-quick-actions" aria-label="Quick actions">
+    <a href="/shop.html"><span>▣</span><b>Shop Gifts</b></a>
+    <a href="/orders.html"><span>◷</span><b>Order History</b></a>
+    <a href="/gifts.html"><span>✧</span><b>Send a Gift</b></a>
+    <a href="/notifications.html"><span>☷</span><b>Updates</b></a>
+    <a href="/support.html"><span>⌁</span><b>Support</b></a>
+  </section>
+  <section class="app-transaction-card"><div class="app-section-title"><h2>Transaction history</h2><a href="/wallet.html#transactions">View all</a></div><div id="dashboard-transactions"><div class="app-empty-state"><span>▤</span><p>Your recent transactions will appear here.</p></div></div></section>
+  <section class="app-account-details" id="profile">
+    <div class="app-section-title"><h2>Account profile</h2><span class="dashboard-status" id="dashboard-status">Checking account</span></div>
+    <div class="app-profile-summary"><div class="dashboard-avatar" id="dashboard-avatar">S</div><div><strong id="dashboard-email">Loading account…</strong><small>Member since <span id="dashboard-joined">—</span></small></div></div>
+    <div class="dashboard-panels" id="settings">
+      <article class="dashboard-panel"><div class="panel-heading"><div><span class="panel-icon">◎</span><h3>Profile information</h3></div><p>Keep your name up to date.</p></div><div class="dashboard-readonly-details"><div><span>First name</span><strong id="dashboard-first-name">—</strong></div><div><span>Last name</span><strong id="dashboard-last-name">—</strong></div><div><span>Email address</span><strong id="dashboard-email-input">—</strong></div><p>For your security, account details cannot be edited directly. Request a secure link sent to your registered email address to make changes.</p><button class="dashboard-primary-button" id="request-account-change" type="button">Request account information change</button><p class="dashboard-feedback" id="profile-feedback" role="status"></p></div></article>
+      <article class="dashboard-panel"><div class="panel-heading"><div><span class="panel-icon">✓</span><h3>Account security</h3></div><p>Protect your Sendora account.</p></div><div class="security-row"><span>Email verification</span><strong id="dashboard-verification">Checking…</strong></div><div class="dashboard-readonly-details"><p>Password changes must be requested first. We will send a secure, one-time reset link to your registered email address.</p><button class="dashboard-primary-button" id="request-password-change" type="button">Request password change</button><p class="dashboard-feedback" id="password-feedback" role="status"></p></div></article>
+    </div>
+    <article class="dashboard-panel app-preferences"><div class="panel-heading"><div><span class="panel-icon">✉</span><h3>Email preferences</h3></div><p>Manage optional email updates.</p></div><div class="support-email-setting"><label for="support-email-enabled"><span><strong>Support ticket email updates</strong><small>Receive an email when our team replies or changes your ticket status.</small></span><input id="support-email-enabled" type="checkbox" disabled></label><p id="support-email-feedback" role="status">Loading your preference…</p></div><div class="support-email-setting"><label for="marketing-email-enabled"><span><strong>Send me offers and product updates</strong><small>Receive promotions and collection announcements.</small></span><input id="marketing-email-enabled" type="checkbox" disabled></label><p id="marketing-email-feedback" role="status">Loading your preference…</p></div></article>
+    <button id="logout-button" class="dashboard-signout-button" type="button">Sign out</button>
+  </section>
+  <p class="dashboard-page-feedback" id="dashboard-error" role="alert"></p>
+</main>
+<nav class="app-bottom-nav" aria-label="Main navigation"><a class="active" href="/account.html"><span>▦</span>Home</a><a href="/support.html"><span>♧</span>Support</a><a href="/gifts.html"><span>▷</span>Tutorial</a><a href="#profile"><span>♙</span>Profile</a></nav>
+<footer class="app-footer"><a href="/">SENDORA</a><small>Everywhere you are. Wherever they are.</small></footer>
+<!-- Dashboard uses its own navigation and session handling; legacy member-nav is intentionally not loaded here. --><script type="module" src="/account.js?v=20261209dashboardfix"></script>
+<script>(() => { const button = document.getElementById("menu"); const nav = document.querySelector(".app-hidden-nav"); if (!button || !nav) return; button.addEventListener("click", () => { const open = nav.classList.toggle("show"); button.setAttribute("aria-expanded", String(open)); button.setAttribute("aria-label", open ? "Close menu" : "Open menu"); button.textContent = open ? "×" : "☰"; }); nav.addEventListener("click", event => { if (event.target.closest("a")) { nav.classList.remove("show"); button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-label", "Open menu"); button.textContent = "☰"; } }); })();</script>
 </body></html>
