@@ -28,7 +28,6 @@ label{display:block;font-size:12px;font-weight:700;margin:16px 0 7px}input{width
 <input id="admin-email" name="email" type="email" autocomplete="username" placeholder="Admin email address" required>
 <label for="admin-password">Password</label>
 <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-<div id="admin-captcha" class="captcha" aria-label="Security verification"></div>
 <button id="admin-submit" class="submit" type="submit">Sign in to admin</button>
 <p id="admin-message" class="message" role="status" aria-live="polite"></p>
 </form>
@@ -41,29 +40,7 @@ import { supabase } from "/js/supabase.js";
 const form=document.getElementById("admin-login-form");
 const message=document.getElementById("admin-message");
 const submit=document.getElementById("admin-submit");
-const captchaBox=document.getElementById("admin-captcha");
-const siteKey="0x4AAAAAAGaCQ3zWChZsxI36";
-let captchaToken="",captchaWidget=null,turnstilePromise=null;
 function say(text,success=false){message.textContent=text;message.classList.toggle("success",success);}
-function loadTurnstile(){
- if(window.turnstile)return Promise.resolve(window.turnstile);
- if(turnstilePromise)return turnstilePromise;
- turnstilePromise=new Promise((resolve,reject)=>{
-  const script=document.createElement("script");
-  script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-  script.async=true;script.defer=true;
-  script.onload=()=>resolve(window.turnstile);
-  script.onerror=()=>reject(new Error("Security verification could not load. Refresh and try again."));
-  document.head.appendChild(script);
- });
- return turnstilePromise;
-}
-async function setupCaptcha(){
- try{
-  const turnstile=await loadTurnstile();
-  captchaWidget=turnstile.render(captchaBox,{sitekey:siteKey,theme:"auto",callback:token=>{captchaToken=token;}, "expired-callback":()=>{captchaToken="";},"error-callback":()=>{captchaToken="";say("Security verification failed. Please try again.");}});
- }catch(error){say(error.message||"Security verification could not load.");}
-}
 async function verifyAdminSession(){
  const {data,error}=await supabase.functions.invoke("sendora-admin",{body:{action:"overview"}});
  if(error)throw error;
@@ -82,12 +59,11 @@ async function verifyAdminSession(){
 form.addEventListener("submit",async event=>{
  event.preventDefault();
  if(!form.reportValidity())return;
- if(!captchaToken){say("Please complete the security check before signing in.");return;}
  const email=form.elements.email.value.trim().toLowerCase();
  const password=form.elements.password.value;
  submit.disabled=true;submit.textContent="Verifying access…";say("");
  try{
-  const {data,error}=await supabase.auth.signInWithPassword({email,password,options:{captchaToken}});
+  const {data,error}=await supabase.auth.signInWithPassword({email,password});
   if(error)throw error;
   if(!data?.session)throw new Error("Please confirm your email address before signing in.");
   await verifyAdminSession();
@@ -96,7 +72,6 @@ form.addEventListener("submit",async event=>{
  }catch(error){
   const raw=error?.message||"We couldn't sign you in. Please check your details.";
   say(/not authorised|permission|403/i.test(raw)?"This account is not authorised to access Sendora administration.":raw);
-  if(window.turnstile&&captchaWidget!==null){captchaToken="";window.turnstile.reset(captchaWidget);}
  }finally{submit.disabled=false;submit.textContent="Sign in to admin";}
 });
 document.getElementById("admin-forgot").addEventListener("click",async event=>{
